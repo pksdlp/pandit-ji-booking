@@ -548,6 +548,7 @@ function put(c,r){
  r.id=String(r.id||uid());
  if(c!=="businesses")r.bid=r.bid||ACTIVE;else delete r.auto;
  r.updatedAt=nowISO();
+ if(c==="businesses"&&r.logo){try{localStorage.setItem("ep_logo_"+r.id,r.logo)}catch(e){}}
  const a=DB[c],i=a.findIndex(x=>x.id===r.id);
  if(i>=0)a[i]=r;else a.push(r);
  enq(c,r.id,"set");persist();return r;
@@ -646,6 +647,7 @@ function ensureBusiness(){
   const b=newBizObj({id:MAIN,name:"Event Pro",type:"catering",categories:OLD_CATS.slice()});b.auto=true;b.updatedAt="0";
   const i=DB.businesses.findIndex(x=>x.id===MAIN);if(i>=0)DB.businesses[i]=b;else DB.businesses.push(b);
  }
+ DB.businesses.forEach(b=>{if(b.del||b.auto)return;try{const k="ep_logo_"+b.id;if(b.logo){if(localStorage.getItem(k)!==b.logo)localStorage.setItem(k,b.logo)}else{const v=localStorage.getItem(k);if(v)b.logo=v}}catch(e){}});
  let a=localStorage.getItem(ACT_KEY)||ACTIVE;
  const bz=getR("businesses",a);
  if(!bz||bz.del)a=(DB.businesses.find(b=>!b.del)||DB.businesses[0]).id;
@@ -2463,6 +2465,7 @@ FORMS.biz=f=>{
  const rec=Object.assign(old?{}:newBizObj({type:d.type}),old||{},{name:d.name,owner:d.owner,phone:d.phone,address:d.address,gst:d.gst,tagline:d.tagline,name2:String(d.name2||"").trim(),phones:Array.from(f.querySelectorAll('[name="phx"]')).map(x=>x.value.trim()).filter(Boolean),pnum:String(d.pnum||"").trim(),upi:String(d.upi||"").trim(),upiQr:d.upiQr||"",logo:d.logo||"",type:d.type,categories:cats.length?cats:["सामान्य काम"],mods});
  rec.id=old?old.id:uid();
  put("businesses",rec);
+ if(!rec.logo){try{localStorage.removeItem("ep_logo_"+rec.id)}catch(e){}}
  if(!old){ACTIVE=rec.id;localStorage.setItem(ACT_KEY,ACTIVE);DBV++;go("home")}
  toast(L("बिजनेस प्रोफाइल सेव हो गई।","Business profile saved."),"ok");
 };
