@@ -900,7 +900,7 @@ async function guardOwner(user){
 }
 function initFirebase(){
  try{
-  if(!window.firebase){setSync("off","Firebase लोड नहीं हुआ");return}
+  if(!window.firebase){setSync("off",L("Firebase लोड नहीं हुआ","Firebase did not load"));return}
   if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
   auth=firebase.auth();fdb=firebase.firestore();
   try{fdb.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(x){}
@@ -1027,7 +1027,12 @@ document.addEventListener("submit",e=>{
 });
 ACT.mclose=t=>{const m=t.closest(".modal");if(m)m.remove();wmPop()};
 ACT.go=t=>{closeAllModals();go(t.dataset.id)};
-ACT.lang=()=>{LANG=LANG==="en"?"hi":"en";localStorage.setItem(OLD.lang,LANG);document.documentElement.lang=LANG;updateOffBar();refresh()};
+function epLangSync(){
+ try{localStorage.setItem("bk_lang",LANG)}catch(e){}
+ try{const f=document.querySelector("#bkWrap iframe");if(f&&f.contentWindow&&f.contentWindow.setHostLang)f.contentWindow.setHostLang(LANG)}catch(e){}
+}
+function epSetLang(l){LANG=l==="en"?"en":"hi";localStorage.setItem(OLD.lang,LANG);document.documentElement.lang=LANG;epLangSync();updateOffBar();refresh()}
+ACT.lang=()=>epSetLang(LANG==="en"?"hi":"en");
 function closeWaMenu(nav){const o=document.getElementById("waov");if(!o)return;o.remove();if(nav){if(history.state&&history.state.wm===1)history.replaceState({wm:2},"")}else wmPop()}
 ACT.menu=()=>{
  if(document.getElementById("waov")){closeWaMenu();return}
@@ -1084,7 +1089,7 @@ VIEWS.dash=()=>{
  const upc=act.filter(x=>x.status!=="काम पूरा"&&(x.endDate||x.date)>=t).sort((a,c)=>a.date.localeCompare(c.date)).slice(0,5);
  const ct=[b.owner?L("संचालक:","Owner:")+" "+b.owner:"",b.address?"📍 "+b.address:"",bizPh(b)?"📞 "+bizPh(b):"",b.gst?"GST: "+b.gst:""].filter(Boolean).join("\n");
  const pcs=[[b.owner,"👤",L("संचालक","Owner")],...bizPhones(b).map((p,i)=>[p,"📞",L("मोबाइल","Mobile")+(i?" "+(i+1):"")]),[b.address,"📍",L("पता","Address")],[b.gst,"🧾","GSTIN"]].filter(x=>x[0]).map(x=>`<${x[1]==="📞"?`a href="tel:${esc(String(x[0]).replace(/[^\d+]/g,""))}"`:"div"} class="pc"><i>${x[1]}</i><div><small>${x[2]}</small><b>${esc(x[0])}</b></div></${x[1]==="📞"?"a":"div"}>`).join("");
- return `<div class="prof"><div class="prof-cover"></div><div class="prof-head"><div class="prof-logo"><img src="${esc(b.logo||DEFAULT_LOGO)}" alt=""></div><h1>${esc(b.name||"Event Pro")}</h1>${b.name2?`<div style="font-size:16px;font-weight:700;color:#b8860b;margin-top:2px">${esc(b.name2)}</div>`:""}<div class="tag">${esc(b.tagline||"One App – Complete Business Management")}</div></div>${pcs?`<div class="prof-ct">${pcs}</div>`:""}</div>
+ return `<div class="prof"><div class="prof-cover"></div><div class="prof-head"><div class="prof-logo"><img src="${esc(b.logo||DEFAULT_LOGO)}" alt=""></div><h1>${esc(b.name||"Event Pro")}</h1>${b.name2?`<div style="font-size:16px;font-weight:700;color:#b8860b;margin-top:2px">${esc(b.name2)}</div>`:""}<div class="tag">${esc(b.tagline||L("एक ऐप – पूरा बिज़नेस प्रबंधन","One App – Complete Business Management"))}</div></div>${pcs?`<div class="prof-ct">${pcs}</div>`:""}</div>
  ${b.auto?`<div class="warnbox" data-act="editbiz" style="cursor:pointer">✏️ ${L("अपना बिजनेस प्रोफाइल पूरा करें (नाम, मोबाइल, पता, लोगो) — यहाँ दबाएँ","Complete your business profile (name, phone, address, logo) — tap here")}</div>`:""}
  <div class="grid g4">
  ${modOn("bookings")?kpi("📋",L("कुल बुकिंग","Total bookings"),act.length,"","bookings")+kpi("📅",L("आज की बुकिंग","Today's bookings"),todayB,"info","bookings")+kpi("⏭️",L("आने वाली बुकिंग","Upcoming"),up,"info","bookings")+kpi("✅",L("पूरे हुए काम","Completed"),done,"ok","bookings"):""}
@@ -2496,23 +2501,23 @@ VIEWS.settings=()=>{
  const b=biz()||{},u=sp(localStorage.getItem(USER_KEY),{}),inv=b.inv||{},dark=themeIsDark(),lastBk=localStorage.getItem(LASTBK_KEY);
  const undo=sp(localStorage.getItem(UNDO_KEY),null);
  return pageHead("⚙️ "+L("सेटिंग्स","Settings"))+
- setS("🏢 Business Profile",true)+`<div>${DB.businesses.filter(x=>!x.del).map(x=>`<div class="li ${x.id===ACTIVE?"":"cancel"}" style="opacity:1" data-act="setbiz" data-id="${esc(x.id)}"><div class="top"><strong>${esc(x.name)}</strong>${x.id===ACTIVE?`<span class="pill ok">${L("चालू","Active")}</span>`:""}</div><div class="small muted">${esc(btL(x.type))}${x.phone?" • "+esc(x.phone):""}</div></div>`).join("")}
+ setS("🏢 "+L("बिज़नेस प्रोफाइल","Business Profile"),true)+`<div>${DB.businesses.filter(x=>!x.del).map(x=>`<div class="li ${x.id===ACTIVE?"":"cancel"}" style="opacity:1" data-act="setbiz" data-id="${esc(x.id)}"><div class="top"><strong>${esc(x.name)}</strong>${x.id===ACTIVE?`<span class="pill ok">${L("चालू","Active")}</span>`:""}</div><div class="small muted">${esc(btL(x.type))}${x.phone?" • "+esc(x.phone):""}</div></div>`).join("")}
  <button class="btn" data-act="editbiz">✏️ ${L("चालू प्रोफाइल एडिट करें","Edit current profile")}</button><button class="btn orange" data-act="newbiz">➕ ${L("नया व्यवसाय जोड़ें","Add new business")}</button></div></details>`+
- setS("👤 User Profile")+`<div><form data-form="user">${fld(L("आपका नाम","Your name"),inp("name",u.name||""))}${fld(L("मोबाइल","Mobile"),inp("phone",u.phone||"",'type="tel"'))}<div class="small muted" style="margin-top:6px">${L("Google खाता: ","Google account: ")}${CU?esc(CU.email||CU.displayName):L("लॉगिन नहीं","not logged in")} • ${L("भूमिका: ","Role: ")}<b>Admin</b></div><button class="btn" type="submit">${L("सेव करें","Save")}</button></form></div></details>`+
- setS("🎨 Theme")+`<div>${chipsHtml([["black","⚫ फुल ब्लैक"],["red","🔴 लाल"]],dark?"black":"red","theme")}</div></details>`+
- setS("🌐 Language")+`<div>${chipsHtml([["hi","हिंदी"],["en","English"]],LANG,"setlang")}<div class="small muted">${L("डेटा (स्टेटस, कैटेगरी आदि) जैसा आपने भरा वैसा ही रहता है; सिर्फ़ स्क्रीन की भाषा बदलती है।","Your data stays as entered; only the screen language changes.")}</div></div></details>`+
- setS("💾 Backup & Restore")+`<div><div class="small muted">${lastBk?L("आखिरी बैकअप: ","Last backup: ")+esc(new Date(lastBk).toLocaleString("en-IN")):L("अभी तक बैकअप नहीं लिया गया।","No backup taken yet.")}</div>
+ setS("👤 "+L("उपयोगकर्ता प्रोफाइल","User Profile"))+`<div><form data-form="user">${fld(L("आपका नाम","Your name"),inp("name",u.name||""))}${fld(L("मोबाइल","Mobile"),inp("phone",u.phone||"",'type="tel"'))}<div class="small muted" style="margin-top:6px">${L("Google खाता: ","Google account: ")}${CU?esc(CU.email||CU.displayName):L("लॉगिन नहीं","not logged in")} • ${L("भूमिका: ","Role: ")}<b>Admin</b></div><button class="btn" type="submit">${L("सेव करें","Save")}</button></form></div></details>`+
+ setS("🎨 "+L("थीम","Theme"))+`<div>${chipsHtml([["black",L("⚫ फुल ब्लैक","⚫ Full black")],["red",L("🔴 लाल","🔴 Red")]],dark?"black":"red","theme")}</div></details>`+
+ setS("🌐 "+L("भाषा","Language"))+`<div>${chipsHtml([["hi","हिंदी"],["en","English"]],LANG,"setlang")}<div class="small muted">${L("डेटा (स्टेटस, कैटेगरी आदि) जैसा आपने भरा वैसा ही रहता है; सिर्फ़ स्क्रीन की भाषा बदलती है।","Your data stays as entered; only the screen language changes.")}</div></div></details>`+
+ setS("💾 "+L("बैकअप और वापसी","Backup & Restore"))+`<div><div class="small muted">${lastBk?L("आखिरी बैकअप: ","Last backup: ")+esc(new Date(lastBk).toLocaleString("en-IN")):L("अभी तक बैकअप नहीं लिया गया।","No backup taken yet.")}</div>
  <button class="btn" data-act="backup">📥 ${L("पूरा बैकअप डाउनलोड करें (JSON)","Download full backup (JSON)")}</button><button class="btn sec" data-act="restorepick">📤 ${L("बैकअप Restore करें","Restore backup")}</button>${undo?`<button class="btn orange" data-act="restoreundo">↩ ${L("आखिरी Restore वापस लें","Undo last restore")} (${esc(new Date(undo.at).toLocaleString("en-IN"))})</button>`:""}
  <div class="small muted" style="margin-top:6px">${L("बैकअप में सभी व्यवसाय, ग्राहक, बुकिंग, भुगतान, स्टॉक, बिल, कर्मचारी और रिमाइंडर शामिल हैं। पुराने ऐप की बैकअप फाइल भी Restore होती है।","The backup contains all businesses, customers, bookings, payments, stock, bills, employees and reminders. Backups of the old app also restore.")}</div></div></details>`+
- setS("☁️ Firebase Sync Status")+`<div id="syncBox">${syncBoxHtml()}</div></details>`+
- setS("🔔 Notification Settings")+`<div><div class="sw"><span>${L("फोन नोटिफिकेशन","Phone notifications")}</span><button class="btn sm ${PREF.notif?"":"ghost"}" data-act="notifon" style="margin:0">${PREF.notif?L("चालू","On"):L("बंद","Off")}</button></div>
+ setS("☁️ "+L("क्लाउड सिंक की स्थिति","Firebase Sync Status"))+`<div id="syncBox">${syncBoxHtml()}</div></details>`+
+ setS("🔔 "+L("नोटिफिकेशन सेटिंग","Notification Settings"))+`<div><div class="sw"><span>${L("फोन नोटिफिकेशन","Phone notifications")}</span><button class="btn sm ${PREF.notif?"":"ghost"}" data-act="notifon" style="margin:0">${PREF.notif?L("चालू","On"):L("बंद","Off")}</button></div>
  <div class="sw"><span>${L("कितने दिन पहले याद दिलाएँ","Remind how many days before")}</span><select data-ch="remdays" style="width:90px">${[0,1,2,3,5,7].map(n=>`<option value="${n}" ${(PREF.remDays==null?2:PREF.remDays)===n?"selected":""}>${n}</option>`).join("")}</select></div></div></details>`+
- setS("🧾 Invoice Settings")+`<div><form data-form="invset"><div class="r2">${fld(L("बिल का प्रीफिक्स","Invoice prefix"),inp("prefix",inv.prefix||"INV"))}${fld(L("कोटेशन का प्रीफिक्स","Quotation prefix"),inp("qprefix",inv.qprefix||"QT"))}</div>${fld(L("डिफ़ॉल्ट GST %","Default GST %"),inp("gstPct",inv.gstPct||"",'type="number" step="any" min="0"'))}${fld(L("बिल पर शर्तें / नोट","Terms / notes on bill"),`<textarea name="terms">${esc(inv.terms||"")}</textarea>`)}
+ setS("🧾 "+L("बिल सेटिंग","Invoice Settings"))+`<div><form data-form="invset"><div class="r2">${fld(L("बिल का प्रीफिक्स","Invoice prefix"),inp("prefix",inv.prefix||"INV"))}${fld(L("कोटेशन का प्रीफिक्स","Quotation prefix"),inp("qprefix",inv.qprefix||"QT"))}</div>${fld(L("डिफ़ॉल्ट GST %","Default GST %"),inp("gstPct",inv.gstPct||"",'type="number" step="any" min="0"'))}${fld(L("बिल पर शर्तें / नोट","Terms / notes on bill"),`<textarea name="terms">${esc(inv.terms||"")}</textarea>`)}
  <div class="sw"><span>${L("बुकिंग के कारीगर भुगतान को खर्च में गिनें","Count booking worker payments as expense")}</span><input type="checkbox" name="countWorkers" value="1" ${PREF.countWorkers!==false?"checked":""}></div>
- <button class="btn" type="submit">${L("सेव करें","Save")}</button></form><div class="small muted">${L("UPI ID, QR और फोनपे / पेटीएम नंबर 'Business Profile' में भरें।","Fill UPI ID, QR and PhonePe / Paytm number in Business Profile.")}</div></div></details>`+
- setS("🗂️ Data Management")+`<div><button class="btn ghost" data-act="go" data-id="trash">🗑️ ${L("रीसायकल बिन","Recycle bin")} (${trashItems().length})</button><button class="btn sec" data-act="csvall">📊 ${L("बुकिंग Excel (CSV)","Bookings Excel (CSV)")}</button><button class="btn sec" data-act="go" data-id="reports">📊 ${L("रिपोर्ट","Reports")}</button>
+ <button class="btn" type="submit">${L("सेव करें","Save")}</button></form><div class="small muted">${L("UPI ID, QR और फोनपे / पेटीएम नंबर 'बिज़नेस प्रोफाइल' में भरें।","Fill UPI ID, QR and PhonePe / Paytm number in Business Profile.")}</div></div></details>`+
+ setS("🗂️ "+L("डेटा प्रबंधन","Data Management"))+`<div><button class="btn ghost" data-act="go" data-id="trash">🗑️ ${L("रीसायकल बिन","Recycle bin")} (${trashItems().length})</button><button class="btn sec" data-act="csvall">📊 ${L("बुकिंग Excel (CSV)","Bookings Excel (CSV)")}</button><button class="btn sec" data-act="go" data-id="reports">📊 ${L("रिपोर्ट","Reports")}</button>
  <div class="small muted" style="margin-top:6px">${L("डिलीट की गई चीज़ें पहले रीसायकल बिन में जाती हैं — गलती से डिलीट होने पर वापस ला सकते हैं।","Deleted things go to the Recycle bin first — you can restore them.")}</div></div></details>`+
- setS("ℹ️ App Information")+`<div><div class="kv"><span>${L("ऐप","App")}</span><b>Event Pro</b></div><div class="kv"><span>${L("वर्शन","Version")}</span><b>${APP_VERSION}</b></div><div class="kv"><span>${L("टैगलाइन","Tagline")}</span><b>हर कार्यक्रम का पूरा हिसाब — एक ऐप में</b></div>
+ setS("ℹ️ "+L("ऐप की जानकारी","App Information"))+`<div><div class="kv"><span>${L("ऐप","App")}</span><b>Event Pro</b></div><div class="kv"><span>${L("वर्शन","Version")}</span><b>${APP_VERSION}</b></div><div class="kv"><span>${L("टैगलाइन","Tagline")}</span><b>${L("हर कार्यक्रम का पूरा हिसाब — एक ऐप में","Complete accounts for every event, in one app")}</b></div>
  <button class="btn" data-act="install">📲 ${L("मोबाइल में Install करें","Install on phone")}</button><button class="btn sec" data-act="shareapp">📤 ${L("ऐप शेयर करें","Share app")}</button><button class="btn orange" data-act="chkupdate">🔄 ${L("अपडेट जाँचें","Check for update")}</button><button class="btn ghost" data-act="clearcache">🧹 ${L("ऐप कैश साफ करें (डेटा नहीं मिटता)","Clear app cache (data is kept)")}</button></div></details>`;
 };
 FORMS.user=f=>{const d=fd(f);localStorage.setItem(USER_KEY,JSON.stringify({name:d.name,phone:d.phone}));toast(L("सेव हो गया।","Saved."),"ok");return false};
@@ -2528,7 +2533,7 @@ function epApplyTheme(){let r=false;try{r=localStorage.getItem("ep_theme")==="re
  if(document.body)document.body.classList.toggle("dark",!r)}
 function epSetTheme(v){try{localStorage.setItem("ep_theme",v==="red"?"red":"black")}catch(e){}epApplyTheme()}
 ACT.theme=t=>{epSetTheme(t.dataset.id);refresh()};
-ACT.setlang=t=>{LANG=t.dataset.id;localStorage.setItem(OLD.lang,LANG);document.documentElement.lang=LANG;updateOffBar();refresh()};
+ACT.setlang=t=>epSetLang(t.dataset.id);
 CHG.remdays=t=>{PREF.remDays=+t.value;savePref();DBV++;refresh()};
 ACT.shareapp=()=>{
  const url=location.href.split("#")[0];
@@ -2654,8 +2659,9 @@ function registerSW(){
  setInterval(()=>{if(REG)REG.update().catch(()=>{})},30*60*1000);
 }
 function boot(){
- loadAll();epApplyTheme();
+ loadAll();epApplyTheme();epLangSync();
  document.documentElement.lang=LANG;
+ if(LANG==="en"){const t=document.querySelector("#splash span");if(t)t.textContent="Complete accounts for every event, in one app"}
  history.replaceState(null,"","#/hub");
  S.view=curView();renderAll();updateOffBar();
  initFirebase();registerSW();
@@ -3401,7 +3407,7 @@ const ACT={
  per(el){S.per=el.dataset.id;render()},
  pnav(el){const d=new Date(S.ref+"T00:00:00"),n=+el.dataset.n;if(S.per==="month")d.setMonth(d.getMonth()+n);else d.setFullYear(d.getFullYear()+n);S.ref=ymd(d);render()},
  etog(el){S.etype=el.dataset.id;render()},
- lang(){LANG=LANG==="hi"?"en":"hi";localStorage.setItem("bk_lang",LANG);render()},
+ lang(){LANG=LANG==="hi"?"en":"hi";localStorage.setItem("bk_lang",LANG);render();try{if(parent!==window&&parent.epSetLang)parent.epSetLang(LANG)}catch(e){}},
  back(){back()},
  opencalc(el){const P=layerOf(el);if(!P)return;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();push("calc",{dlg:true,sheet:true,P,build:buildCalc})},
  calcok(el){
@@ -3656,6 +3662,7 @@ applyTheme(document.documentElement.dataset.theme);
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 
 render();
+window.setHostLang=l=>{if(l!==LANG){LANG=l;closeMenu();render()}};
 <\/script>
 </body>
 </html>
@@ -3666,33 +3673,34 @@ const hub=document.getElementById("epHub"),bk=document.getElementById("bkWrap"),
 const E=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const it=(ic,t,a,id,tag)=>`<button class="it" data-hub="${a}"${id?` data-id="${id}"`:""}><i>${ic}</i><span>${t}</span>${tag?`<em>${tag}</em>`:""}<u>›</u></button>`;
 const barHtml=h=>{const v=h.replace(/^#\/?/,""),c=k=>k?"on":"";
- return `<button class="${c(v==="home"||v==="bookings")}" data-hub="go" data-id="home"><b>📅</b>बुकिंग</button><button class="${c(v==="bahi")}" data-hub="bk"><b>📒</b>लेन-देन</button><button class="${c(v==="hub")}" data-hub="hub"><b>🏠</b>होम</button><button class="${c(v==="invoices")}" data-hub="go" data-id="invoices"><b>🧾</b>बिल</button><button class="${c(v==="profile")}" data-hub="prof"><b>👤</b>प्रोफाइल</button>`};
+ return `<button class="${c(v==="home"||v==="bookings")}" data-hub="go" data-id="home"><b>📅</b>${L("बुकिंग","Bookings")}</button><button class="${c(v==="bahi")}" data-hub="bk"><b>📒</b>${L("लेन-देन","Len-den")}</button><button class="${c(v==="hub")}" data-hub="hub"><b>🏠</b>${L("होम","Home")}</button><button class="${c(v==="invoices")}" data-hub="go" data-id="invoices"><b>🧾</b>${L("बिल","Bill")}</button><button class="${c(v==="profile")}" data-hub="prof"><b>👤</b>${L("प्रोफाइल","Profile")}</button>`};
 function info(){let b={},ph="",logo="./logo.png";try{b=biz()||{};ph=[].concat(bizPhones(b)||[]).join(" • ");logo=b.logo||DEFAULT_LOGO}catch(e){}return{b,ph,logo}}
 function paint(){
  const{b,ph,logo}=info();
  hub.innerHTML=`<div class="hd"><button type="button" data-act="menu" aria-label="menu">⋮</button><img class="lg" src="${E(logo)}" alt=""><h1>${E(b.name||"Event Pro")}</h1><div class="sub">${E(ph||b.address||"")}</div></div>
- <h3>बुकिंग हिसाब</h3><div class="grp">${it("📅","बुकिंग","go","home")}${it("💰","मेरी बचत","go","savings")}${it("👥","ग्राहक सूची","go","customers")}</div>
- <h3>लेन-देन हिसाब</h3><div class="grp">${it("📒","हिसाब खाता","bk","","मिलेगा / देना")}${it("₹","खर्च और आय","bk")}${it("📊","रिपोर्ट","bk")}</div>
- <h3>अन्य</h3><div class="grp">${it("🧾","बिल / कोटेशन","go","invoices")}${it("📦","सामान सूची","go","stock")}${it("⚙️","सेटिंग और बैकअप","go","settings")}</div>
+ <h3>${L("बुकिंग हिसाब","Booking accounts")}</h3><div class="grp">${it("📅",L("बुकिंग","Bookings"),"go","home")}${it("💰",L("मेरी बचत","My savings"),"go","savings")}${it("👥",L("ग्राहक सूची","Customers"),"go","customers")}</div>
+ <h3>${L("लेन-देन हिसाब","Len-den accounts")}</h3><div class="grp">${it("📒",L("हिसाब खाता","Account book"),"bk","",L("मिलेगा / देना","Get / Give"))}${it("₹",L("खर्च और आय","Expense and income"),"bk")}${it("📊",L("रिपोर्ट","Report"),"bk")}</div>
+ <h3>${L("अन्य","Other")}</h3><div class="grp">${it("🧾",L("बिल / कोटेशन","Bill / Quote"),"go","invoices")}${it("📦",L("सामान सूची","Items list"),"go","stock")}${it("⚙️",L("सेटिंग और बैकअप","Settings and backup"),"go","settings")}</div>
  <div class="bar">${barHtml("#/hub")}</div>`;
 }
 function paintProf(){
  const{b,ph,logo}=info();let ty="";try{ty=btL(b.type)||""}catch(e){}
  const kv=(k,v)=>v?`<div class="kv"><span>${k}</span><b>${E(v)}</b></div>`:"";
  pf.innerHTML=`<div class="hd"><img class="lg" src="${E(logo)}" alt=""><h1>${E(b.name||"Event Pro")}</h1><div class="sub">${E(ty)}</div></div>
- <h3>प्रोफाइल की जानकारी</h3><div class="grp">${kv("नाम",b.name)}${kv("व्यवसाय",ty)}${kv("मोबाइल",ph||b.phone)}${kv("पता",b.address||b.addr||b.city)}${kv("ईमेल",b.email)}</div>
- <button class="ed" data-hub="edit">✏️ प्रोफाइल एडिट करें</button>
- <h3>अन्य</h3><div class="grp">${it("⚙️","सेटिंग और बैकअप","go","settings")}${it("🏠","होम पेज","hub")}</div>`;
+ <h3>${L("प्रोफाइल की जानकारी","Profile details")}</h3><div class="grp">${kv(L("नाम","Name"),b.name)}${kv(L("व्यवसाय","Business"),ty)}${kv(L("मोबाइल","Mobile"),ph||b.phone)}${kv(L("पता","Address"),b.address||b.addr||b.city)}${kv(L("ईमेल","Email"),b.email)}</div>
+ <button class="ed" data-hub="edit">✏️ ${L("प्रोफाइल एडिट करें","Edit profile")}</button>
+ <h3>${L("अन्य","Other")}</h3><div class="grp">${it("⚙️",L("सेटिंग और बैकअप","Settings and backup"),"go","settings")}${it("🏠",L("होम पेज","Home page"),"hub")}</div>`;
 }
 let last="",lastSig="";
 /* प्रोफाइल का नाम/लोगो/फ़ोन बदले (या डेटा बाद में लोड हो) तो होम दोबारा बने */
-const sig=()=>{const{b,ph,logo}=info();return[b.name,b.type,b.address,b.email,ph,logo].join("|")};
+const sig=()=>{const{b,ph,logo}=info();return[LANG,b.name,b.type,b.address,b.email,ph,logo].join("|")};
 function sync(){
  const h=location.hash,showHub=h==="#/hub",showBk=h==="#/bahi",showPf=h==="#/profile",isHome=h==="#/home"||h==="#/bookings";
  const sg=sig(),changed=last!==h||sg!==lastSig;
  if(showHub&&changed)paint();
  if(showPf&&changed)paintProf();
  last=h;lastSig=sg;
+ fab.setAttribute("aria-label",L("नई बुकिंग","New booking"));
  hub.hidden=!showHub;bk.hidden=!showBk;pf.hidden=!showPf;
  bar.hidden=showHub;bar.classList.toggle("over",showBk);
  if(!showHub)bar.innerHTML=barHtml(h);
@@ -3706,6 +3714,7 @@ function openBk(){
   f.srcdoc=document.getElementById("bkSrc").textContent.replace(/<\\\/script/g,"</script");
   bk.appendChild(f);
  }
+ epLangSync();
  location.hash="#/bahi";
 }
 function onHub(e){
@@ -3720,7 +3729,7 @@ function onHub(e){
 hub.addEventListener("click",onHub);bar.addEventListener("click",onHub);pf.addEventListener("click",onHub);
 window.addEventListener("hashchange",sync);window.addEventListener("popstate",sync);
 document.addEventListener("DOMContentLoaded",sync);
-setInterval(()=>{const h=location.hash;if(h!==last||(h!=="#/hub"&&bar.hidden)||(h==="#/hub"&&hub.hidden)||((h==="#/hub"||h==="#/profile")&&sig()!==lastSig))sync()},300);
+setInterval(()=>{const h=location.hash;if(h!==last||(h!=="#/hub"&&bar.hidden)||(h==="#/hub"&&hub.hidden)||sig()!==lastSig)sync()},300);
 const md=document.getElementById("modals");
 if(md)new MutationObserver(()=>{if(location.hash==="#/profile"&&!md.querySelector(".modal"))setTimeout(paintProf,150)}).observe(md,{childList:true,subtree:true});
 let hid=0;
