@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#3a1b09">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -295,8 +295,16 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #bkWrap .tp button{background:#ff9f1a;color:#000;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:14px;padding:8px 14px;cursor:pointer}
 #bkWrap iframe{flex:1;border:0;width:100%;background:#fff}
 #epHomeBtn{position:fixed;left:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:85;background:#000;color:#ff9f1a;border:2px solid #ff9f1a;border-radius:16px;font-weight:800;font-size:14px;padding:10px 14px;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
+#epProf .hd{background:#26272a;border-radius:0 0 50% 50%/0 0 36px 36px;text-align:center;padding:calc(28px + env(safe-area-inset-top)) 16px 30px}
+#epProf .lg{width:92px;height:92px;border-radius:50%;border:4px solid #ff9f1a;background:#000;object-fit:cover;display:block;margin:0 auto 10px}
+#epProf h1{margin:0;font-size:28px;font-weight:800}#epProf .sub{color:#a0a0a5;font-size:14px;margin-top:4px}
+#epProf h3{color:#ff9f1a;font-size:15px;font-weight:800;margin:22px 22px 8px}
+#epProf .grp{background:#1a1b1d;border:1px solid #2c2d30;border-radius:20px;margin:0 16px;overflow:hidden}
+#epProf .it{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid #2c2d30;color:#fff;font:inherit;font-size:17px;padding:15px 16px;text-align:left;cursor:pointer}
+#epProf .it:last-child{border-bottom:0}#epProf .it i{font-style:normal;font-size:22px;width:28px;text-align:center}
+#epProf .it span{flex:1}#epProf .it em{font-style:normal;color:#ff9f1a;font-size:13px}#epProf .it u{text-decoration:none;color:#777;font-size:22px}
 </style><style id="epBlack">
-:root,body,body.dark{--p:#ff9f1a;--pd:#e08a00;--gold:#2a2a2a;--bg:#000;--card:#141414;--text:#fff;--muted:#bdbdbd;--line:#2e2e2e;--soft:#1c1c1c;--input:#1c1c1c;--acc:#ff9f1a;--ok:#4ade80;--okbg:#0d3b1e;--warn:#fbbf24;--warnbg:#4a3508;--bad:#f87171;--badbg:#4a1515;--info:#60a5fa;--infobg:#142a55;--sh:none}
+:root,body,body.dark{--p:#b45f06;--pd:#ffb84d;--gold:#2a2a2a;--bg:#000;--card:#141414;--text:#fff;--muted:#bdbdbd;--line:#2e2e2e;--soft:#1c1c1c;--input:#1c1c1c;--acc:#ff9f1a;--ok:#4ade80;--okbg:#0d3b1e;--warn:#fbbf24;--warnbg:#4a3508;--bad:#f87171;--badbg:#4a1515;--info:#60a5fa;--infobg:#142a55;--sh:none}
 html,body,#main,#app{background:#000!important;color:#fff}
 #bnav{display:none!important}
 #topbar[data-big="1"]{display:none!important}
@@ -315,8 +323,10 @@ input::placeholder,textarea::placeholder{color:#8a8a8a}
 .li .paid{background:#0d3b1e!important;color:#bbf7d0!important}
 .bksec{color:#fff!important}
 .muted,.small{color:#bdbdbd}
-h1,h2,h3,h4,label,b,strong,th,td,p,span,div,button{border-color:#2e2e2e}
-.btn,.pbtn,button.p{color:#000}
+.li.bk-done .when{color:#fff!important}
+#splash{background:#000!important}
+.chip.on{color:#ffb84d!important;border-color:#ff9f1a!important}
+.btn.wa{background:#15803d!important;color:#fff!important}
 body.ep-home #app>.chips,body.ep-home #app>.savbtn,body.ep-home #bsum{display:none!important}
 body.ep-home #app{padding-top:calc(10px + env(safe-area-inset-top))}
 #app{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
@@ -335,6 +345,23 @@ body.ep-home #app{padding-top:calc(10px + env(safe-area-inset-top))}
 #epHub .grp{border-radius:16px}
 #epHub .it{font-size:15px;font-weight:800;padding:10px 14px;gap:12px}
 #epHub .it i{font-size:19px;width:24px}#epHub .it em{font-size:12px;font-weight:800}#epHub .it u{font-size:19px}
+
+#epProf{font-weight:700}
+#epProf .lg{width:72px;height:72px;margin-bottom:6px}
+#epProf h1{font-size:23px;font-weight:900}#epProf .sub{font-size:13px;font-weight:700}
+#epProf h3{font-size:13px;font-weight:900;margin:14px 20px 6px}
+#epProf .grp{border-radius:16px}
+#epProf .it{font-size:15px;font-weight:800;padding:10px 14px;gap:12px}
+#epProf .it i{font-size:19px;width:24px}#epProf .it em{font-size:12px;font-weight:800}#epProf .it u{font-size:19px}
+#epProf{position:fixed;inset:0;z-index:80;background:#000;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#epProf[hidden]{display:none!important}
+#epProf .hd{padding:calc(18px + env(safe-area-inset-top)) 16px 20px;border-radius:0 0 50% 50%/0 0 26px 26px;background:#26272a;text-align:center}
+#epProf .kv{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid #2c2d30;font-size:15px;font-weight:800}
+#epProf .kv:last-child{border-bottom:0}#epProf .kv span{color:#ff9f1a;white-space:nowrap}#epProf .kv b{text-align:right;color:#fff;word-break:break-word}
+#epProf .ed{display:block;width:calc(100% - 32px);margin:14px 16px 0;background:#ff9f1a;color:#000;border:0;border-radius:14px;font:inherit;font-size:16px;font-weight:900;padding:13px;cursor:pointer}
+#bkWrap{display:block;padding:env(safe-area-inset-top) 0 calc(62px + env(safe-area-inset-bottom))}
+#bkWrap iframe{display:block;width:100%;height:100%;border:0}
+#epBar.over{z-index:99992}
 </style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2585,7 +2612,8 @@ function boot(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 </script>
 <div id="epHub" hidden></div>
-<div id="bkWrap" hidden><div class="tp"><button type="button" id="bkBack">← Event Pro</button><b>📒 लेन-देन हिसाब</b></div></div>
+<div id="bkWrap" hidden></div>
+<div id="epProf" hidden></div>
 <nav id="epBar" hidden></nav>
 <button id="epFab" type="button" data-act="newbooking" aria-label="नई बुकिंग" hidden>＋</button>
 <script type="text/plain" id="bkSrc"><!doctype html>
@@ -3579,28 +3607,40 @@ render();
 </script>
 <script>
 (function(){
-const hub=document.getElementById("epHub"),bk=document.getElementById("bkWrap"),bar=document.getElementById("epBar"),fab=document.getElementById("epFab");
+const hub=document.getElementById("epHub"),bk=document.getElementById("bkWrap"),pf=document.getElementById("epProf"),bar=document.getElementById("epBar"),fab=document.getElementById("epFab");
 const E=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const it=(ic,t,a,id,tag)=>`<button class="it" data-hub="${a}"${id?` data-id="${id}"`:""}><i>${ic}</i><span>${t}</span>${tag?`<em>${tag}</em>`:""}<u>›</u></button>`;
-const barHtml=h=>{const v=h.replace(/^#\/?/,"");const on=k=>k?" on":"";
- return `<button class="${on(v==="home"||v==="bookings").trim()}" data-hub="go" data-id="home"><b>📅</b>बुकिंग</button><button data-hub="bk"><b>📒</b>लेन-देन</button><button class="${on(v==="hub").trim()}" data-hub="hub"><b>🏠</b>होम</button><button class="${on(v==="invoices").trim()}" data-hub="go" data-id="invoices"><b>🧾</b>बिल</button><button data-hub="prof"><b>👤</b>प्रोफाइल</button>`};
+const barHtml=h=>{const v=h.replace(/^#\/?/,""),c=k=>k?"on":"";
+ return `<button class="${c(v==="home"||v==="bookings")}" data-hub="go" data-id="home"><b>📅</b>बुकिंग</button><button class="${c(v==="bahi")}" data-hub="bk"><b>📒</b>लेन-देन</button><button class="${c(v==="hub")}" data-hub="hub"><b>🏠</b>होम</button><button class="${c(v==="invoices")}" data-hub="go" data-id="invoices"><b>🧾</b>बिल</button><button class="${c(v==="profile")}" data-hub="prof"><b>👤</b>प्रोफाइल</button>`};
+function info(){let b={},ph="",logo="./logo.png";try{b=biz()||{};ph=[].concat(bizPhones(b)||[]).join(" • ");logo=b.logo||DEFAULT_LOGO}catch(e){}return{b,ph,logo}}
 function paint(){
- let b={},ph="";try{b=biz()||{};ph=[].concat(bizPhones(b)||[]).join(" • ")}catch(e){}
- let logo="./logo.png";try{logo=b.logo||DEFAULT_LOGO}catch(e){}
+ const{b,ph,logo}=info();
  hub.innerHTML=`<div class="hd"><img class="lg" src="${E(logo)}" alt=""><h1>${E(b.name||"Event Pro")}</h1><div class="sub">${E(ph||b.address||"")}</div></div>
  <h3>बुकिंग हिसाब</h3><div class="grp">${it("📅","बुकिंग","go","home")}${it("💰","मेरी बचत","go","savings")}${it("👥","ग्राहक सूची","go","customers")}</div>
  <h3>लेन-देन हिसाब</h3><div class="grp">${it("📒","हिसाब खाता","bk","","मिलेगा / देना")}${it("₹","खर्च और आय","bk")}${it("📊","रिपोर्ट","bk")}</div>
  <h3>अन्य</h3><div class="grp">${it("🧾","बिल / कोटेशन","go","invoices")}${it("📦","सामान सूची","go","stock")}${it("⚙️","सेटिंग और बैकअप","go","settings")}</div>
  <div class="bar">${barHtml("#/hub")}</div>`;
 }
+function paintProf(){
+ const{b,ph,logo}=info();let ty="";try{ty=btL(b.type)||""}catch(e){}
+ const kv=(k,v)=>v?`<div class="kv"><span>${k}</span><b>${E(v)}</b></div>`:"";
+ pf.innerHTML=`<div class="hd"><img class="lg" src="${E(logo)}" alt=""><h1>${E(b.name||"Event Pro")}</h1><div class="sub">${E(ty)}</div></div>
+ <h3>प्रोफाइल की जानकारी</h3><div class="grp">${kv("नाम",b.name)}${kv("व्यवसाय",ty)}${kv("मोबाइल",ph||b.phone)}${kv("पता",b.address||b.addr||b.city)}${kv("ईमेल",b.email)}</div>
+ <button class="ed" data-hub="edit">✏️ प्रोफाइल एडिट करें</button>
+ <h3>अन्य</h3><div class="grp">${it("⚙️","सेटिंग और बैकअप","go","settings")}${it("🏠","होम पेज","hub")}</div>`;
+}
+let last="";
 function sync(){
- const h=location.hash,showHub=h==="#/hub",showBk=h==="#/bahi",isHome=h==="#/home"||h==="#/bookings";
- if(showHub)paint();
- hub.hidden=!showHub;bk.hidden=!showBk;
- bar.hidden=showHub||showBk;if(!bar.hidden)bar.innerHTML=barHtml(h);
+ const h=location.hash,showHub=h==="#/hub",showBk=h==="#/bahi",showPf=h==="#/profile",isHome=h==="#/home"||h==="#/bookings";
+ if(showHub&&last!==h)paint();
+ if(showPf&&last!==h)paintProf();
+ last=h;
+ hub.hidden=!showHub;bk.hidden=!showBk;pf.hidden=!showPf;
+ bar.hidden=showHub;bar.classList.toggle("over",showBk);
+ if(!showHub)bar.innerHTML=barHtml(h);
  fab.hidden=!isHome;
  document.body.classList.toggle("ep-home",isHome);
- document.documentElement.style.overflow=(showHub||showBk)?"hidden":"";
+ document.documentElement.style.overflow=(showHub||showBk||showPf)?"hidden":"";
 }
 function openBk(){
  if(!bk.querySelector("iframe")){
@@ -3616,12 +3656,15 @@ function onHub(e){
  if(a==="go")location.hash="#/"+t.dataset.id;
  else if(a==="hub")location.hash="#/hub";
  else if(a==="bk")openBk();
- else if(a==="prof"){try{closeAllModals();ACT.editbiz()}catch(x){}}
+ else if(a==="prof")location.hash="#/profile";
+ else if(a==="edit"){try{closeAllModals();ACT.editbiz()}catch(x){}}
 }
-hub.addEventListener("click",onHub);bar.addEventListener("click",onHub);
-document.getElementById("bkBack").onclick=()=>{location.hash="#/hub"};
-window.addEventListener("hashchange",sync);
+hub.addEventListener("click",onHub);bar.addEventListener("click",onHub);pf.addEventListener("click",onHub);
+window.addEventListener("hashchange",sync);window.addEventListener("popstate",sync);
 document.addEventListener("DOMContentLoaded",sync);
+setInterval(()=>{const h=location.hash;if(h!==last||(h!=="#/hub"&&bar.hidden)||(h==="#/hub"&&hub.hidden))sync()},300);
+const md=document.getElementById("modals");
+if(md)new MutationObserver(()=>{if(location.hash==="#/profile"&&!md.querySelector(".modal"))setTimeout(paintProf,150)}).observe(md,{childList:true,subtree:true});
 let hid=0;
 document.addEventListener("visibilitychange",()=>{
  if(document.hidden){hid=Date.now();return}
