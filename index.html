@@ -13,6 +13,8 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>
+// प्रीव्यू (about:srcdoc) में ब्राउज़र history बदलने नहीं देता — वहाँ ऐप रुके नहीं
+["pushState","replaceState"].forEach(function(k){var f=history[k];history[k]=function(){try{return f.apply(history,arguments)}catch(e){console.warn("history."+k,e.message)}}});
 // कोई भी JS गलती स्क्रीन के ऊपर लाल पट्टी में दिखेगी (समस्या पहचानने के लिए)
 window.addEventListener("error",function(e){
  var d=document.getElementById("errBar");
@@ -253,6 +255,23 @@ body.dark #app .li .top strong{color:#ffd9d4;background:#5a3a14}
 body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #toasts{bottom:calc(24px + env(safe-area-inset-bottom))}
 }
+/* बुकिंग कैटेगरी के रंग */
+.bksec{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;border-radius:10px;padding:13px 14px;margin:12px 0 4px;color:#fff;font-size:16.5px;font-weight:800;cursor:pointer;text-align:left}
+.bksec.up{background:#15803d}.bksec.done{background:#c40000}.bksec.can{background:#000}body.dark .bksec.can{border:1px solid #777}
+#app .li.bk-up{background:#e8f8ed}body.dark #app .li.bk-up{background:#11331f}
+#app .li.bk-up[data-av]::before{background-color:#15803d;color:#fff}
+#app .li.bk-up .top strong{color:#0f5c2c;background:#c9efd4}body.dark #app .li.bk-up .top strong{color:#c9efd4;background:#1b4a2e}
+#app .li.bk-up .when,#app .li.bk-up .due{background:#15803d;color:#fff}
+#app .li.bk-x{background:#000;opacity:1}
+#app .li.bk-x[data-av]::before{background-color:#333;color:#fff}
+#app .li.bk-x .top strong{color:#fff;background:#262626}
+#app .li.bk-x .when{background:#333;color:#fff}
+#app .li.bk-x .sub{color:#cfcfcf}
+#app .li.bk-x::after{border-bottom-color:#444}
+.savbtn{display:flex;justify-content:space-between;align-items:center;width:calc(100% - 20px);margin:8px 10px;padding:12px 14px;border:2px dashed #15803d;border-radius:12px;background:var(--card);color:var(--text);font-size:15.5px;font-weight:800;cursor:pointer}
+.savtotal{text-align:center;border:2px solid #15803d;border-radius:12px;padding:10px;margin:10px 0}
+.savtotal small{display:block;color:var(--muted)}.savtotal b{font-size:30px;color:var(--ok)}
+.savlist{background:var(--soft);border-radius:10px;padding:2px 10px;margin-bottom:6px}
 </style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,7 +353,7 @@ const inR=(d,a,b)=>!!d&&(!a||d>=a)&&(!b||d<=b);
 let LANG=localStorage.getItem(OLD.lang)==="en"?"en":"hi";
 const L=(hi,en)=>LANG==="en"&&en!=null?en:hi;
 
-const ST=[["बातचीत जारी","In talks","wait"],["पक्की","Confirmed","ok"],["काम शुरू","Work started","info"],["काम पूरा","Completed","done"],["रद्द","Cancelled","no"]];
+const ST=[["बातचीत जारी","In talks","wait"],["पक्की","Confirmed","ok"],["काम पूरा","Completed","done"],["रद्द","Cancelled","no"]];
 const stLabel=s=>{const x=ST.find(a=>a[0]===s)||ST[1];return x[0]==="पक्की"?L("पक्की बुकिंग","Confirmed"):L(x[0],x[1])};
 const stCls=s=>(ST.find(a=>a[0]===s)||ST[1])[2];
 const PM=[["कैश","Cash"],["UPI","UPI"],["बैंक ट्रांसफर","Bank transfer"],["अन्य","Other"]];
@@ -370,6 +389,7 @@ const MODS=[
  {k:"ledger",ic:"📒",hi:"आय-खर्च",en:"Income & Expense"},
  {k:"stock",ic:"📋",hi:"सामान सूची",en:"Items list"},
  {k:"invoices",ic:"🧾",hi:"बिल / कोटेशन",en:"Invoice / Quote"},
+ {k:"savings",ic:"💵",hi:"मेरी बचत",en:"My savings",core:1},
  {k:"reports",ic:"📊",hi:"रिपोर्ट",en:"Reports"},
  {k:"employees",ic:"👷",hi:"कर्मचारी",en:"Employees"},
  {k:"reminders",ic:"🔔",hi:"रिमाइंडर",en:"Reminders"},
@@ -513,6 +533,7 @@ function loadAll(){
  }else migrateLegacyLocal();
  Q=sp(localStorage.getItem(Q_KEY),{})||{};
  PREF=Object.assign({notif:false,countWorkers:true,remDays:2,role:"admin"},sp(localStorage.getItem(PREF_KEY),{}));
+ DB.bookings.forEach(x=>{if(x.status==="काम शुरू")x.status="पक्की"});
  ensureBusiness();DBV++;
 }
 function savePref(){try{localStorage.setItem(PREF_KEY,JSON.stringify(PREF))}catch(e){}}
@@ -763,7 +784,7 @@ setInterval(()=>{if(Object.keys(Q).length&&cloudOn)schedFlush(100)},45000);
 /* =====================================================================
    भाग 2: स्क्रीन ढांचा, डैशबोर्ड, बुकिंग, कारीगर भुगतान, ग्राहक, भुगतान
    ===================================================================== */
-const S={view:"home",
+const S={view:"home",sec:{},sv:{mode:"cal",year:null,open:""},
  bf:{q:"",per:"all",from:"",to:"",st:"all"},cf:{q:""},pf:{q:"",m:"all",per:"month",from:"",to:""},
  lf:{tab:"all",per:"month",from:"",to:""},sf:{q:"",tab:"items"},inf:{q:"",t:"all"},rf:{type:"summary",per:"month",from:"",to:""},
  ef:{date:todayStr(),month:todayStr().slice(0,7)},gq:""};
@@ -946,20 +967,23 @@ function filterBookings(){
 }
 function bookingCard(b){
  const bal=balance(b);
- return `<div class="li ${b.status==="काम पूरा"?"done":b.status==="रद्द"?"cancel":""}" data-act="details" data-id="${esc(b.id)}" data-av="${esc(avL(b.name))}">
+ return `<div class="li ${b.status==="काम पूरा"?"done bk-done":b.status==="रद्द"?"bk-x":"bk-up"}" data-act="details" data-id="${esc(b.id)}" data-av="${esc(avL(b.name))}">
  <div class="top"><strong>${esc(b.name||L("बिना नाम","No name"))}</strong><span class="when">${esc(dateRangeText(b))}</span></div>
  <div class="sub"><span class="subt">${esc(catL(b.category))}${num(b.guests)?" • "+esc(b.guests)+" "+L("प्लेट","plates"):""} • ${esc(stLabel(b.status))}</span>${b.status==="रद्द"?"":bal>0?`<span class="due">${L("बाकी","Due")} ${money(bal)}</span>`:`<span class="paid">✔ ${L("पूरा","Paid")}</span>`}</div></div>`;
 }
 function bookingListHtml(){
- const t=new Date();t.setHours(0,0,0,0);const tk=todayStr(),list=filterBookings();
- const open=list.filter(b=>b.status!=="काम पूरा"),done=list.filter(b=>b.status==="काम पूरा");
- open.sort((a,b)=>{const fa=(a.date||"")>=tk,fb=(b.date||"")>=tk;if(fa!==fb)return fa?-1:1;return fa?String(a.date).localeCompare(b.date):String(b.date).localeCompare(a.date)});
- done.sort((a,b)=>String(b.date).localeCompare(a.date));
- let h="";
- if(open.length)h+=`<h3 class="h3" style="margin:14px 0 4px">📅 ${L("आने वाली / चालू बुकिंग","Upcoming / active bookings")} (${open.length})</h3>`+open.map(bookingCard).join("");
- if(done.length)h+=`<div class="sechead">✅ ${L("काम पूरा","Completed")} (${done.length})</div>`+done.map(bookingCard).join("");
- return h||empty("📋",L("कोई बुकिंग नहीं मिली।","No bookings found."));
+ const tk=todayStr(),list=filterBookings(),F=S.bf;
+ const up=list.filter(b=>b.status!=="काम पूरा"&&b.status!=="रद्द"),done=list.filter(b=>b.status==="काम पूरा"),can=list.filter(b=>b.status==="रद्द");
+ up.sort((a,b)=>{const fa=(a.date||"")>=tk,fb=(b.date||"")>=tk;if(fa!==fb)return fa?-1:1;return fa?String(a.date).localeCompare(b.date):String(b.date).localeCompare(a.date)});
+ const latest=(a,b)=>String(b.date).localeCompare(a.date);done.sort(latest);can.sort(latest);
+ const filtered=!!F.q.trim()||F.st!=="all"||F.per!=="all";
+ const sec=(k,ic,title,l)=>{
+  const open=k in S.sec?S.sec[k]:(filtered?l.length>0:k==="up");
+  return `<button type="button" class="bksec ${k}" data-act="bksec" data-id="${k}" data-open="${open?1:0}" aria-expanded="${open}"><span>${ic} ${title} (${l.length})</span><b>${open?"▲":"▼"}</b></button>`+(open?(l.map(bookingCard).join("")||`<div class="small muted" style="padding:10px 14px">${L("कोई बुकिंग नहीं।","No bookings.")}</div>`):"");
+ };
+ return sec("up","📅",L("आने वाली बुकिंग","Upcoming bookings"),up)+sec("done","✅",L("काम पूरा बुकिंग","Completed bookings"),done)+sec("can","✖",L("रद्द हुई बुकिंग","Cancelled bookings"),can);
 }
+ACT.bksec=t=>{S.sec[t.dataset.id]=t.dataset.open!=="1";el("blist").innerHTML=bookingListHtml()};
 VIEWS.bookings=()=>{
  const F=S.bf,list=filterBookings(),tot=list.filter(b=>b.status!=="रद्द");
  return pageHead("📋 "+L("बुकिंग की सूची","Booking list"),`<button class="btn" data-act="newbooking">➕ ${L("नई बुकिंग","New booking")}</button>`)+
@@ -971,12 +995,41 @@ VIEWS.bookings=()=>{
 const avL=n=>{const t=String(n||"").trim();return t?Array.from(t)[0].toUpperCase():"👤"};
 VIEWS.home=()=>{
  const F=S.bf,tot=filterBookings().filter(b=>b.status!=="रद्द");
- return chipsHtml([["all",L("सभी","All")],["pending",L("पेंडिंग","Pending")],["done",L("पूरी हुई","Completed")],["cancel",L("रद्द","Cancelled")],["due",L("भुगतान बाकी","Payment due")]],F.st,"bst")+`<div class="small muted" id="bsum" style="padding:2px 14px">${bkSummary(tot)}</div><div id="blist">${bookingListHtml()}</div>`;
+ return chipsHtml([["all",L("सभी","All")],["pending",L("पेंडिंग","Pending")],["done",L("पूरी हुई","Completed")],["cancel",L("रद्द","Cancelled")],["due",L("भुगतान बाकी","Payment due")]],F.st,"bst")+`<button type="button" class="savbtn" data-act="go" data-id="savings"><span>💵 ${L("मेरी बचत — महीना / साल का हिसाब","My savings — monthly / yearly")}</span><b>›</b></button><div class="small muted" id="bsum" style="padding:2px 14px">${bkSummary(tot)}</div><div id="blist">${bookingListHtml()}</div>`;
 };
 const bkSummary=l=>L("कुल","Total")+" "+l.length+" • "+money(l.reduce((s,b)=>s+num(b.amount),0))+" • "+L("बाकी","Due")+" "+money(l.reduce((s,b)=>s+balance(b),0));
-INP.bq=t=>{S.bf.q=t.value;el("blist").innerHTML=bookingListHtml();el("bsum").textContent=bkSummary(filterBookings().filter(b=>b.status!=="रद्द"))};
-ACT.bper=t=>{S.bf.per=t.dataset.id;refresh()};ACT.bst=t=>{S.bf.st=t.dataset.id;refresh()};
+INP.bq=t=>{S.bf.q=t.value;S.sec={};el("blist").innerHTML=bookingListHtml();el("bsum").textContent=bkSummary(filterBookings().filter(b=>b.status!=="रद्द"))};
+ACT.bper=t=>{S.bf.per=t.dataset.id;S.sec={};refresh()};ACT.bst=t=>{S.bf.st=t.dataset.id;S.sec={};refresh()};
 INP.bdate=t=>{S.bf[t.dataset.k]=t.value;el("blist").innerHTML=bookingListHtml();el("bsum").textContent=bkSummary(filterBookings().filter(b=>b.status!=="रद्द"))};
+
+/* ---------- मेरी बचत (सिर्फ़ मालिक के लिए — PDF / WhatsApp में नहीं जाती) ---------- */
+const savYear=(d,mode)=>{const y=+d.slice(0,4);return mode==="fy"&&+d.slice(5,7)<4?y-1:y};
+const savYearLabel=(y,mode)=>mode==="fy"?y+"-"+String(y+1).slice(2):String(y);
+VIEWS.savings=()=>{
+ const V=S.sv,mode=V.mode,all=rows("bookings").filter(b=>b.status!=="रद्द"&&b.date&&(num(b.ownerSaving)>0||ownerSum(b.workers)>0));
+ const now=savYear(todayStr(),mode),years=Array.from(new Set(all.map(b=>savYear(b.date,mode)).concat(now))).sort((a,b)=>b-a);
+ const year=years.includes(V.year)?V.year:now,list=all.filter(b=>savYear(b.date,mode)===year);
+ const sum=l=>r2(l.reduce((s,b)=>s+num(b.ownerSaving),0)),isDone=b=>b.status==="काम पूरा";
+ const done=sum(list.filter(isDone)),rest=sum(list.filter(b=>!isDone(b))),own=r2(list.reduce((s,b)=>s+ownerSum(b.workers),0));
+ const names=LANG==="en"?["January","February","March","April","May","June","July","August","September","October","November","December"]:["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+ const months=Array.from({length:12},(_,i)=>{const m=mode==="fy"?(i+3)%12:i,y=mode==="fy"&&m<3?year+1:year;return{key:y+"-"+pad(m+1),label:names[m]+" "+y}});
+ const monthRows=months.map(m=>{
+  const l=list.filter(b=>b.date.slice(0,7)===m.key).sort((a,b)=>a.date.localeCompare(b.date)),open=V.open===m.key&&l.length;
+  return `<div class="kv savm" ${l.length?`data-act="savmonth" data-id="${m.key}" style="cursor:pointer"`:""}><span>${l.length?(open?"▲":"▼"):"•"} ${m.label}${l.length?` <small class="muted">(${l.length})</small>`:""}</span><b>${money(sum(l))}</b></div>`+
+  (open?`<div class="savlist">${l.map(b=>`<div class="kv" data-act="details" data-id="${esc(b.id)}" style="cursor:pointer"><span><b>${esc(b.name)}</b><br><small>${esc(fmtDate(b.date))} • ${esc(catL(b.category))} • ${esc(stLabel(b.status))}${ownerSum(b.workers)>0?" • "+L("स्वयं की कमाई","Owner earning")+" "+money(ownerSum(b.workers)):""}</small></span><b>${money(b.ownerSaving)}</b></div>`).join("")}</div>`:"");
+ }).join("");
+ return pageHead("💵 "+L("मेरी बचत","My savings"))+
+ `<div class="card">${chipsHtml([["cal",L("साल (जन–दिस)","Calendar year")],["fy",L("वित्त वर्ष (अप्रैल–मार्च)","Financial year")]],mode,"savmode")}${chipsHtml(years.map(y=>[y,savYearLabel(y,mode)]),year,"savyear")}
+ <div class="savtotal"><small>${L("कुल मेरी बचत","Total savings")} • ${savYearLabel(year,mode)}</small><b>${money(done+rest)}</b></div>
+ <div class="kv"><span>✅ ${L("काम पूरा बुकिंग से","From completed work")}</span><b>${money(done)}</b></div>
+ <div class="kv"><span>📅 ${L("बाकी बुकिंग से (अभी पूरी नहीं)","From bookings not yet completed")}</span><b>${money(rest)}</b></div>
+ ${own>0?`<div class="kv"><span>👷 ${L("स्वयं की कमाई (अलग)","Owner earning (separate)")}</span><b>${money(own)}</b></div><div class="kv"><span>${L("बचत + स्वयं की कमाई","Savings + owner earning")}</span><b>${money(done+rest+own)}</b></div>`:""}</div>
+ <div class="card"><h3>🗓️ ${L("महीने के हिसाब से","Month by month")}</h3>${monthRows}</div>
+ <div class="small muted" style="padding:0 14px">🔒 ${L("महीना बुकिंग की आरंभ तारीख से गिना जाता है। रद्द बुकिंग शामिल नहीं हैं। यह पेज PDF या मैसेज में नहीं जाता।","Months follow the booking start date. Cancelled bookings are excluded. This page is never sent in PDFs or messages.")}</div>`;
+};
+ACT.savmode=t=>{S.sv.mode=t.dataset.id;S.sv.year=null;S.sv.open="";refresh()};
+ACT.savyear=t=>{S.sv.year=+t.dataset.id;S.sv.open="";refresh()};
+ACT.savmonth=t=>{S.sv.open=S.sv.open===t.dataset.id?"":t.dataset.id;refresh()};
 
 let formWorkers=[],formTasks=[];
 function otherBoxHtml(){
@@ -1017,7 +1070,7 @@ function openBookingForm(id,pre){
  <div class="r2">${fld(L("एडवांस का माध्यम","Advance method"),sel("advMethod",PM.map(m=>[m[0],pmL(m[0])]),ap?ap.method:"कैश"))}${fld(L("भुगतान की अंतिम तारीख","Payment due date"),inp("payDue",v.payDue||"",`type="date"`))}</div>
  <div class="sect" style="border:2px dashed #15803d;border-radius:12px;padding:8px 10px;margin:8px 0;background:rgba(21,128,61,.07)">${fld(L("💵 मेरी बचत ₹ (सिर्फ़ मालिक के लिए)","💵 My saving ₹ (owner only)"),inp("ownerSaving",v.ownerSaving||"",'type="number" inputmode="decimal" min="0" step="any" placeholder="0" data-in="bkcalc"'))}<div class="small muted">🔒 ${L("यह रकम ग्राहक की PDF / बिल में नहीं जाती। जैसे: ग्राहक को कारीगर ₹1000 दिखाया, दिए ₹800 → यहाँ ₹200 लिखें।","This amount never goes into the customer PDF / bill. E.g. worker shown as ₹1000, paid ₹800 → enter ₹200.")}</div></div>
 <div class="calc" id="bkSum"></div>
- ${fld(L("काम की स्थिति","Work status"),sel("status",ST.map(s=>[s[0],stLabel(s[0])]),v.status))}
+ ${fld(L("काम की स्थिति","Work status"),sel("status",ST.map(s=>[s[0],stLabel(s[0])]),validStatus(v.status||"पक्की")))}
  <div class="small muted">${L("ℹ️ काम की तारीख बीतने पर भी बुकिंग अपने-आप पूरी नहीं होती — काम पूरा होने पर आप खुद स्टेटस बदलें।","ℹ️ A booking is never completed automatically — you confirm it yourself.")}</div>
  ${fld(L("नोट्स","Notes"),`<textarea name="notes" placeholder="${L("अतिरिक्त जानकारी","Additional information")}">${esc(v.notes||"")}</textarea>`)}
  <button type="submit" class="btn">${b?L("बदलाव सेव करें","Save changes"):L("बुकिंग सेव करें","Save booking")}</button><button type="button" class="btn sec" data-act="mclose">${L("रद्द करें","Cancel")}</button>
