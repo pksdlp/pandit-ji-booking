@@ -295,7 +295,48 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #bkWrap .tp button{background:#ff9f1a;color:#000;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:14px;padding:8px 14px;cursor:pointer}
 #bkWrap iframe{flex:1;border:0;width:100%;background:#fff}
 #epHomeBtn{position:fixed;left:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:85;background:#000;color:#ff9f1a;border:2px solid #ff9f1a;border-radius:16px;font-weight:800;font-size:14px;padding:10px 14px;box-shadow:0 4px 12px rgba(0,0,0,.4);cursor:pointer}
-</style></head>
+</style><style id="epBlack">
+:root,body,body.dark{--p:#ff9f1a;--pd:#e08a00;--gold:#2a2a2a;--bg:#000;--card:#141414;--text:#fff;--muted:#bdbdbd;--line:#2e2e2e;--soft:#1c1c1c;--input:#1c1c1c;--acc:#ff9f1a;--ok:#4ade80;--okbg:#0d3b1e;--warn:#fbbf24;--warnbg:#4a3508;--bad:#f87171;--badbg:#4a1515;--info:#60a5fa;--infobg:#142a55;--sh:none}
+html,body,#main,#app{background:#000!important;color:#fff}
+#bnav{display:none!important}
+#topbar[data-big="1"]{display:none!important}
+#stick{background:#000}
+#topbar{background:#141414!important;color:#fff!important;border-bottom:1px solid #2e2e2e!important}
+#topbar *{color:inherit}
+.card,.li,.sheet,.modal .sheet,input,select,textarea,.savlist,.custbks{background:var(--card)!important;color:#fff!important;border-color:#2e2e2e}
+input,select,textarea{background:#1c1c1c!important}
+input::placeholder,textarea::placeholder{color:#8a8a8a}
+.li.bk-up{background:#0d2a17!important;border-color:#15803d!important}
+.li.bk-done{background:#2a0d0d!important;border-color:#b91c1c!important}
+.li.bk-x{background:#000!important;border:1px solid #555!important}
+.li .top strong,.li .sub,.li .subt,.li .when{color:#fff!important}
+.li .when,.li .subt{color:#d0d0d0!important}
+.li .due{background:#4a1515!important;color:#fecaca!important}
+.li .paid{background:#0d3b1e!important;color:#bbf7d0!important}
+.bksec{color:#fff!important}
+.muted,.small{color:#bdbdbd}
+h1,h2,h3,h4,label,b,strong,th,td,p,span,div,button{border-color:#2e2e2e}
+.btn,.pbtn,button.p{color:#000}
+body.ep-home #app>.chips,body.ep-home #app>.savbtn,body.ep-home #bsum{display:none!important}
+body.ep-home #app{padding-top:calc(10px + env(safe-area-inset-top))}
+#app{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+#epBar,#epHub .bar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#141414;border-top:1px solid #2e2e2e;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+#epBar{z-index:85}
+#epBar[hidden],#epFab[hidden]{display:none!important}
+#epBar button,#epHub .bar button{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:11.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;border-radius:14px;cursor:pointer}
+#epBar button b,#epHub .bar button b{font-size:20px;font-weight:400}
+#epBar button.on,#epHub .bar button.on{background:#2c2d30;color:#ff9f1a}
+#epFab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:86;width:56px;height:56px;border-radius:18px;border:0;background:#ff9f1a;color:#000;font-size:32px;font-weight:800;line-height:1;box-shadow:0 4px 12px rgba(0,0,0,.6);cursor:pointer}
+#epHub{font-weight:700}
+#epHub .hd{padding:calc(18px + env(safe-area-inset-top)) 16px 20px;border-radius:0 0 50% 50%/0 0 26px 26px}
+#epHub .lg{width:72px;height:72px;margin-bottom:6px}
+#epHub h1{font-size:23px;font-weight:900}#epHub .sub{font-size:13px;font-weight:700}
+#epHub h3{font-size:13px;font-weight:900;margin:14px 20px 6px}
+#epHub .grp{border-radius:16px}
+#epHub .it{font-size:15px;font-weight:800;padding:10px 14px;gap:12px}
+#epHub .it i{font-size:19px;width:24px}#epHub .it em{font-size:12px;font-weight:800}#epHub .it u{font-size:19px}
+</style>
+</head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -903,7 +944,7 @@ function paintNav(){
  const bz=biz()||{};
  el("side").innerHTML=`<div class="side-logo"><img src="${esc(bz.logo||DEFAULT_LOGO)}" alt=""><div>Event Pro</div></div>`+MODS.filter(m=>!m.hidden&&(m.core||modOn(m.k))).map(m=>`<button class="${on(m.k)}" data-act="go" data-id="${m.k}"><span>${m.ic}</span>${L(m.hi,m.en)}</button>`).join("");
 }
-function themeIsDark(){const t=localStorage.getItem(OLD.theme);return t==="1"||(t===null&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)}
+function themeIsDark(){return true}
 function updateOffBar(){const b=el("offBar");if(!b)return;b.textContent=L("📴 ऑफलाइन — डेटा फोन में सुरक्षित है, इंटरनेट आने पर अपने-आप सिंक होगा।","📴 Offline — data is safe on this phone and will sync automatically when internet returns.");b.classList.toggle("hidden",navigator.onLine!==false)}
 
 document.addEventListener("click",e=>{
@@ -2533,7 +2574,7 @@ function registerSW(){
 function boot(){
  loadAll();
  document.documentElement.lang=LANG;
- if(!location.hash)history.replaceState(null,"","#/hub");
+ history.replaceState(null,"","#/hub");
  S.view=curView();renderAll();updateOffBar();
  initFirebase();registerSW();
  setTimeout(()=>{const s=el("splash");s.classList.add("out");setTimeout(()=>s.remove(),600)},650);
@@ -2545,7 +2586,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </script>
 <div id="epHub" hidden></div>
 <div id="bkWrap" hidden><div class="tp"><button type="button" id="bkBack">← Event Pro</button><b>📒 लेन-देन हिसाब</b></div></div>
-<button id="epHomeBtn" type="button" hidden>🏠 होम</button>
+<nav id="epBar" hidden></nav>
+<button id="epFab" type="button" data-act="newbooking" aria-label="नई बुकिंग" hidden>＋</button>
 <script type="text/plain" id="bkSrc"><!doctype html>
 <html lang="hi" data-theme="gold">
 <head>
@@ -3537,9 +3579,11 @@ render();
 </script>
 <script>
 (function(){
-const hub=document.getElementById("epHub"),bk=document.getElementById("bkWrap"),hb=document.getElementById("epHomeBtn");
+const hub=document.getElementById("epHub"),bk=document.getElementById("bkWrap"),bar=document.getElementById("epBar"),fab=document.getElementById("epFab");
 const E=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const it=(ic,t,a,id,tag)=>`<button class="it" data-hub="${a}"${id?` data-id="${id}"`:""}><i>${ic}</i><span>${t}</span>${tag?`<em>${tag}</em>`:""}<u>›</u></button>`;
+const barHtml=h=>{const v=h.replace(/^#\/?/,"");const on=k=>k?" on":"";
+ return `<button class="${on(v==="home"||v==="bookings").trim()}" data-hub="go" data-id="home"><b>📅</b>बुकिंग</button><button data-hub="bk"><b>📒</b>लेन-देन</button><button class="${on(v==="hub").trim()}" data-hub="hub"><b>🏠</b>होम</button><button class="${on(v==="invoices").trim()}" data-hub="go" data-id="invoices"><b>🧾</b>बिल</button><button data-hub="prof"><b>👤</b>प्रोफाइल</button>`};
 function paint(){
  let b={},ph="";try{b=biz()||{};ph=[].concat(bizPhones(b)||[]).join(" • ")}catch(e){}
  let logo="./logo.png";try{logo=b.logo||DEFAULT_LOGO}catch(e){}
@@ -3547,13 +3591,15 @@ function paint(){
  <h3>बुकिंग हिसाब</h3><div class="grp">${it("📅","बुकिंग","go","home")}${it("💰","मेरी बचत","go","savings")}${it("👥","ग्राहक सूची","go","customers")}</div>
  <h3>लेन-देन हिसाब</h3><div class="grp">${it("📒","हिसाब खाता","bk","","मिलेगा / देना")}${it("₹","खर्च और आय","bk")}${it("📊","रिपोर्ट","bk")}</div>
  <h3>अन्य</h3><div class="grp">${it("🧾","बिल / कोटेशन","go","invoices")}${it("📦","सामान सूची","go","stock")}${it("⚙️","सेटिंग और बैकअप","go","settings")}</div>
- <div class="bar"><button data-hub="go" data-id="home"><b>📅</b>बुकिंग</button><button data-hub="bk"><b>📒</b>लेन-देन</button><button class="on"><b>🏠</b>होम</button><button data-hub="go" data-id="invoices"><b>🧾</b>बिल</button><button data-hub="prof"><b>👤</b>प्रोफाइल</button></div>`;
+ <div class="bar">${barHtml("#/hub")}</div>`;
 }
 function sync(){
- const h=location.hash;
- const showHub=h==="#/hub",showBk=h==="#/bahi";
+ const h=location.hash,showHub=h==="#/hub",showBk=h==="#/bahi",isHome=h==="#/home"||h==="#/bookings";
  if(showHub)paint();
- hub.hidden=!showHub;bk.hidden=!showBk;hb.hidden=showHub||showBk;
+ hub.hidden=!showHub;bk.hidden=!showBk;
+ bar.hidden=showHub||showBk;if(!bar.hidden)bar.innerHTML=barHtml(h);
+ fab.hidden=!isHome;
+ document.body.classList.toggle("ep-home",isHome);
  document.documentElement.style.overflow=(showHub||showBk)?"hidden":"";
 }
 function openBk(){
@@ -3564,16 +3610,24 @@ function openBk(){
  }
  location.hash="#/bahi";
 }
-hub.addEventListener("click",e=>{
+function onHub(e){
  const t=e.target.closest("[data-hub]");if(!t)return;
  const a=t.dataset.hub;
  if(a==="go")location.hash="#/"+t.dataset.id;
+ else if(a==="hub")location.hash="#/hub";
  else if(a==="bk")openBk();
- else if(a==="prof"){location.hash="#/home";setTimeout(()=>{try{ACT.editbiz()}catch(x){}},50)}
-});
+ else if(a==="prof"){try{closeAllModals();ACT.editbiz()}catch(x){}}
+}
+hub.addEventListener("click",onHub);bar.addEventListener("click",onHub);
 document.getElementById("bkBack").onclick=()=>{location.hash="#/hub"};
-hb.onclick=()=>{location.hash="#/hub"};
 window.addEventListener("hashchange",sync);
+document.addEventListener("DOMContentLoaded",sync);
+let hid=0;
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){hid=Date.now();return}
+ if(hid&&Date.now()-hid>120000&&!document.querySelector("#modals .modal")&&location.hash!=="#/hub")location.hash="#/hub";
+ hid=0;
+});
 sync();
 })();
 </script>
