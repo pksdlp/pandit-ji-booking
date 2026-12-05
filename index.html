@@ -404,6 +404,7 @@ html[data-ept="red"] #epBar button.on,html[data-ept="red"] #epHub .bar button.on
 </head>
 <body>
 <div id="splash"><img id="spLogo" src="./logo.png" alt=""><b id="spName">Event Pro</b><span>हर कार्यक्रम का पूरा हिसाब — एक ऐप में</span></div>
+<script>try{var d=JSON.parse(localStorage.getItem("wm2_db")).data.businesses,id=localStorage.getItem("wm2_active"),b=d.filter(function(x){return x.id===id&&!x.del})[0]||d.filter(function(x){return !x.del})[0];if(b.name)document.getElementById("spName").textContent=b.name;var g=b.logo||localStorage.getItem("ep_logo_"+b.id);if(g)document.getElementById("spLogo").src=g}catch(e){}</script>
 <div id="offBar" class="hidden"></div>
 <aside id="side"></aside>
 <div id="main"><div id="stick"><nav id="bnav"></nav><header id="topbar"></header></div><main id="app"></main></div>
@@ -3683,12 +3684,15 @@ function paintProf(){
  <button class="ed" data-hub="edit">✏️ प्रोफाइल एडिट करें</button>
  <h3>अन्य</h3><div class="grp">${it("⚙️","सेटिंग और बैकअप","go","settings")}${it("🏠","होम पेज","hub")}</div>`;
 }
-let last="";
+let last="",lastSig="";
+/* प्रोफाइल का नाम/लोगो/फ़ोन बदले (या डेटा बाद में लोड हो) तो होम दोबारा बने */
+const sig=()=>{const{b,ph,logo}=info();return[b.name,b.type,b.address,b.email,ph,logo].join("|")};
 function sync(){
  const h=location.hash,showHub=h==="#/hub",showBk=h==="#/bahi",showPf=h==="#/profile",isHome=h==="#/home"||h==="#/bookings";
- if(showHub&&last!==h)paint();
- if(showPf&&last!==h)paintProf();
- last=h;
+ const sg=sig(),changed=last!==h||sg!==lastSig;
+ if(showHub&&changed)paint();
+ if(showPf&&changed)paintProf();
+ last=h;lastSig=sg;
  hub.hidden=!showHub;bk.hidden=!showBk;pf.hidden=!showPf;
  bar.hidden=showHub;bar.classList.toggle("over",showBk);
  if(!showHub)bar.innerHTML=barHtml(h);
@@ -3716,7 +3720,7 @@ function onHub(e){
 hub.addEventListener("click",onHub);bar.addEventListener("click",onHub);pf.addEventListener("click",onHub);
 window.addEventListener("hashchange",sync);window.addEventListener("popstate",sync);
 document.addEventListener("DOMContentLoaded",sync);
-setInterval(()=>{const h=location.hash;if(h!==last||(h!=="#/hub"&&bar.hidden)||(h==="#/hub"&&hub.hidden))sync()},300);
+setInterval(()=>{const h=location.hash;if(h!==last||(h!=="#/hub"&&bar.hidden)||(h==="#/hub"&&hub.hidden)||((h==="#/hub"||h==="#/profile")&&sig()!==lastSig))sync()},300);
 const md=document.getElementById("modals");
 if(md)new MutationObserver(()=>{if(location.hash==="#/profile"&&!md.querySelector(".modal"))setTimeout(paintProf,150)}).observe(md,{childList:true,subtree:true});
 let hid=0;
