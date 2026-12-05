@@ -1,9 +1,9 @@
 {
- "name": "WORK MANAGER",
- "short_name": "WORK MANAGER",
+ "name": "पंडित जी बुकिंग",
+ "short_name": "पंडित जी बुकिंग",
  "description": "One App – Complete Business Management",
- "id": "./",
- "start_url": "./index.html",
+ "id": "./?app=pandit-booking-v2",
+ "start_url": "./index.html?app=pandit-booking-v2",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
