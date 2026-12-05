@@ -390,6 +390,14 @@ html[data-ept="red"] #epBar,html[data-ept="red"] #epHub .bar{background:#fff;bor
 html[data-ept="red"] #epBar button,html[data-ept="red"] #epHub .bar button{color:#2a1414}
 html[data-ept="red"] #epBar button.on,html[data-ept="red"] #epHub .bar button.on{background:#fde2de;color:#b71c1c}
 </style>
+<style id="epMenu">
+[data-act="menu"]{display:none!important}
+#epHub [data-act="menu"]{display:flex!important;position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;width:40px;height:40px;align-items:center;justify-content:center;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;font-weight:900;line-height:1;cursor:pointer;z-index:2}
+#epHub .hd{position:relative}
+.wa-ov{z-index:100000!important}
+.modal{z-index:100001!important}
+#toasts{z-index:100002!important}
+</style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1027,7 +1035,7 @@ ACT.menu=()=>{
 };
 ACT.wamclose=closeWaMenu;
 ACT.mgo=t=>{closeWaMenu(true);closeAllModals();go(t.dataset.id)};
-ACT.mprof=()=>{closeWaMenu(true);ACT.editbiz()};
+ACT.mprof=()=>{closeWaMenu(true);closeAllModals();location.hash="#/profile"};
 ACT.mbiz=()=>{closeWaMenu(true);ACT.bizswitch()};
 ACT.mlang=()=>{closeWaMenu(true);ACT.lang()};
 ACT.goback=()=>{closeAllModals();if(S.pushed&&history.length>1)history.back();else go("home")};
@@ -3649,7 +3657,7 @@ const barHtml=h=>{const v=h.replace(/^#\/?/,""),c=k=>k?"on":"";
 function info(){let b={},ph="",logo="./logo.png";try{b=biz()||{};ph=[].concat(bizPhones(b)||[]).join(" • ");logo=b.logo||DEFAULT_LOGO}catch(e){}return{b,ph,logo}}
 function paint(){
  const{b,ph,logo}=info();
- hub.innerHTML=`<div class="hd"><img class="lg" src="${E(logo)}" alt=""><h1>${E(b.name||"Event Pro")}</h1><div class="sub">${E(ph||b.address||"")}</div></div>
+ hub.innerHTML=`<div class="hd"><button type="button" data-act="menu" aria-label="menu">⋮</button><img class="lg" src="${E(logo)}" alt=""><h1>${E(b.name||"Event Pro")}</h1><div class="sub">${E(ph||b.address||"")}</div></div>
  <h3>बुकिंग हिसाब</h3><div class="grp">${it("📅","बुकिंग","go","home")}${it("💰","मेरी बचत","go","savings")}${it("👥","ग्राहक सूची","go","customers")}</div>
  <h3>लेन-देन हिसाब</h3><div class="grp">${it("📒","हिसाब खाता","bk","","मिलेगा / देना")}${it("₹","खर्च और आय","bk")}${it("📊","रिपोर्ट","bk")}</div>
  <h3>अन्य</h3><div class="grp">${it("🧾","बिल / कोटेशन","go","invoices")}${it("📦","सामान सूची","go","stock")}${it("⚙️","सेटिंग और बैकअप","go","settings")}</div>
