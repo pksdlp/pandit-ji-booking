@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" id="epTc" content="#000000">
+<script>try{document.documentElement.dataset.ept=localStorage.getItem("ep_theme")==="red"?"red":"black"}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -304,29 +305,29 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #epProf .it:last-child{border-bottom:0}#epProf .it i{font-style:normal;font-size:22px;width:28px;text-align:center}
 #epProf .it span{flex:1}#epProf .it em{font-style:normal;color:#ff9f1a;font-size:13px}#epProf .it u{text-decoration:none;color:#777;font-size:22px}
 </style><style id="epBlack">
-:root,body,body.dark{--p:#b45f06;--pd:#ffb84d;--gold:#2a2a2a;--bg:#000;--card:#141414;--text:#fff;--muted:#bdbdbd;--line:#2e2e2e;--soft:#1c1c1c;--input:#1c1c1c;--acc:#ff9f1a;--ok:#4ade80;--okbg:#0d3b1e;--warn:#fbbf24;--warnbg:#4a3508;--bad:#f87171;--badbg:#4a1515;--info:#60a5fa;--infobg:#142a55;--sh:none}
-html,body,#main,#app{background:#000!important;color:#fff}
+html:not([data-ept="red"]),html:not([data-ept="red"]) body,html:not([data-ept="red"]) body.dark{--p:#b45f06;--pd:#ffb84d;--gold:#2a2a2a;--bg:#000;--card:#141414;--text:#fff;--muted:#bdbdbd;--line:#2e2e2e;--soft:#1c1c1c;--input:#1c1c1c;--acc:#ff9f1a;--ok:#4ade80;--okbg:#0d3b1e;--warn:#fbbf24;--warnbg:#4a3508;--bad:#f87171;--badbg:#4a1515;--info:#60a5fa;--infobg:#142a55;--sh:none}
+html:not([data-ept="red"]),html:not([data-ept="red"]) body,html:not([data-ept="red"]) #main,html:not([data-ept="red"]) #app{background:#000!important;color:#fff}
 #bnav{display:none!important}
 #topbar[data-big="1"]{display:none!important}
-#stick{background:#000}
-#topbar{background:#141414!important;color:#fff!important;border-bottom:1px solid #2e2e2e!important}
-#topbar *{color:inherit}
-.card,.li,.sheet,.modal .sheet,input,select,textarea,.savlist,.custbks{background:var(--card)!important;color:#fff!important;border-color:#2e2e2e}
-input,select,textarea{background:#1c1c1c!important}
-input::placeholder,textarea::placeholder{color:#8a8a8a}
-.li.bk-up{background:#0d2a17!important;border-color:#15803d!important}
-.li.bk-done{background:#2a0d0d!important;border-color:#b91c1c!important}
-.li.bk-x{background:#000!important;border:1px solid #555!important}
-.li .top strong,.li .sub,.li .subt,.li .when{color:#fff!important}
-.li .when,.li .subt{color:#d0d0d0!important}
-.li .due{background:#4a1515!important;color:#fecaca!important}
-.li .paid{background:#0d3b1e!important;color:#bbf7d0!important}
-.bksec{color:#fff!important}
-.muted,.small{color:#bdbdbd}
-.li.bk-done .when{color:#fff!important}
-#splash{background:#000!important}
-.chip.on{color:#ffb84d!important;border-color:#ff9f1a!important}
-.btn.wa{background:#15803d!important;color:#fff!important}
+html:not([data-ept="red"]) #stick{background:#000}
+html:not([data-ept="red"]) #topbar{background:#141414!important;color:#fff!important;border-bottom:1px solid #2e2e2e!important}
+html:not([data-ept="red"]) #topbar *{color:inherit}
+html:not([data-ept="red"]) .card,html:not([data-ept="red"]) .li,html:not([data-ept="red"]) .sheet,html:not([data-ept="red"]) .modal .sheet,html:not([data-ept="red"]) input,html:not([data-ept="red"]) select,html:not([data-ept="red"]) textarea,html:not([data-ept="red"]) .savlist,html:not([data-ept="red"]) .custbks{background:var(--card)!important;color:#fff!important;border-color:#2e2e2e}
+html:not([data-ept="red"]) input,html:not([data-ept="red"]) select,html:not([data-ept="red"]) textarea{background:#1c1c1c!important}
+html:not([data-ept="red"]) input::placeholder,html:not([data-ept="red"]) textarea::placeholder{color:#8a8a8a}
+html:not([data-ept="red"]) .li.bk-up{background:#0d2a17!important;border-color:#15803d!important}
+html:not([data-ept="red"]) .li.bk-done{background:#2a0d0d!important;border-color:#b91c1c!important}
+html:not([data-ept="red"]) .li.bk-x{background:#000!important;border:1px solid #555!important}
+html:not([data-ept="red"]) .li .top strong,html:not([data-ept="red"]) .li .sub,html:not([data-ept="red"]) .li .subt,html:not([data-ept="red"]) .li .when{color:#fff!important}
+html:not([data-ept="red"]) .li .when,html:not([data-ept="red"]) .li .subt{color:#d0d0d0!important}
+html:not([data-ept="red"]) .li .due{background:#4a1515!important;color:#fecaca!important}
+html:not([data-ept="red"]) .li .paid{background:#0d3b1e!important;color:#bbf7d0!important}
+html:not([data-ept="red"]) .bksec{color:#fff!important}
+html:not([data-ept="red"]) .muted,html:not([data-ept="red"]) .small{color:#bdbdbd}
+html:not([data-ept="red"]) .li.bk-done .when{color:#fff!important}
+html:not([data-ept="red"]) #splash{background:#000!important}
+html:not([data-ept="red"]) .chip.on{color:#ffb84d!important;border-color:#ff9f1a!important}
+html:not([data-ept="red"]) .btn.wa{background:#15803d!important;color:#fff!important}
 body.ep-home #app>.chips,body.ep-home #app>.savbtn,body.ep-home #bsum{display:none!important}
 body.ep-home #app{padding-top:calc(10px + env(safe-area-inset-top))}
 #app{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
@@ -362,6 +363,32 @@ body.ep-home #app{padding-top:calc(10px + env(safe-area-inset-top))}
 #bkWrap{display:block;padding:env(safe-area-inset-top) 0 calc(62px + env(safe-area-inset-bottom))}
 #bkWrap iframe{display:block;width:100%;height:100%;border:0}
 #epBar.over{z-index:99992}
+
+.btn.wa{background:#15803d!important;color:#fff!important}
+html[data-ept="red"]{--p:#b71c1c;--pd:#8e1414;--gold:#fde2de;--bg:#fbeeea;--card:#fff;--text:#2a1414;--muted:#8a6560;--line:#f1cdc7;--soft:#fdecea;--acc:#f2b24c;--input:#fff;--ok:#1f8a43;--okbg:#e3f5e8;--warn:#b45309;--warnbg:#fef3c7;--bad:#d32f2f;--badbg:#fde7e7;--info:#1d4ed8;--infobg:#dbeafe;--sh:0 1px 3px rgba(120,30,30,.12)}
+html[data-ept="red"] body,html[data-ept="red"] #main,html[data-ept="red"] #app{background:#fbeeea!important;color:#2a1414}
+html[data-ept="red"] #stick{background:#fbeeea}
+html[data-ept="red"] #topbar{background:#b71c1c!important;color:#fff!important;border-bottom:0!important}
+html[data-ept="red"] #topbar *{color:inherit}
+html[data-ept="red"] #splash{background:#b71c1c!important}
+html[data-ept="red"] .li.bk-up{background:#eaf7ee}
+html[data-ept="red"] .li.bk-done{background:#fde7e7}
+html[data-ept="red"] #epHub,html[data-ept="red"] #epProf,html[data-ept="red"] #bkWrap{background:#fbeeea;color:#2a1414}
+html[data-ept="red"] #epHub .hd,html[data-ept="red"] #epProf .hd{background:#b71c1c}
+html[data-ept="red"] #epHub .lg,html[data-ept="red"] #epProf .lg{background:#fff;border-color:#f2b24c}
+html[data-ept="red"] #epHub h1,html[data-ept="red"] #epProf h1{color:#fff}
+html[data-ept="red"] #epHub .sub,html[data-ept="red"] #epProf .sub{color:#ffd9d4}
+html[data-ept="red"] #epHub h3,html[data-ept="red"] #epProf h3{color:#b71c1c}
+html[data-ept="red"] #epHub .grp,html[data-ept="red"] #epProf .grp{background:#fff;border-color:#f1cdc7}
+html[data-ept="red"] #epHub .it,html[data-ept="red"] #epProf .it{color:#2a1414;border-bottom-color:#f1cdc7}
+html[data-ept="red"] #epHub .it em,html[data-ept="red"] #epProf .kv span{color:#b71c1c}
+html[data-ept="red"] #epHub .it u{color:#8a6560}
+html[data-ept="red"] #epProf .kv{border-bottom-color:#f1cdc7}
+html[data-ept="red"] #epProf .kv b{color:#2a1414}
+html[data-ept="red"] #epProf .ed,html[data-ept="red"] #epFab{background:#b71c1c;color:#fff}
+html[data-ept="red"] #epBar,html[data-ept="red"] #epHub .bar{background:#fff;border-top-color:#f1cdc7}
+html[data-ept="red"] #epBar button,html[data-ept="red"] #epHub .bar button{color:#2a1414}
+html[data-ept="red"] #epBar button.on,html[data-ept="red"] #epHub .bar button.on{background:#fde2de;color:#b71c1c}
 </style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -971,7 +998,7 @@ function paintNav(){
  const bz=biz()||{};
  el("side").innerHTML=`<div class="side-logo"><img src="${esc(bz.logo||DEFAULT_LOGO)}" alt=""><div>Event Pro</div></div>`+MODS.filter(m=>!m.hidden&&(m.core||modOn(m.k))).map(m=>`<button class="${on(m.k)}" data-act="go" data-id="${m.k}"><span>${m.ic}</span>${L(m.hi,m.en)}</button>`).join("");
 }
-function themeIsDark(){return true}
+function themeIsDark(){try{return localStorage.getItem("ep_theme")!=="red"}catch(e){return true}}
 function updateOffBar(){const b=el("offBar");if(!b)return;b.textContent=L("📴 ऑफलाइन — डेटा फोन में सुरक्षित है, इंटरनेट आने पर अपने-आप सिंक होगा।","📴 Offline — data is safe on this phone and will sync automatically when internet returns.");b.classList.toggle("hidden",navigator.onLine!==false)}
 
 document.addEventListener("click",e=>{
@@ -2451,7 +2478,7 @@ VIEWS.settings=()=>{
  setS("🏢 Business Profile",true)+`<div>${DB.businesses.filter(x=>!x.del).map(x=>`<div class="li ${x.id===ACTIVE?"":"cancel"}" style="opacity:1" data-act="setbiz" data-id="${esc(x.id)}"><div class="top"><strong>${esc(x.name)}</strong>${x.id===ACTIVE?`<span class="pill ok">${L("चालू","Active")}</span>`:""}</div><div class="small muted">${esc(btL(x.type))}${x.phone?" • "+esc(x.phone):""}</div></div>`).join("")}
  <button class="btn" data-act="editbiz">✏️ ${L("चालू प्रोफाइल एडिट करें","Edit current profile")}</button><button class="btn orange" data-act="newbiz">➕ ${L("नया व्यवसाय जोड़ें","Add new business")}</button></div></details>`+
  setS("👤 User Profile")+`<div><form data-form="user">${fld(L("आपका नाम","Your name"),inp("name",u.name||""))}${fld(L("मोबाइल","Mobile"),inp("phone",u.phone||"",'type="tel"'))}<div class="small muted" style="margin-top:6px">${L("Google खाता: ","Google account: ")}${CU?esc(CU.email||CU.displayName):L("लॉगिन नहीं","not logged in")} • ${L("भूमिका: ","Role: ")}<b>Admin</b></div><button class="btn" type="submit">${L("सेव करें","Save")}</button></form></div></details>`+
- setS("🎨 Theme")+`<div>${chipsHtml([["light","☀️ Light"],["dark","🌙 Dark"],["auto","🌓 Auto"]],localStorage.getItem(OLD.theme)===null?"auto":(dark?"dark":"light"),"theme")}</div></details>`+
+ setS("🎨 Theme")+`<div>${chipsHtml([["black","⚫ फुल ब्लैक"],["red","🔴 लाल"]],dark?"black":"red","theme")}</div></details>`+
  setS("🌐 Language")+`<div>${chipsHtml([["hi","हिंदी"],["en","English"]],LANG,"setlang")}<div class="small muted">${L("डेटा (स्टेटस, कैटेगरी आदि) जैसा आपने भरा वैसा ही रहता है; सिर्फ़ स्क्रीन की भाषा बदलती है।","Your data stays as entered; only the screen language changes.")}</div></div></details>`+
  setS("💾 Backup & Restore")+`<div><div class="small muted">${lastBk?L("आखिरी बैकअप: ","Last backup: ")+esc(new Date(lastBk).toLocaleString("en-IN")):L("अभी तक बैकअप नहीं लिया गया।","No backup taken yet.")}</div>
  <button class="btn" data-act="backup">📥 ${L("पूरा बैकअप डाउनलोड करें (JSON)","Download full backup (JSON)")}</button><button class="btn sec" data-act="restorepick">📤 ${L("बैकअप Restore करें","Restore backup")}</button>${undo?`<button class="btn orange" data-act="restoreundo">↩ ${L("आखिरी Restore वापस लें","Undo last restore")} (${esc(new Date(undo.at).toLocaleString("en-IN"))})</button>`:""}
@@ -2472,7 +2499,14 @@ FORMS.invset=f=>{
  const d=fd(f),b=biz();b.inv=Object.assign({},b.inv,{prefix:d.prefix||"INV",qprefix:d.qprefix||"QT",gstPct:num(d.gstPct),terms:d.terms});
  PREF.countWorkers=!!d.countWorkers;savePref();put("businesses",b);DBV++;toast(L("सेव हो गया।","Saved."),"ok");return false;
 };
-ACT.theme=t=>{const v=t.dataset.id;if(v==="auto")localStorage.removeItem(OLD.theme);else localStorage.setItem(OLD.theme,v==="dark"?"1":"0");refresh()};
+function epApplyTheme(){let r=false;try{r=localStorage.getItem("ep_theme")==="red"}catch(e){}
+ document.documentElement.dataset.ept=r?"red":"black";
+ const m=document.getElementById("epTc");if(m)m.setAttribute("content",r?"#b71c1c":"#000000");
+ try{localStorage.setItem("bk_theme",r?"red":"gold")}catch(e){}
+ try{const f=document.querySelector("#bkWrap iframe");if(f&&f.contentWindow&&f.contentWindow.applyTheme)f.contentWindow.applyTheme(r?"red":"gold")}catch(e){}
+ if(document.body)document.body.classList.toggle("dark",!r)}
+function epSetTheme(v){try{localStorage.setItem("ep_theme",v==="red"?"red":"black")}catch(e){}epApplyTheme()}
+ACT.theme=t=>{epSetTheme(t.dataset.id);refresh()};
 ACT.setlang=t=>{LANG=t.dataset.id;localStorage.setItem(OLD.lang,LANG);document.documentElement.lang=LANG;updateOffBar();refresh()};
 CHG.remdays=t=>{PREF.remDays=+t.value;savePref();DBV++;refresh()};
 ACT.shareapp=()=>{
@@ -2599,7 +2633,7 @@ function registerSW(){
  setInterval(()=>{if(REG)REG.update().catch(()=>{})},30*60*1000);
 }
 function boot(){
- loadAll();
+ loadAll();epApplyTheme();
  document.documentElement.lang=LANG;
  history.replaceState(null,"","#/hub");
  S.view=curView();renderAll();updateOffBar();
