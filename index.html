@@ -1209,7 +1209,7 @@ function openBookingForm(id,pre){
  const b=id?getR("bookings",id):null;pre=pre||{};
  const bz=biz(),cats=(bz.categories&&bz.categories.length?bz.categories:OLD_CATS).slice();
  if(b&&b.category&&!cats.includes(b.category))cats.push(b.category);
- formWorkers=b?(b.workers||[]).map(normW):[];formTasks=b?(b.dayTasks||[]).map(x=>({date:x.date||"",task:x.task||""})):[];
+ formWorkers=b?(b.workers||[]).map(normW):[];formTasks=b?(b.dayTasks||[]).map(x=>({date:x.date||"",task:x.task||"",amt:x.amt||""})):[];
  const ap=b?getR("payments","adv_"+b.id):null;
  const v=b||{name:pre.name||"",phone:pre.phone||"",address:pre.address||"",customerId:pre.customerId||"",category:MAIN_WORKS[0][0],date:todayStr(),endDate:todayStr(),time:"",amount:"",status:"पक्की",notes:"",payDue:""};
  curMain=MAIN_WORKS.slice(0,3).some(x=>x[0]===v.category)?v.category:"अन्य काम";curOther=(curMain==="अन्य काम"&&v.category!=="अन्य काम")?v.category:"";
@@ -1252,35 +1252,41 @@ function updateFormSummary(){
 }
 
 /* ---------- रोज़ के काम (तारीख के अनुसार) ---------- */
-function cleanTasks(){return formTasks.filter(x=>String(x.task||"").trim()).map(x=>({date:x.date||"",task:String(x.task).trim()}))}
+function cleanTasks(){return formTasks.filter(x=>String(x.task||"").trim()||num(x.amt)>0).map(x=>({date:x.date||"",task:String(x.task||"").trim(),amt:num(x.amt)||0}))}
+function tasksTotalUpdate(){const e=el("tkSum");if(e)e.innerHTML=L("तारीख वाइज कुल राशि:","Date-wise total:")+" <b>"+money(tasksSum(formTasks))+"</b>"}
 function renderTasks(){
  const box=el("tkList");if(!box)return;
- box.innerHTML=formTasks.length?formTasks.map((x,i)=>`<div class="wcard" style="margin:6px 0"><div style="display:flex;gap:6px;align-items:center"><span style="min-width:28px;height:28px;border-radius:50%;background:var(--p);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">${i+1}</span><input type="date" value="${esc(x.date)}" data-in="tk" data-k="date" data-i="${i}" style="flex:1;min-width:0"><button type="button" class="btn danger" style="margin:0" data-act="taskdel" data-id="${i}">🗑️</button></div><input value="${esc(x.task)}" data-in="tk" data-k="task" data-i="${i}" placeholder="${esc(L("इस तारीख को यह काम करना है","Work to do on this date"))}" style="margin-top:6px"></div>`).join(""):`<p class="small muted" style="margin:6px 0">${L("हर तारीख का अलग काम यहाँ जोड़ें।","Add a different task for each date here.")}</p>`;
+ box.innerHTML=formTasks.length?formTasks.map((x,i)=>`<div class="wcard" style="margin:6px 0"><div style="display:flex;gap:6px;align-items:center"><span style="min-width:28px;height:28px;border-radius:50%;background:var(--p);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">${i+1}</span><input type="date" value="${esc(x.date)}" data-in="tk" data-k="date" data-i="${i}" style="flex:1;min-width:0"><button type="button" class="btn danger" style="margin:0" data-act="taskdel" data-id="${i}">🗑️</button></div><div style="display:flex;gap:6px;margin-top:6px"><input value="${esc(x.task)}" data-in="tk" data-k="task" data-i="${i}" placeholder="${esc(L("इस तारीख को यह काम करना है","Work to do on this date"))}" style="flex:1;min-width:0"><input type="number" inputmode="decimal" min="0" step="any" value="${esc(x.amt||"")}" data-in="tk" data-k="amt" data-i="${i}" placeholder="${esc("₹ "+L("राशि","Amount"))}" style="width:104px;flex:none"></div></div>`).join("")+`<div class="calc" id="tkSum" style="margin-top:6px"></div>`:`<p class="small muted" style="margin:6px 0">${L("हर तारीख का अलग काम यहाँ जोड़ें।","Add a different task for each date here.")}</p>`;
+ tasksTotalUpdate();
 }
-INP.tk=t=>{const x=formTasks[+t.dataset.i];if(x)x[t.dataset.k]=t.value};
-ACT.taskdel=t=>{formTasks.splice(+t.dataset.id,1);renderTasks()};
+INP.tk=t=>{const x=formTasks[+t.dataset.i];if(x)x[t.dataset.k]=t.value;if(t.dataset.k==="amt"){tasksTotalUpdate();autoAmount()}};
+ACT.taskdel=t=>{const hadAmt=num((formTasks[+t.dataset.id]||{}).amt)>0;formTasks.splice(+t.dataset.id,1);renderTasks();if(hadAmt)autoAmount()};
 ACT.taskadd=()=>{
  const a=bkf("date"),e=bkf("endDate");let d=a?a.value:"";
  if(formTasks.length){const last=formTasks[formTasks.length-1].date;if(last){const n=addDays(last,1);d=(e&&e.value&&n>e.value)?last:n}}
- formTasks.push({date:d||"",task:""});renderTasks();
+ formTasks.push({date:d||"",task:"",amt:""});renderTasks();
  const ins=document.querySelectorAll('#tkList input[data-k="task"]');if(ins.length)ins[ins.length-1].focus();
 };
+const tasksSum=l=>Math.round((l||[]).reduce((s,x)=>s+(+(x&&x.amt)||0),0)*100)/100;
 function tasksCardHtml(l){
  const t=l.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
- return `<div class="card" style="margin-top:10px"><div class="b">🗓️ ${L("रोज़ के काम","Daily tasks")}</div><div class="small">${t.map((x,i)=>(i+1)+". <b>"+esc(fmtDate(x.date))+"</b> — "+esc(x.task)).join("<br>")}</div></div>`;
+ return `<div class="card" style="margin-top:10px"><div class="b">🗓️ ${L("रोज़ के काम","Daily tasks")}</div><div class="small">${t.map((x,i)=>(i+1)+". <b>"+esc(fmtDate(x.date))+"</b> — "+esc(x.task)+(num(x.amt)>0?" — <b>"+money(x.amt)+"</b>":"")).join("<br>")}${tasksSum(t)>0?"<div style=\"margin-top:4px\">"+L("कुल राशि:","Total:")+" <b>"+money(tasksSum(t))+"</b></div>":""}</div></div>`;
 }
 function tasksPdfHtml(l){
- l=(l||[]).filter(x=>x&&String(x.task||"").trim());if(!l.length)return "";
+ l=(l||[]).filter(x=>x&&(String(x.task||"").trim()||num(x.amt)>0));if(!l.length)return "";
  l=l.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
- const td="border:1.5px solid #f0b429;padding:8px 9px";
- return pdfSecOpen("🗓️ "+L("रोज़ के काम (तारीख के अनुसार)","Daily tasks (date-wise)"))+`<table style="width:calc(100% + 3px);margin:-1.5px;border-collapse:collapse;font-size:14.5px"><thead><tr><th style="${td};background:#4a2410;color:#fff;width:11%">${L("क्र.","No.")}</th><th style="${td};background:#4a2410;color:#fff;width:27%">${L("तारीख","Date")}</th><th style="${td};background:#4a2410;color:#fff">${L("काम","Task")}</th></tr></thead><tbody>${l.map((x,i)=>`<tr style="background:${i%2?"#fffaea":"#fff"}"><td style="${td};text-align:center;font-weight:800;color:#4a2410">${i+1}</td><td style="${td};font-weight:700">${esc(fmtDate(x.date))}</td><td style="${td}">${esc(x.task)}</td></tr>`).join("")}</tbody></table>`+pdfSecClose();
+ const td="border:1.5px solid #f0b429;padding:8px 9px",hasAmt=tasksSum(l)>0,th=(w,t)=>`<th style="${td};background:#4a2410;color:#fff${w?";width:"+w:""}">${t}</th>`;
+ const head=th(hasAmt?"9%":"11%",L("क्र.","No."))+th(hasAmt?"22%":"27%",L("तारीख","Date"))+th("",L("काम","Task"))+(hasAmt?th("21%",L("राशि","Amount")):"");
+ const body=l.map((x,i)=>`<tr style="background:${i%2?"#fffaea":"#fff"}"><td style="${td};text-align:center;font-weight:800;color:#4a2410">${i+1}</td><td style="${td};font-weight:700">${esc(fmtDate(x.date))}</td><td style="${td}">${esc(x.task||"")}</td>${hasAmt?`<td style="${td};text-align:right;font-weight:800">${num(x.amt)>0?money(x.amt):"-"}</td>`:""}</tr>`).join("");
+ const foot=hasAmt?`<tr style="background:#fdf0c9"><td colspan="3" style="${td};text-align:right;font-weight:800;color:#4a2410;font-size:16px">${L("कुल राशि","Total amount")}</td><td style="${td};text-align:right;font-weight:800;font-size:16px">${money(tasksSum(l))}</td></tr>`:"";
+ return pdfSecOpen("🗓️ "+L("रोज़ के काम (तारीख के अनुसार)","Daily tasks (date-wise)"))+`<table style="width:calc(100% + 3px);margin:-1.5px;border-collapse:collapse;font-size:14.5px"><thead><tr>${head}</tr></thead><tbody>${body}${foot}</tbody></table>`+pdfSecClose();
 }
 INP.bkcalc=()=>updateFormSummary();
 INP.amtmanual=t=>{t.dataset.auto="";updateFormSummary()};
 // कुल रकम = (मेहमान × रेट) + कारीगर / स्वयं के भुगतान का कुल योग
 function autoAmount(){
  const f=el("bkForm");if(!f)return;
- const gE=f.elements.guests,rE=f.elements.rate,g=gE?num(gE.value):0,r=rE?num(rE.value):0,plate=(g>0&&r>0)?g*r:0,ws=workersSum(formWorkers),tot=Math.round((plate+ws)*100)/100,am=f.elements.amount;
+ const gE=f.elements.guests,rE=f.elements.rate,g=gE?num(gE.value):0,r=rE?num(rE.value):0,plate=(g>0&&r>0)?g*r:0,ws=tasksSum(formTasks)>0?tasksSum(formTasks):workersSum(formWorkers),tot=Math.round((plate+ws)*100)/100,am=f.elements.amount;
  if(tot>0){am.value=tot;am.dataset.auto="1"}
  else if(am.dataset.auto==="1"){am.value="";am.dataset.auto=""}
  updateFormSummary();
@@ -2251,14 +2257,14 @@ function bookingPdfHtml(d){
  const wRows=ws.map((w,i)=>`<tr style="background:${i%2?"#fffaea":"#fff"}"><td style="${wTd};font-weight:700">${esc(wLabel(w))}</td><td style="${wTd};text-align:right">${money(w.rate)}</td><td style="${wTd};text-align:center">${esc(String(w.days))}</td><td style="${wTd};text-align:right;font-weight:800">${money(wTotal(w))}</td></tr>`).join("");
  const wHead=[["कैटेगरी / नाम","Category / Name"],["₹ प्रतिदिन","₹ per day"],["दिन","Days"],["कुल","Total"]].map(a=>`<th style="${wTd};background:#4a2410;color:#fff;font-size:13.5px">${L(a[0],a[1])}</th>`).join("");
  const wTot=(k,v,st)=>`<tr style="background:#fdf0c9"><td colspan="3" style="${wTd};text-align:right;font-weight:800;color:#4a2410;${st||""}">${k}</td><td style="${wTd};text-align:right;font-weight:800;${st||""}">${v}</td></tr>`;
- const wsHtml=ws.length?pdfSecOpen("👷 "+L("आदमी / कारीगरों का भुगतान","Workers / labour payment"))+`<table style="width:calc(100% + 3px);margin:-1.5px;border-collapse:collapse;font-size:14.5px"><thead><tr>${wHead}</tr></thead><tbody>${wRows}${wsOwn>0?wTot(L("स्वयं (ऑनर) का भुगतान","Own (owner) payment"),money(wsOwn)):""}${wsAll-wsOwn>0?wTot(L("कारीगरों / खर्चे का भुगतान","Workers / expenses payment"),money(wsAll-wsOwn)):""}${wTot(L("कुल भुगतान","Total payment"),money(wsAll),"font-size:16px")}</tbody></table>`+pdfSecClose():"";
+ const wsHtml=(ws.length&&!(tasksSum(d.tasks)>0))?pdfSecOpen("👷 "+L("आदमी / कारीगरों का भुगतान","Workers / labour payment"))+`<table style="width:calc(100% + 3px);margin:-1.5px;border-collapse:collapse;font-size:14.5px"><thead><tr>${wHead}</tr></thead><tbody>${wRows}${wsOwn>0?wTot(L("स्वयं (ऑनर) का भुगतान","Own (owner) payment"),money(wsOwn)):""}${wsAll-wsOwn>0?wTot(L("कारीगरों / खर्चे का भुगतान","Workers / expenses payment"),money(wsAll-wsOwn)):""}${wTot(L("कुल भुगतान","Total payment"),money(wsAll),"font-size:16px")}</tbody></table>`+pdfSecClose():"";
  const pay=[[L("कुल रकम","Total amount"),money(d.amt)]];
  if(py.length)py.forEach(q=>pay.push([esc(fmtDate(q.date))+" • "+esc(ptL(q.type))+(q.method?" • "+esc(pmL(q.method)):""),money(q.amount)]));
  else if(d.fromForm){if(num(d.adv)>0)pay.push([L("एडवांस","Advance")+" • "+esc(pmL(d.advM||"कैश")),money(d.adv)]);if(num(d.others)>0)pay.push([L("पहले का भुगतान","Earlier payments"),money(d.others)])}
  else if(num(d.paid)>0)pay.push([L("एडवांस / प्राप्त","Advance / Paid"),money(d.paid)]);
  pay.push([L("कुल प्राप्त","Total received"),money(d.paid),"font-weight:800"]);
  return pdfHeader(b,d.stamp)+pdfTitle(L("बुकिंग रसीद","BOOKING RECEIPT"))+pdfPill(d.confirmed?L("✅ बुकिंग पक्की हो गई है","✅ Your booking is confirmed"):L("📋 बुकिंग विवरण","📋 Booking details"))+`
- <p style="margin:6px 2px 12px;font-size:14.5px;line-height:1.6;text-align:center">${esc(d.confirmed?L("आदरणीय "+d.name+" जी, आपकी बुकिंग हमारे यहाँ पक्की कर दी गई है। आपके कार्यक्रम का विवरण नीचे दिया गया है।","Dear "+d.name+", your booking with us is confirmed. The details of your event are given below."):L("आदरणीय "+d.name+" जी, आपकी बुकिंग का विवरण नीचे दिया गया है।","Dear "+d.name+", the details of your booking are given below."))}</p>
+ <p style="margin:6px 2px 12px;font-size:14.5px;line-height:1.6;text-align:center">${esc(d.confirmed?L("नमस्ते "+d.name+" जी, आपकी बुकिंग हमारे यहाँ पक्की कर दी गई है। आपके कार्यक्रम का विवरण नीचे दिया गया है।","Hello "+d.name+", your booking with us is confirmed. The details of your event are given below."):L("नमस्ते "+d.name+" जी, आपकी बुकिंग का विवरण नीचे दिया गया है।","Hello "+d.name+", the details of your booking are given below."))}</p>
  <div style="display:flex;gap:10px">${pdfInfo("👤",L("ग्राहक","Customer"),esc(d.name))}${pdfInfo("📞",L("मोबाइल","Mobile"),esc(d.phone||"-"))}</div>
  <div style="margin-top:10px">${pdfInfo("📍",L("कार्यक्रम का पता","Event address"),esc(d.address||"-"))}</div>
  ${pdfSecOpen("📅 "+L("बुकिंग विवरण","Booking details"))}${tb(det.map((r,i)=>row(r[0],r[1],i)).join(""))}${pdfSecClose()}
