@@ -965,7 +965,7 @@ function renderAll(){
  try{el("app").innerHTML=VIEWS[S.view]();if(S.view==="stock")renderPack()}catch(e){console.error(e);el("app").innerHTML=`<div class="card">⚠ ${esc(e.message)}</div>`}
 }
 function remCount(){try{return reminderList().filter(r=>r.urgent).length}catch(e){return 0}}
-function paintChrome(){paintTop();paintNav();document.body.classList.toggle("dark",themeIsDark());const b=biz(),sl=el("spLogo"),sn=el("spName");if(b&&sl){sl.src=b.logo||DEFAULT_LOGO;sn.textContent=b.name||"Event Pro"}}
+function paintChrome(){paintTop();paintNav();document.body.classList.toggle("dark",themeIsDark())}
 function paintSync(){
  const d=document.querySelector("#topbar .dot");if(d)d.className="dot "+(SYNC.state==="ok"?"ok":SYNC.state==="busy"?"busy":SYNC.state==="err"?"err":"");
  if(S.view==="settings"&&el("syncBox"))el("syncBox").innerHTML=syncBoxHtml();
