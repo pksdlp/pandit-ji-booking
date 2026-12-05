@@ -269,8 +269,11 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #app .li.bk-x .sub{color:#cfcfcf}
 #app .li.bk-x::after{border-bottom-color:#444}
 .savbtn{display:flex;justify-content:space-between;align-items:center;width:calc(100% - 20px);margin:8px 10px;padding:12px 14px;border:2px dashed #15803d;border-radius:12px;background:var(--card);color:var(--text);font-size:15.5px;font-weight:800;cursor:pointer}
+.savbtn.custbtn{border-color:var(--p)}
+.custbks{border-left:4px solid var(--acc);margin:0 0 10px 10px;padding:0 0 4px 6px}
 .savtotal{text-align:center;border:2px solid #15803d;border-radius:12px;padding:10px;margin:10px 0}
 .savtotal small{display:block;color:var(--muted)}.savtotal b{font-size:30px;color:var(--ok)}
+.savhead{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:none;padding:2px 0;color:var(--text);font-size:18px;font-weight:800;cursor:pointer;text-align:left}
 .savlist{background:var(--soft);border-radius:10px;padding:2px 10px;margin-bottom:6px}
 </style>
 </head>
@@ -597,8 +600,34 @@ function calc(a,b){
  const pending=bks.reduce((s,x)=>s+balance(x),0)+ivs.reduce((s,i)=>s+Math.max(0,invCalc(i).total-invPaid(i)),0);
  return {income,expense,profit:income-expense,sales,pending,bookings:bks.length,lr};
 }
+/* एक ही ग्राहक के अलग रिकॉर्ड साथ दिखाना (डेटा नहीं बदलता): एक जैसा मोबाइल, या एक जैसा नाम जब एक में मोबाइल न हो */
+const nameKey=n=>String(n||"").trim().replace(/\s+/g," ").toLowerCase();
+function custGroups(){return memo("cgrp",()=>{
+ const recs=rows("customers").slice(),known=new Set(DB.customers.map(c=>c.id));
+ rows("bookings").forEach(b=>{if((b.customerId&&known.has(b.customerId))||!(nameKey(b.name)||digits(b.phone)))return;recs.push({id:b.customerId||"orph_"+b.id,name:b.name,phone:b.phone,address:b.address,orphan:true,bkId:b.id})});
+ const groups=[],byId=new Map(),byPhone=new Map(),byName=new Map();
+ const add=(g,c)=>{g.recs.push(c);byId.set(c.id,g)};
+ const make=c=>{const g={recs:[],bks:[]};groups.push(g);add(g,c);return g};
+ recs.filter(c=>digits(c.phone)).forEach(c=>{
+  const p=digits(c.phone);let g=byPhone.get(p);
+  if(g)add(g,c);else{g=make(c);byPhone.set(p,g)}
+  const n=nameKey(c.name);if(n){if(!byName.has(n))byName.set(n,new Set());byName.get(n).add(g)}
+ });
+ recs.filter(c=>!digits(c.phone)).forEach(c=>{
+  const n=nameKey(c.name),m=n&&byName.get(n);
+  if(m&&m.size===1)add(m.values().next().value,c);
+  else{const g=make(c);if(n&&!m)byName.set(n,new Set([g]))}
+ });
+ rows("bookings").forEach(b=>{const g=byId.get(b.customerId||"orph_"+b.id);if(g)g.bks.push(b)});
+ groups.forEach(g=>{
+  const main=g.recs.find(c=>!c.orphan&&digits(c.phone))||g.recs.find(c=>!c.orphan)||g.recs[0];
+  g.c=main;g.key=main.id;
+  g.names=Array.from(new Map(g.recs.concat(g.bks).filter(x=>nameKey(x.name)).map(x=>[nameKey(x.name),String(x.name).trim()])).values());
+ });
+ return {groups,byId};
+})}
 function custStats(c){
- const bks=rows("bookings").filter(b=>b.customerId===c.id);
+ const grp=custGroups().byId.get(c.id),bks=grp?grp.bks.slice():rows("bookings").filter(b=>b.customerId===c.id);
  const act=bks.filter(b=>b.status!=="रद्द");
  const total=act.reduce((s,b)=>s+num(b.amount),0),pd=act.reduce((s,b)=>s+paid(b),0);
  const last=bks.map(b=>b.date).filter(Boolean).sort().pop()||"";
@@ -784,7 +813,7 @@ setInterval(()=>{if(Object.keys(Q).length&&cloudOn)schedFlush(100)},45000);
 /* =====================================================================
    भाग 2: स्क्रीन ढांचा, डैशबोर्ड, बुकिंग, कारीगर भुगतान, ग्राहक, भुगतान
    ===================================================================== */
-const S={view:"home",sec:{},sv:{mode:"cal",year:null,open:""},
+const S={view:"home",sec:{},sv:{mode:"cal",year:null,open:"",cust:"",showM:false,showC:false},
  bf:{q:"",per:"all",from:"",to:"",st:"all"},cf:{q:""},pf:{q:"",m:"all",per:"month",from:"",to:""},
  lf:{tab:"all",per:"month",from:"",to:""},sf:{q:"",tab:"items"},inf:{q:"",t:"all"},rf:{type:"summary",per:"month",from:"",to:""},
  ef:{date:todayStr(),month:todayStr().slice(0,7)},gq:""};
@@ -995,7 +1024,7 @@ VIEWS.bookings=()=>{
 const avL=n=>{const t=String(n||"").trim();return t?Array.from(t)[0].toUpperCase():"👤"};
 VIEWS.home=()=>{
  const F=S.bf,tot=filterBookings().filter(b=>b.status!=="रद्द");
- return chipsHtml([["all",L("सभी","All")],["pending",L("पेंडिंग","Pending")],["done",L("पूरी हुई","Completed")],["cancel",L("रद्द","Cancelled")],["due",L("भुगतान बाकी","Payment due")]],F.st,"bst")+`<button type="button" class="savbtn" data-act="go" data-id="savings"><span>💵 ${L("मेरी बचत — महीना / साल का हिसाब","My savings — monthly / yearly")}</span><b>›</b></button><div class="small muted" id="bsum" style="padding:2px 14px">${bkSummary(tot)}</div><div id="blist">${bookingListHtml()}</div>`;
+ return chipsHtml([["all",L("सभी","All")],["pending",L("पेंडिंग","Pending")],["done",L("पूरी हुई","Completed")],["cancel",L("रद्द","Cancelled")],["due",L("भुगतान बाकी","Payment due")]],F.st,"bst")+`<button type="button" class="savbtn" data-act="go" data-id="savings"><span>💵 ${L("मेरी बचत — महीना / साल का हिसाब","My savings — monthly / yearly")}</span><b>›</b></button>${modOn("customers")?`<button type="button" class="savbtn custbtn" data-act="go" data-id="customers"><span>👥 ${L("सभी ग्राहक की सूची","All customers")}</span><b>›</b></button>`:""}<div class="small muted" id="bsum" style="padding:2px 14px">${bkSummary(tot)}</div><div id="blist">${bookingListHtml()}</div>`;
 };
 const bkSummary=l=>L("कुल","Total")+" "+l.length+" • "+money(l.reduce((s,b)=>s+num(b.amount),0))+" • "+L("बाकी","Due")+" "+money(l.reduce((s,b)=>s+balance(b),0));
 INP.bq=t=>{S.bf.q=t.value;S.sec={};el("blist").innerHTML=bookingListHtml();el("bsum").textContent=bkSummary(filterBookings().filter(b=>b.status!=="रद्द"))};
@@ -1006,27 +1035,38 @@ INP.bdate=t=>{S.bf[t.dataset.k]=t.value;el("blist").innerHTML=bookingListHtml();
 const savYear=(d,mode)=>{const y=+d.slice(0,4);return mode==="fy"&&+d.slice(5,7)<4?y-1:y};
 const savYearLabel=(y,mode)=>mode==="fy"?y+"-"+String(y+1).slice(2):String(y);
 VIEWS.savings=()=>{
- const V=S.sv,mode=V.mode,all=rows("bookings").filter(b=>b.status!=="रद्द"&&b.date&&(num(b.ownerSaving)>0||ownerSum(b.workers)>0));
+ const V=S.sv,mode=V.mode,all=rows("bookings").filter(b=>b.status!=="रद्द"&&b.date&&num(b.ownerSaving)>0);
  const now=savYear(todayStr(),mode),years=Array.from(new Set(all.map(b=>savYear(b.date,mode)).concat(now))).sort((a,b)=>b-a);
  const year=years.includes(V.year)?V.year:now,list=all.filter(b=>savYear(b.date,mode)===year);
  const sum=l=>r2(l.reduce((s,b)=>s+num(b.ownerSaving),0)),isDone=b=>b.status==="काम पूरा";
- const done=sum(list.filter(isDone)),rest=sum(list.filter(b=>!isDone(b))),own=r2(list.reduce((s,b)=>s+ownerSum(b.workers),0));
+ const done=sum(list.filter(isDone)),rest=sum(list.filter(b=>!isDone(b)));
  const names=LANG==="en"?["January","February","March","April","May","June","July","August","September","October","November","December"]:["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
  const months=Array.from({length:12},(_,i)=>{const m=mode==="fy"?(i+3)%12:i,y=mode==="fy"&&m<3?year+1:year;return{key:y+"-"+pad(m+1),label:names[m]+" "+y}});
  const monthRows=months.map(m=>{
   const l=list.filter(b=>b.date.slice(0,7)===m.key).sort((a,b)=>a.date.localeCompare(b.date)),open=V.open===m.key&&l.length;
   return `<div class="kv savm" ${l.length?`data-act="savmonth" data-id="${m.key}" style="cursor:pointer"`:""}><span>${l.length?(open?"▲":"▼"):"•"} ${m.label}${l.length?` <small class="muted">(${l.length})</small>`:""}</span><b>${money(sum(l))}</b></div>`+
-  (open?`<div class="savlist">${l.map(b=>`<div class="kv" data-act="details" data-id="${esc(b.id)}" style="cursor:pointer"><span><b>${esc(b.name)}</b><br><small>${esc(fmtDate(b.date))} • ${esc(catL(b.category))} • ${esc(stLabel(b.status))}${ownerSum(b.workers)>0?" • "+L("स्वयं की कमाई","Owner earning")+" "+money(ownerSum(b.workers)):""}</small></span><b>${money(b.ownerSaving)}</b></div>`).join("")}</div>`:"");
+  (open?`<div class="savlist">${l.map(b=>`<div class="kv" data-act="details" data-id="${esc(b.id)}" style="cursor:pointer"><span><b>${esc(b.name)}</b><br><small>${esc(fmtDate(b.date))} • ${esc(catL(b.category))} • ${esc(stLabel(b.status))}</small></span><b>${money(b.ownerSaving)}</b></div>`).join("")}</div>`:"");
  }).join("");
+ const groups=new Map();
+ list.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(b=>{const g=custGroups().byId.get(b.customerId||"orph_"+b.id),k=g?g.key:b.customerId||nameKey(b.name);if(!groups.has(k))groups.set(k,{k,name:(g&&g.names.join(" / "))||b.name||L("बिना नाम","No name"),l:[]});groups.get(k).l.push(b)});
+ const custs=Array.from(groups.values()).sort((a,b)=>sum(b.l)-sum(a.l));
+ const custRows=custs.map(c=>{
+  const open=V.cust===c.k;
+  return `<div class="kv savm" data-act="savcust" data-id="${esc(c.k)}" style="cursor:pointer"><span>${open?"▲":"▼"} ${esc(c.name)} <small class="muted">(${c.l.length})</small></span><b>${money(sum(c.l))}</b></div>`+
+  (open?`<div class="savlist">${c.l.map(b=>`<div class="kv" data-act="details" data-id="${esc(b.id)}" style="cursor:pointer"><span>${esc(fmtDate(b.date))}<br><small>${esc(catL(b.category))} • ${esc(stLabel(b.status))}</small></span><b>${money(b.ownerSaving)}</b></div>`).join("")}</div>`:"");
+ }).join("")||`<div class="small muted">${L("इस साल कोई बचत दर्ज नहीं।","No savings recorded this year.")}</div>`;
+ const box=(k,open,title,body)=>`<div class="card"><button type="button" class="savhead" data-act="savbox" data-id="${k}" aria-expanded="${open}"><span>${title}</span><b>${open?"▲":"▼"}</b></button>${open?`<div style="margin-top:8px">${body}</div>`:""}</div>`;
  return pageHead("💵 "+L("मेरी बचत","My savings"))+
  `<div class="card">${chipsHtml([["cal",L("साल (जन–दिस)","Calendar year")],["fy",L("वित्त वर्ष (अप्रैल–मार्च)","Financial year")]],mode,"savmode")}${chipsHtml(years.map(y=>[y,savYearLabel(y,mode)]),year,"savyear")}
  <div class="savtotal"><small>${L("कुल मेरी बचत","Total savings")} • ${savYearLabel(year,mode)}</small><b>${money(done+rest)}</b></div>
  <div class="kv"><span>✅ ${L("काम पूरा बुकिंग से","From completed work")}</span><b>${money(done)}</b></div>
- <div class="kv"><span>📅 ${L("बाकी बुकिंग से (अभी पूरी नहीं)","From bookings not yet completed")}</span><b>${money(rest)}</b></div>
- ${own>0?`<div class="kv"><span>👷 ${L("स्वयं की कमाई (अलग)","Owner earning (separate)")}</span><b>${money(own)}</b></div><div class="kv"><span>${L("बचत + स्वयं की कमाई","Savings + owner earning")}</span><b>${money(done+rest+own)}</b></div>`:""}</div>
- <div class="card"><h3>🗓️ ${L("महीने के हिसाब से","Month by month")}</h3>${monthRows}</div>
+ <div class="kv"><span>📅 ${L("बाकी बुकिंग से (अभी पूरी नहीं)","From bookings not yet completed")}</span><b>${money(rest)}</b></div></div>
+ ${box("showM",V.showM,"🗓️ "+L("महीने के हिसाब से","Month by month"),monthRows)}
+ ${box("showC",V.showC,"👥 "+L("ग्राहक के हिसाब से बचत","Savings by customer")+" ("+custs.length+")",custRows)}
  <div class="small muted" style="padding:0 14px">🔒 ${L("महीना बुकिंग की आरंभ तारीख से गिना जाता है। रद्द बुकिंग शामिल नहीं हैं। यह पेज PDF या मैसेज में नहीं जाता।","Months follow the booking start date. Cancelled bookings are excluded. This page is never sent in PDFs or messages.")}</div>`;
 };
+ACT.savbox=t=>{S.sv[t.dataset.id]=!S.sv[t.dataset.id];refresh()};
+ACT.savcust=t=>{S.sv.cust=S.sv.cust===t.dataset.id?"":t.dataset.id;refresh()};
 ACT.savmode=t=>{S.sv.mode=t.dataset.id;S.sv.year=null;S.sv.open="";refresh()};
 ACT.savyear=t=>{S.sv.year=+t.dataset.id;S.sv.open="";refresh()};
 ACT.savmonth=t=>{S.sv.open=S.sv.open===t.dataset.id?"":t.dataset.id;refresh()};
@@ -1295,10 +1335,17 @@ VIEWS.customers=()=>pageHead("👥 "+L("ग्राहक","Customers"),`<butto
  `<div class="card"><div class="search"><input value="${esc(S.cf.q)}" data-in="cq" placeholder="${L("नाम, मोबाइल या पता खोजें...","Search name, mobile or address...")}"></div></div><div id="clist">${custListHtml()}</div>`;
 function custListHtml(){
  const q=S.cf.q.trim().toLowerCase();
- const l=rows("customers").filter(c=>!q||(c.name+" "+c.phone+" "+c.address).toLowerCase().includes(q)).map(c=>({c,s:custStats(c)})).sort((a,b)=>String(b.s.last).localeCompare(String(a.s.last))||String(a.c.name).localeCompare(b.c.name));
- return l.length?l.map(({c,s})=>`<div class="li" data-act="custdetail" data-id="${esc(c.id)}" data-av="${esc(avL(c.name))}"><div class="top"><strong>${esc(c.name)}</strong><span class="small muted">${esc(c.phone||"")}</span></div>
- <div class="small muted">${esc(c.address||"")}</div><div class="meta"><span class="pill gray">${s.count} ${L("बुकिंग","bookings")}</span><span class="small">${L("खरीदारी","Total")} <b>${money(s.total)}</b> • ${L("बाकी","Due")} <b style="color:${s.due>0?"var(--bad)":"inherit"}">${money(s.due)}</b></span></div></div>`).join(""):empty("👥",L("कोई ग्राहक नहीं मिला।","No customers found."));
+ const l=custGroups().groups.map(g=>({g,c:g.c,s:custStats(g.c),name:g.names.join(" / ")||g.c.name||L("बिना नाम","No name")}))
+  .filter(x=>!q||[x.name].concat(x.g.recs.map(r=>r.phone+" "+r.address)).join(" ").toLowerCase().includes(q))
+  .sort((a,b)=>String(b.s.last).localeCompare(String(a.s.last))||String(a.name).localeCompare(b.name));
+ return l.length?l.map(({g,c,s,name})=>{
+  const open=S.cf.open===g.key,phone=(g.recs.find(r=>r.phone)||{}).phone||"",address=(g.recs.find(r=>r.address)||{}).address||"";
+  return `<div class="li" data-act="custtoggle" data-id="${esc(g.key)}" data-av="${esc(avL(name))}" aria-expanded="${open}"><div class="top"><strong>${esc(name)}</strong><span class="small muted">${esc(phone)} ${open?"▲":"▼"}</span></div>
+ <div class="small muted">${esc(address)}</div><div class="meta"><span class="pill gray">${s.count} ${L("बार बुकिंग","bookings")}</span><span class="small">${L("खरीदारी","Total")} <b>${money(s.total)}</b> • ${L("बाकी","Due")} <b style="color:${s.due>0?"var(--bad)":"inherit"}">${money(s.due)}</b></span></div></div>`+
+  (open?`<div class="custbks">${s.bks.slice().sort((a,b)=>String(b.date).localeCompare(a.date)).map(bookingCard).join("")||`<div class="small muted">${L("कोई बुकिंग नहीं।","No bookings.")}</div>`}${c.orphan?"":`<button type="button" class="btn ghost sm" data-act="custdetail" data-id="${esc(c.id)}">👤 ${L("ग्राहक की पूरी जानकारी","Full customer details")}</button>`}</div>`:"");
+ }).join(""):empty("👥",L("कोई ग्राहक नहीं मिला।","No customers found."));
 }
+ACT.custtoggle=t=>{S.cf.open=S.cf.open===t.dataset.id?"":t.dataset.id;el("clist").innerHTML=custListHtml()};
 INP.cq=t=>{S.cf.q=t.value;el("clist").innerHTML=custListHtml()};
 ACT.newcust=()=>{closeAllModals();openCustForm("")};
 ACT.editcust=t=>{closeAllModals();openCustForm(t.dataset.id)};
