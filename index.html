@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" id="epTc" content="#000000">
-<script>try{document.documentElement.dataset.ept=localStorage.getItem("ep_theme")==="red"?"red":"black"}catch(e){}</script>
+<meta name="theme-color" id="epTc" content="#ffffff">
+<script>try{document.documentElement.dataset.ept=localStorage.getItem("ep_theme")==="black"?"black":"white"}catch(e){document.documentElement.dataset.ept="white"}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -304,30 +304,34 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #epProf .it{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid #2c2d30;color:#fff;font:inherit;font-size:17px;padding:15px 16px;text-align:left;cursor:pointer}
 #epProf .it:last-child{border-bottom:0}#epProf .it i{font-style:normal;font-size:22px;width:28px;text-align:center}
 #epProf .it span{flex:1}#epProf .it em{font-style:normal;color:#ff9f1a;font-size:13px}#epProf .it u{text-decoration:none;color:#777;font-size:22px}
+#epHub .grp.fz{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 12px;font-size:15px}
+#epHub .grp.fz{flex-wrap:wrap;justify-content:flex-end}#epHub .fz span{flex:1 1 130px}#epHub .fz em{font-style:normal;font-size:13px;min-width:40px;text-align:center}
+#epHub .fz button{border:0;border-radius:12px;background:#ff9f1a;color:#000;font:inherit;font-weight:900;min-width:52px;padding:7px 0;cursor:pointer}
+#epHub .fz button:disabled{opacity:.35}
 </style><style id="epBlack">
-html:not([data-ept="red"]),html:not([data-ept="red"]) body,html:not([data-ept="red"]) body.dark{--p:#b45f06;--pd:#ffb84d;--gold:#2a2a2a;--bg:#000;--card:#141414;--text:#fff;--muted:#bdbdbd;--line:#2e2e2e;--soft:#1c1c1c;--input:#1c1c1c;--acc:#ff9f1a;--ok:#4ade80;--okbg:#0d3b1e;--warn:#fbbf24;--warnbg:#4a3508;--bad:#f87171;--badbg:#4a1515;--info:#60a5fa;--infobg:#142a55;--sh:none}
-html:not([data-ept="red"]),html:not([data-ept="red"]) body,html:not([data-ept="red"]) #main,html:not([data-ept="red"]) #app{background:#000!important;color:#fff}
+html[data-ept="black"],html[data-ept="black"] body,html[data-ept="black"] body.dark{--p:#b45f06;--pd:#ffb84d;--gold:#2a2a2a;--bg:#000;--card:#141414;--text:#fff;--muted:#bdbdbd;--line:#2e2e2e;--soft:#1c1c1c;--input:#1c1c1c;--acc:#ff9f1a;--ok:#4ade80;--okbg:#0d3b1e;--warn:#fbbf24;--warnbg:#4a3508;--bad:#f87171;--badbg:#4a1515;--info:#60a5fa;--infobg:#142a55;--sh:none}
+html[data-ept="black"],html[data-ept="black"] body,html[data-ept="black"] #main,html[data-ept="black"] #app{background:#000!important;color:#fff}
 #bnav{display:none!important}
 #topbar[data-big="1"]{display:none!important}
-html:not([data-ept="red"]) #stick{background:#000}
-html:not([data-ept="red"]) #topbar{background:#141414!important;color:#fff!important;border-bottom:1px solid #2e2e2e!important}
-html:not([data-ept="red"]) #topbar *{color:inherit}
-html:not([data-ept="red"]) .card,html:not([data-ept="red"]) .li,html:not([data-ept="red"]) .sheet,html:not([data-ept="red"]) .modal .sheet,html:not([data-ept="red"]) input,html:not([data-ept="red"]) select,html:not([data-ept="red"]) textarea,html:not([data-ept="red"]) .savlist,html:not([data-ept="red"]) .custbks{background:var(--card)!important;color:#fff!important;border-color:#2e2e2e}
-html:not([data-ept="red"]) input,html:not([data-ept="red"]) select,html:not([data-ept="red"]) textarea{background:#1c1c1c!important}
-html:not([data-ept="red"]) input::placeholder,html:not([data-ept="red"]) textarea::placeholder{color:#8a8a8a}
-html:not([data-ept="red"]) .li.bk-up{background:#0d2a17!important;border-color:#15803d!important}
-html:not([data-ept="red"]) .li.bk-done{background:#2a0d0d!important;border-color:#b91c1c!important}
-html:not([data-ept="red"]) .li.bk-x{background:#000!important;border:1px solid #555!important}
-html:not([data-ept="red"]) .li .top strong,html:not([data-ept="red"]) .li .sub,html:not([data-ept="red"]) .li .subt,html:not([data-ept="red"]) .li .when{color:#fff!important}
-html:not([data-ept="red"]) .li .when,html:not([data-ept="red"]) .li .subt{color:#d0d0d0!important}
-html:not([data-ept="red"]) .li .due{background:#4a1515!important;color:#fecaca!important}
-html:not([data-ept="red"]) .li .paid{background:#0d3b1e!important;color:#bbf7d0!important}
-html:not([data-ept="red"]) .bksec{color:#fff!important}
-html:not([data-ept="red"]) .muted,html:not([data-ept="red"]) .small{color:#bdbdbd}
-html:not([data-ept="red"]) .li.bk-done .when{color:#fff!important}
-html:not([data-ept="red"]) #splash{background:#000!important}
-html:not([data-ept="red"]) .chip.on{color:#ffb84d!important;border-color:#ff9f1a!important}
-html:not([data-ept="red"]) .btn.wa{background:#15803d!important;color:#fff!important}
+html[data-ept="black"] #stick{background:#000}
+html[data-ept="black"] #topbar{background:#141414!important;color:#fff!important;border-bottom:1px solid #2e2e2e!important}
+html[data-ept="black"] #topbar *{color:inherit}
+html[data-ept="black"] .card,html[data-ept="black"] .li,html[data-ept="black"] .sheet,html[data-ept="black"] .modal .sheet,html[data-ept="black"] input,html[data-ept="black"] select,html[data-ept="black"] textarea,html[data-ept="black"] .savlist,html[data-ept="black"] .custbks{background:var(--card)!important;color:#fff!important;border-color:#2e2e2e}
+html[data-ept="black"] input,html[data-ept="black"] select,html[data-ept="black"] textarea{background:#1c1c1c!important}
+html[data-ept="black"] input::placeholder,html[data-ept="black"] textarea::placeholder{color:#8a8a8a}
+html[data-ept="black"] .li.bk-up{background:#0d2a17!important;border-color:#15803d!important}
+html[data-ept="black"] .li.bk-done{background:#2a0d0d!important;border-color:#b91c1c!important}
+html[data-ept="black"] .li.bk-x{background:#000!important;border:1px solid #555!important}
+html[data-ept="black"] .li .top strong,html[data-ept="black"] .li .sub,html[data-ept="black"] .li .subt,html[data-ept="black"] .li .when{color:#fff!important}
+html[data-ept="black"] .li .when,html[data-ept="black"] .li .subt{color:#d0d0d0!important}
+html[data-ept="black"] .li .due{background:#4a1515!important;color:#fecaca!important}
+html[data-ept="black"] .li .paid{background:#0d3b1e!important;color:#bbf7d0!important}
+html[data-ept="black"] .bksec{color:#fff!important}
+html[data-ept="black"] .muted,html[data-ept="black"] .small{color:#bdbdbd}
+html[data-ept="black"] .li.bk-done .when{color:#fff!important}
+html[data-ept="black"] #splash{background:#000!important}
+html[data-ept="black"] .chip.on{color:#ffb84d!important;border-color:#ff9f1a!important}
+html[data-ept="black"] .btn.wa{background:#15803d!important;color:#fff!important}
 body.ep-home #app>.chips,body.ep-home #app>.savbtn,body.ep-home #bsum{display:none!important}
 body.ep-home #app{padding-top:calc(10px + env(safe-area-inset-top))}
 #app{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
@@ -365,30 +369,36 @@ body.ep-home #app{padding-top:calc(10px + env(safe-area-inset-top))}
 #epBar.over{z-index:99992}
 
 .btn.wa{background:#15803d!important;color:#fff!important}
-html[data-ept="red"]{--p:#b71c1c;--pd:#8e1414;--gold:#fde2de;--bg:#fbeeea;--card:#fff;--text:#2a1414;--muted:#8a6560;--line:#f1cdc7;--soft:#fdecea;--acc:#f2b24c;--input:#fff;--ok:#1f8a43;--okbg:#e3f5e8;--warn:#b45309;--warnbg:#fef3c7;--bad:#d32f2f;--badbg:#fde7e7;--info:#1d4ed8;--infobg:#dbeafe;--sh:0 1px 3px rgba(120,30,30,.12)}
-html[data-ept="red"] body,html[data-ept="red"] #main,html[data-ept="red"] #app{background:#fbeeea!important;color:#2a1414}
-html[data-ept="red"] #stick{background:#fbeeea}
-html[data-ept="red"] #topbar{background:#b71c1c!important;color:#fff!important;border-bottom:0!important}
-html[data-ept="red"] #topbar *{color:inherit}
-html[data-ept="red"] #splash{background:#b71c1c!important}
-html[data-ept="red"] .li.bk-up{background:#eaf7ee}
-html[data-ept="red"] .li.bk-done{background:#fde7e7}
-html[data-ept="red"] #epHub,html[data-ept="red"] #epProf,html[data-ept="red"] #bkWrap{background:#fbeeea;color:#2a1414}
-html[data-ept="red"] #epHub .hd,html[data-ept="red"] #epProf .hd{background:#b71c1c}
-html[data-ept="red"] #epHub .lg,html[data-ept="red"] #epProf .lg{background:#fff;border-color:#f2b24c}
-html[data-ept="red"] #epHub h1,html[data-ept="red"] #epProf h1{color:#fff}
-html[data-ept="red"] #epHub .sub,html[data-ept="red"] #epProf .sub{color:#ffd9d4}
-html[data-ept="red"] #epHub h3,html[data-ept="red"] #epProf h3{color:#b71c1c}
-html[data-ept="red"] #epHub .grp,html[data-ept="red"] #epProf .grp{background:#fff;border-color:#f1cdc7}
-html[data-ept="red"] #epHub .it,html[data-ept="red"] #epProf .it{color:#2a1414;border-bottom-color:#f1cdc7}
-html[data-ept="red"] #epHub .it em,html[data-ept="red"] #epProf .kv span{color:#b71c1c}
-html[data-ept="red"] #epHub .it u{color:#8a6560}
-html[data-ept="red"] #epProf .kv{border-bottom-color:#f1cdc7}
-html[data-ept="red"] #epProf .kv b{color:#2a1414}
-html[data-ept="red"] #epProf .ed,html[data-ept="red"] #epFab{background:#b71c1c;color:#fff}
-html[data-ept="red"] #epBar,html[data-ept="red"] #epHub .bar{background:#fff;border-top-color:#f1cdc7}
-html[data-ept="red"] #epBar button,html[data-ept="red"] #epHub .bar button{color:#2a1414}
-html[data-ept="red"] #epBar button.on,html[data-ept="red"] #epHub .bar button.on{background:#fde2de;color:#b71c1c}
+/* ===== फुल व्हाइट थीम (डिफॉल्ट) ===== */
+html[data-ept="white"]{--p:#b45f06;--pd:#8a4605;--gold:#eeeeee;--bg:#fff;--card:#fff;--text:#111;--muted:#6b7280;--line:#e5e7eb;--soft:#f5f5f5;--acc:#ff9f1a;--input:#fff;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#d32f2f;--badbg:#fde7e7;--info:#1d4ed8;--infobg:#dbeafe;--sh:0 1px 3px rgba(0,0,0,.12)}
+html[data-ept="white"] body,html[data-ept="white"] #main,html[data-ept="white"] #app{background:#fff!important;color:#111}
+html[data-ept="white"] #stick{background:#fff}
+html[data-ept="white"] #topbar{background:#fff!important;color:#111!important;border-bottom:1px solid #e5e7eb!important}
+html[data-ept="white"] #topbar *{color:inherit}
+html[data-ept="white"] #splash{background:#fff!important;color:#111}
+html[data-ept="white"] #splash img{border-color:#e5e7eb}
+html[data-ept="white"] #app .li .top strong{color:#111;background:#f3f4f6}
+html[data-ept="white"] .li.bk-up{background:#eaf7ee}
+html[data-ept="white"] .li.bk-done{background:#fde7e7}
+html[data-ept="white"] #epHub,html[data-ept="white"] #epProf,html[data-ept="white"] #bkWrap{background:#fff;color:#111}
+html[data-ept="white"] #epHub .hd,html[data-ept="white"] #epProf .hd{background:#fff;border-bottom:1px solid #e5e7eb}
+html[data-ept="white"] #epHub .lg,html[data-ept="white"] #epProf .lg{background:#fff;border-color:#ff9f1a}
+html[data-ept="white"] #epHub h1,html[data-ept="white"] #epProf h1{color:#111}
+html[data-ept="white"] #epHub .sub,html[data-ept="white"] #epProf .sub{color:#6b7280}
+html[data-ept="white"] #epHub h3,html[data-ept="white"] #epProf h3{color:#b45f06}
+html[data-ept="white"] #epHub .grp,html[data-ept="white"] #epProf .grp{background:#fff;border-color:#e5e7eb}
+html[data-ept="white"] #epHub .it,html[data-ept="white"] #epProf .it{color:#111;border-bottom-color:#eceef1}
+html[data-ept="white"] #epHub .it em,html[data-ept="white"] #epProf .kv span{color:#b45f06}
+html[data-ept="white"] #epHub .it u{color:#9ca3af}
+html[data-ept="white"] #epProf .kv{border-bottom-color:#eceef1}
+html[data-ept="white"] #epProf .kv b{color:#111}
+html[data-ept="white"] #epHub .fz{color:#111}
+html[data-ept="white"] #epHub [data-act="menu"]{background:rgba(0,0,0,.07);color:#111}
+html[data-ept="white"] #bkWrap .tp{background:#fff;color:#111;border-bottom:1px solid #e5e7eb}
+html[data-ept="white"] #epBar,html[data-ept="white"] #epHub .bar{background:#fff;border-top-color:#e5e7eb}
+html[data-ept="white"] #epBar button,html[data-ept="white"] #epHub .bar button{color:#111}
+html[data-ept="white"] #epBar button.on,html[data-ept="white"] #epHub .bar button.on{background:#fff1dc;color:#b45f06}
+html[data-ept="white"] #epFab{box-shadow:0 4px 12px rgba(0,0,0,.25)}
 </style>
 <style id="epMenu">
 [data-act="menu"]{display:none!important}
@@ -549,7 +559,7 @@ function put(c,r){
  r.id=String(r.id||uid());
  if(c!=="businesses")r.bid=r.bid||ACTIVE;else delete r.auto;
  r.updatedAt=nowISO();
- if(c==="businesses"&&r.logo){try{localStorage.setItem("ep_logo_"+r.id,r.logo)}catch(e){}}
+ if(c==="businesses"){try{if(r.logo)localStorage.setItem("ep_logo_"+r.id,r.logo);else localStorage.removeItem("ep_logo_"+r.id)}catch(e){}}
  const a=DB[c],i=a.findIndex(x=>x.id===r.id);
  if(i>=0)a[i]=r;else a.push(r);
  enq(c,r.id,"set");persist();return r;
@@ -1009,7 +1019,7 @@ function paintNav(){
  const bz=biz()||{};
  el("side").innerHTML=`<div class="side-logo"><img src="${esc(bz.logo||DEFAULT_LOGO)}" alt=""><div>Event Pro</div></div>`+MODS.filter(m=>!m.hidden&&(m.core||modOn(m.k))).map(m=>`<button class="${on(m.k)}" data-act="go" data-id="${m.k}"><span>${m.ic}</span>${L(m.hi,m.en)}</button>`).join("");
 }
-function themeIsDark(){try{return localStorage.getItem("ep_theme")!=="red"}catch(e){return true}}
+function themeIsDark(){try{return localStorage.getItem("ep_theme")==="black"}catch(e){return false}}
 function updateOffBar(){const b=el("offBar");if(!b)return;b.textContent=L("📴 ऑफलाइन — डेटा फोन में सुरक्षित है, इंटरनेट आने पर अपने-आप सिंक होगा।","📴 Offline — data is safe on this phone and will sync automatically when internet returns.");b.classList.toggle("hidden",navigator.onLine!==false)}
 
 document.addEventListener("click",e=>{
@@ -1027,6 +1037,16 @@ document.addEventListener("submit",e=>{
 });
 ACT.mclose=t=>{const m=t.closest(".modal");if(m)m.remove();wmPop()};
 ACT.go=t=>{closeAllModals();go(t.dataset.id)};
+/* अक्षर का आकार: होम से पूरी ऐप का (लेन-देन हिस्सा भी) */
+const FZ=[1,1.15,1.3,1.45,1.6];
+function fzIndex(){const i=+localStorage.getItem("bk_zi");return i>=0&&i<FZ.length?i:0}
+function applyFz(){
+ const i=fzIndex();let st=el("epZoom");
+ if(!st){st=document.createElement("style");st.id="epZoom";document.head.appendChild(st)}
+ st.textContent=i?"#main,#modals,#epHub>:not(.bar),#epProf>:not(.bar){zoom:"+FZ[i]+"}"+(i>1?"#modals .r2{grid-template-columns:1fr!important}":"")+"#modals .sheet{max-height:"+(94/FZ[i]).toFixed(1)+"vh}":"";
+ try{const f=document.querySelector("#bkWrap iframe");if(f&&f.contentWindow&&f.contentWindow.setHostZoom)f.contentWindow.setHostZoom(i)}catch(e){}
+}
+function setFz(d){try{localStorage.setItem("bk_zi",Math.max(0,Math.min(FZ.length-1,fzIndex()+d)))}catch(e){}applyFz()}
 function epLangSync(){
  try{localStorage.setItem("bk_lang",LANG)}catch(e){}
  try{const f=document.querySelector("#bkWrap iframe");if(f&&f.contentWindow&&f.contentWindow.setHostLang)f.contentWindow.setHostLang(LANG)}catch(e){}
@@ -1219,15 +1239,13 @@ function openBookingForm(id,pre){
  if(b&&b.category&&!cats.includes(b.category))cats.push(b.category);
  formWorkers=b?(b.workers||[]).map(normW):[];formTasks=b?(b.dayTasks||[]).map(x=>({date:x.date||"",task:x.task||"",amt:x.amt||""})):[];
  const ap=b?getR("payments","adv_"+b.id):null;
- const v=b||{name:pre.name||"",phone:pre.phone||"",address:pre.address||"",customerId:pre.customerId||"",category:MAIN_WORKS[0][0],date:todayStr(),endDate:todayStr(),time:"",amount:"",status:"पक्की",notes:"",payDue:""};
- curMain=MAIN_WORKS.slice(0,3).some(x=>x[0]===v.category)?v.category:"अन्य काम";curOther=(curMain==="अन्य काम"&&v.category!=="अन्य काम")?v.category:"";
+ const v=b||{name:pre.name||"",phone:pre.phone||"",address:pre.address||"",customerId:pre.customerId||"",category:"",date:todayStr(),endDate:todayStr(),time:"",amount:"",status:"पक्की",notes:"",payDue:""};
  const advV=b?(ap&&!ap.del?num(ap.amount):(ap?0:num(b.advance))):0;
  const body=`<form id="bkForm" data-form="booking"><input type="hidden" name="id" value="${esc(b?b.id:"")}"><input type="hidden" name="customerId" value="${esc(v.customerId||"")}">
  <button type="button" class="btn ghost sm" data-act="pickcust" style="margin:0">👥 ${L("पुराने ग्राहक में से चुनें","Choose existing customer")}</button>
  ${fld(L("ग्राहक का नाम *","Customer name *"),inp("name",v.name,`required list="custList" data-ch="bkname" autocomplete="off" placeholder="${L("नाम","Name")}"`))}
  <datalist id="custList">${rows("customers").map(c=>`<option value="${esc(c.name)}">`).join("")}</datalist>
- <div class="r2">${fld(L("मोबाइल नंबर","Mobile"),`<div style="display:flex;gap:6px;align-items:center">${inp("phone",v.phone,`type="tel" inputmode="tel" style="flex:1;min-width:0" placeholder="${L("नंबर","Number")}"`)}<button type="button" class="btn sm ghost" data-act="pickphone" title="${L("फोन की लिस्ट से चुनें","Pick from phone contacts")}" style="margin:0;flex:none">📇</button></div>`)}${fld(L("काम / सर्विस","Work / Service"),`<select id="mainWork" data-ch="mainwork">${MAIN_WORKS.map(x=>`<option value="${esc(x[0])}" ${x[0]===curMain?"selected":""}>${esc(L(x[0],x[1]))}</option>`).join("")}</select><input type="hidden" name="category" id="bkCat" value="${esc(v.category)}">`)}</div>
- <div id="otherBox" class="${curMain==="अन्य काम"?"":"hidden"}">${otherBoxHtml()}</div>
+ <div class="r2">${fld(L("मोबाइल नंबर","Mobile"),`<div style="display:flex;gap:6px;align-items:center">${inp("phone",v.phone,`type="tel" inputmode="tel" style="flex:1;min-width:0" placeholder="${L("नंबर","Number")}"`)}<button type="button" class="btn sm ghost" data-act="pickphone" title="${L("फोन की लिस्ट से चुनें","Pick from phone contacts")}" style="margin:0;flex:none">📇</button></div>`)}${fld(L("काम / सर्विस","Work / Service"),inp("category",v.category==="अन्य काम"?"":v.category,`id="bkCat" autocomplete="off" placeholder="${L("काम लिखें","Write the work")}"`))}</div>
  ${fld(L("स्थान / कार्यक्रम का पता","Location / event address"),inp("address",v.address,`placeholder="${L("पता / गांव","Address / Village")}"`))}
  <div class="r2">${fld(L("काम आरंभ की तिथि *","Work start date *"),inp("date",v.date,`type="date" required data-in="bkdate"`))}${fld(L("काम समाप्ति की तिथि *","Work end date *"),inp("endDate",v.endDate||v.date,`type="date" required data-in="bkdate"`))}</div>
  <div class="sect"><label style="display:block;margin-top:10px;font-weight:700;color:var(--muted);font-size:13.5px">🗓️ ${L("रोज़ के काम (तारीख के अनुसार)","Daily tasks (date-wise)")}</label><div id="tkList"></div><button type="button" class="btn sec" style="width:100%;margin-top:6px" data-act="taskadd">➕ ${L("काम ऐड करें...","Add task...")}</button></div>
@@ -1347,7 +1365,7 @@ FORMS.booking=f=>{
  const sd=d.date,ed=d.endDate||sd;
  if(parseYMD(ed)<parseYMD(sd)){toast(L("समाप्ति की तिथि आरंभ की तिथि से पहले नहीं हो सकती।","End date cannot be before the start date."),"err");return false}
  const id=d.id||uid(),old=d.id?getR("bookings",d.id):null,cid=ensureCustomer(d.name,d.phone,d.address);
- const bk=Object.assign({},old||{},{id,no:old&&old.no?old.no:nextNo("bookings","B-"),customerId:cid,name:d.name,phone:d.phone,category:d.category,date:sd,endDate:ed,time:d.time||"",address:d.address,amount,advance,status:d.status,notes:d.notes,payDue:d.payDue||"",guests:num(d.guests),rate:num(d.rate),menu:d.menu||"",dayTasks:cleanTasks(),ownerSaving:num(d.ownerSaving),workers:formWorkers.map(normW).map(w=>({cat:w.cat,name:w.name,rate:w.rate,days:w.days,amount:wTotal(w)})),createdAt:old?old.createdAt:nowISO()});
+ const bk=Object.assign({},old||{},{id,no:old&&old.no?old.no:nextNo("bookings","B-"),customerId:cid,name:d.name,phone:d.phone,category:d.category||"अन्य काम",date:sd,endDate:ed,time:d.time||"",address:d.address,amount,advance,status:d.status,notes:d.notes,payDue:d.payDue||"",guests:num(d.guests),rate:num(d.rate),menu:d.menu||"",dayTasks:cleanTasks(),ownerSaving:num(d.ownerSaving),workers:formWorkers.map(normW).map(w=>({cat:w.cat,name:w.name,rate:w.rate,days:w.days,amount:wTotal(w)})),createdAt:old?old.createdAt:nowISO()});
  put("bookings",bk);
  const ap=getR("payments","adv_"+id);
  if(advance>0){const rec=Object.assign({id:"adv_"+id,date:todayStr(),type:"advance",note:""},ap||{},{bookingId:id,customerId:cid,amount:advance,method:d.advMethod||"कैश"});delete rec.del;delete rec.delAt;put("payments",rec)}
@@ -1425,8 +1443,6 @@ ACT.openworkers=()=>{
  <button type="button" class="btn sec" data-act="wsetdays">📆 ${L("सभी के दिन = काम के दिन","Set all days = work days")}</button>
  ${fld(L("जल्दी जोड़ें (कैटेगरी और रोज़ का वेतन)","Quick add (category and daily wage)"),`<textarea id="wQuick" rows="2" placeholder="${L("जैसे: इलेक्ट्रीशियन, वेटर, पेंटर आदि...","e.g. Electrician, Waiter, Painter etc...")}"></textarea>`)}
  <button type="button" class="btn" data-act="wquick">➕ ${L("जोड़ें","Add")}</button>
- ${fld(L("कैटेगरी चुनें / अपनी जोड़ें","Choose a category / add your own"),`<div id="wChips"></div>`)}
- <button type="button" class="chip" style="margin-top:8px;border-style:dashed" data-act="wcatshow">➕ ${L("कैटेगरी जोड़ें","Add category")}</button><div id="wNewRow" class="hidden" style="display:flex;gap:6px;margin-top:8px"><input id="wNewCat" placeholder="${L("अपनी कैटेगरी लिखें (जैसे: पेंटर)","Write your own category (e.g. Painter)")}"><button type="button" class="btn" style="margin:0;white-space:nowrap" data-act="wnewcat">+ ${L("कैटेगरी","Category")}</button></div>
  <hr style="margin:14px 0;border:0;border-top:1px solid var(--line)"><div id="wList"></div>
  <div class="calc">${L("कुल कारीगर भुगतान:","Total workers payment:")} <b id="wTotal">₹0</b></div>
  <p class="small muted">${L("💡 कैटेगरी, नाम, रोज़ का वेतन और दिन (हाजिरी) बदल सकते हैं। कुल = वेतन × दिन। यह बुकिंग के साथ सेव होगा।","💡 You can edit category, name, daily wage and days. Total = wage × days. It is saved with the booking.")}</p>
@@ -1437,7 +1453,6 @@ function renderWorkers(){
  const dd=defaultDays();el("wDays").textContent="📆 "+L("काम के दिन:","Work days:")+" "+(dd||"-");
  el("wList").innerHTML=workersDraft.length?workersDraft.map((w,i)=>`<div class="wcard"><div class="wr1"><input data-in="wf" data-k="cat" data-i="${i}" value="${esc(w.cat)}" placeholder="${esc(L("कैटेगरी (जैसे रसोईया)","Category (e.g. Cook)"))}"><input data-in="wf" data-k="name" data-i="${i}" value="${esc(w.name)}" placeholder="${esc(L("नाम (वैकल्पिक)","Name (optional)"))}"><button type="button" class="btn danger" style="margin:0" data-act="wdel" data-id="${i}">🗑️</button></div>
  <div class="wr2"><div><small>${L("₹ प्रतिदिन","₹ per day")}</small><input data-in="wf" data-k="rate" data-i="${i}" type="number" inputmode="decimal" min="0" value="${w.rate||""}" placeholder="₹"></div><div><small>${L("दिन (हाजिरी)","Days (attendance)")}</small><input data-in="wf" data-k="days" data-i="${i}" type="number" inputmode="decimal" min="0" step="0.5" value="${w.days||""}" placeholder="0"></div><div class="wtot"><small>${L("कुल","Total")}</small><b data-wt="${i}">${money(wTotal(w))}</b></div></div></div>`).join(""):`<p class="small muted">${L("अभी कोई कारीगर नहीं जुड़ा।","No workers added yet.")}</p>`;
- el("wChips").innerHTML=workerCats.map((c,i)=>`<span style="display:inline-flex;align-items:center"><button type="button" class="chip" style="margin:3px 3px 0 0" data-act="wchip" data-id="${i}">+ ${esc(DEFAULT_CATS.includes(c)?L(c,WCAT_EN[c]):c)}</button>${DEFAULT_CATS.includes(c)?"":`<button type="button" class="chip" style="background:#3b1c0a;color:#fff" data-act="wcatdel" data-id="${i}">×</button>`}</span>`).join("");
  el("wTotal").textContent=money(workersSum(workersDraft));
 }
 INP.wf=t=>{
@@ -2504,7 +2519,7 @@ VIEWS.settings=()=>{
  setS("🏢 "+L("बिज़नेस प्रोफाइल","Business Profile"),true)+`<div>${DB.businesses.filter(x=>!x.del).map(x=>`<div class="li ${x.id===ACTIVE?"":"cancel"}" style="opacity:1" data-act="setbiz" data-id="${esc(x.id)}"><div class="top"><strong>${esc(x.name)}</strong>${x.id===ACTIVE?`<span class="pill ok">${L("चालू","Active")}</span>`:""}</div><div class="small muted">${esc(btL(x.type))}${x.phone?" • "+esc(x.phone):""}</div></div>`).join("")}
  <button class="btn" data-act="editbiz">✏️ ${L("चालू प्रोफाइल एडिट करें","Edit current profile")}</button><button class="btn orange" data-act="newbiz">➕ ${L("नया व्यवसाय जोड़ें","Add new business")}</button></div></details>`+
  setS("👤 "+L("उपयोगकर्ता प्रोफाइल","User Profile"))+`<div><form data-form="user">${fld(L("आपका नाम","Your name"),inp("name",u.name||""))}${fld(L("मोबाइल","Mobile"),inp("phone",u.phone||"",'type="tel"'))}<div class="small muted" style="margin-top:6px">${L("Google खाता: ","Google account: ")}${CU?esc(CU.email||CU.displayName):L("लॉगिन नहीं","not logged in")} • ${L("भूमिका: ","Role: ")}<b>Admin</b></div><button class="btn" type="submit">${L("सेव करें","Save")}</button></form></div></details>`+
- setS("🎨 "+L("थीम","Theme"))+`<div>${chipsHtml([["black",L("⚫ फुल ब्लैक","⚫ Full black")],["red",L("🔴 लाल","🔴 Red")]],dark?"black":"red","theme")}</div></details>`+
+ setS("🎨 "+L("थीम","Theme"))+`<div>${chipsHtml([["white",L("⚪ फुल व्हाइट (डिफॉल्ट)","⚪ Full white (default)")],["black",L("⚫ डार्क ब्लैक","⚫ Dark black")]],dark?"black":"white","theme")}</div></details>`+
  setS("🌐 "+L("भाषा","Language"))+`<div>${chipsHtml([["hi","हिंदी"],["en","English"]],LANG,"setlang")}<div class="small muted">${L("डेटा (स्टेटस, कैटेगरी आदि) जैसा आपने भरा वैसा ही रहता है; सिर्फ़ स्क्रीन की भाषा बदलती है।","Your data stays as entered; only the screen language changes.")}</div></div></details>`+
  setS("💾 "+L("बैकअप और वापसी","Backup & Restore"))+`<div><div class="small muted">${lastBk?L("आखिरी बैकअप: ","Last backup: ")+esc(new Date(lastBk).toLocaleString("en-IN")):L("अभी तक बैकअप नहीं लिया गया।","No backup taken yet.")}</div>
  <button class="btn" data-act="backup">📥 ${L("पूरा बैकअप डाउनलोड करें (JSON)","Download full backup (JSON)")}</button><button class="btn sec" data-act="restorepick">📤 ${L("बैकअप Restore करें","Restore backup")}</button>${undo?`<button class="btn orange" data-act="restoreundo">↩ ${L("आखिरी Restore वापस लें","Undo last restore")} (${esc(new Date(undo.at).toLocaleString("en-IN"))})</button>`:""}
@@ -2525,13 +2540,13 @@ FORMS.invset=f=>{
  const d=fd(f),b=biz();b.inv=Object.assign({},b.inv,{prefix:d.prefix||"INV",qprefix:d.qprefix||"QT",gstPct:num(d.gstPct),terms:d.terms});
  PREF.countWorkers=!!d.countWorkers;savePref();put("businesses",b);DBV++;toast(L("सेव हो गया।","Saved."),"ok");return false;
 };
-function epApplyTheme(){let r=false;try{r=localStorage.getItem("ep_theme")==="red"}catch(e){}
- document.documentElement.dataset.ept=r?"red":"black";
- const m=document.getElementById("epTc");if(m)m.setAttribute("content",r?"#b71c1c":"#000000");
- try{localStorage.setItem("bk_theme",r?"red":"gold")}catch(e){}
- try{const f=document.querySelector("#bkWrap iframe");if(f&&f.contentWindow&&f.contentWindow.applyTheme)f.contentWindow.applyTheme(r?"red":"gold")}catch(e){}
- if(document.body)document.body.classList.toggle("dark",!r)}
-function epSetTheme(v){try{localStorage.setItem("ep_theme",v==="red"?"red":"black")}catch(e){}epApplyTheme()}
+function epApplyTheme(){let b=false;try{b=localStorage.getItem("ep_theme")==="black"}catch(e){}
+ document.documentElement.dataset.ept=b?"black":"white";
+ const m=document.getElementById("epTc");if(m)m.setAttribute("content",b?"#000000":"#ffffff");
+ try{localStorage.setItem("bk_theme",b?"gold":"white")}catch(e){}
+ try{const f=document.querySelector("#bkWrap iframe");if(f&&f.contentWindow&&f.contentWindow.applyTheme)f.contentWindow.applyTheme(b?"gold":"white")}catch(e){}
+ if(document.body)document.body.classList.toggle("dark",b)}
+function epSetTheme(v){try{localStorage.setItem("ep_theme",v==="black"?"black":"white")}catch(e){}epApplyTheme()}
 ACT.theme=t=>{epSetTheme(t.dataset.id);refresh()};
 ACT.setlang=t=>epSetLang(t.dataset.id);
 CHG.remdays=t=>{PREF.remDays=+t.value;savePref();DBV++;refresh()};
@@ -2659,7 +2674,7 @@ function registerSW(){
  setInterval(()=>{if(REG)REG.update().catch(()=>{})},30*60*1000);
 }
 function boot(){
- loadAll();epApplyTheme();epLangSync();
+ loadAll();epApplyTheme();epLangSync();applyFz();
  document.documentElement.lang=LANG;
  if(LANG==="en"){const t=document.querySelector("#splash span");if(t)t.textContent="Complete accounts for every event, in one app"}
  history.replaceState(null,"","#/hub");
@@ -2678,18 +2693,19 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <nav id="epBar" hidden></nav>
 <button id="epFab" type="button" data-act="newbooking" aria-label="नई बुकिंग" hidden>＋</button>
 <script type="text/plain" id="bkSrc"><!doctype html>
-<html lang="hi" data-theme="gold">
+<html lang="hi" data-theme="white">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>बही खाता · Bahi Khata</title>
 
-<meta name="theme-color" id="tc" content="#0B0B0B">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("bk_theme")==="red"?"red":"gold"}catch(e){document.documentElement.dataset.theme="gold"}<\/script>
+<meta name="theme-color" id="tc" content="#ffffff">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bk_theme")==="gold"?"gold":"white"}catch(e){document.documentElement.dataset.theme="white"}<\/script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root,html[data-theme="red"]{--pbg:#b71c1c;--onp:#fff;--h1:#c62828;--h2:#8e1414;--htx:#fff;--acc:#f2b24c;--bg:#fbeeea;--card:#fff;--card2:#fff;--soft:#fdecea;--line:#f1cdc7;--cb:transparent;--txt:#2a1414;--mut:#8a6560;--ptxt:#b71c1c;--chip:#fde2de;--smbg:#f8d3ce;--segbg:#00000030;--segtxt:#ffd9d4;--segon:#fff;--segontx:#b71c1c;--fn:#f3dcd8;--thbg:#f8dcd7;--key:#fff;--inp:#fff;--av:#c0605a;--trk:#eee;--ok:#1f8a43;--bad:#d32f2f;--tagg:#e3f5e8;--tagr:#fde7e7;--tagz:#eee;--scg:#2e7d4acc;--scr:#00000040;--ovl:#2a141499;--fg:#fff}
+:root,html[data-theme="white"]{--pbg:#ff9f1a;--onp:#000;--h1:#fff;--h2:#fff;--htx:#111;--acc:#ff9f1a;--bg:#fff;--card:#fff;--card2:#fff;--soft:#f5f5f5;--line:#e5e7eb;--cb:#e5e7eb;--txt:#111;--mut:#6b7280;--ptxt:#b45f06;--chip:#f3f4f6;--smbg:#f3f4f6;--segbg:#f1f1f1;--segtxt:#555;--segon:#ff9f1a;--segontx:#000;--fn:#f3f4f6;--thbg:#f3f4f6;--key:#fff;--inp:#fff;--av:#9ca3af;--trk:#eee;--ok:#1f8a43;--bad:#d32f2f;--tagg:#e3f5e8;--tagr:#fde7e7;--tagz:#eee;--scg:#2e7d4acc;--scr:#00000040;--ovl:#00000066;--fg:#111}
+html[data-theme="white"] .ic{background:#0000000d}html[data-theme="white"] .sc{background:#f5f5f5;border-color:#e5e7eb;color:#111}html[data-theme="white"] .note{background:#f5f5f5}html[data-theme="white"] .acts button,html[data-theme="white"] .acts a{background:#f3f4f6}
 html[data-theme="gold"]{--pbg:#D4AF37;--onp:#0B0B0B;--h1:#0B0B0B;--h2:#0B0B0B;--htx:#fff;--acc:#D4AF37;--bg:#0B0B0B;--card:#1C1C1C;--card2:#1C1C1C;--soft:#232323;--line:#2e2e2e;--cb:#2a2a2a;--txt:#fff;--mut:#a3a3a3;--ptxt:#D4AF37;--chip:#1C1C1C;--smbg:#2a2a2a;--segbg:#1C1C1C;--segtxt:#a3a3a3;--segon:#D4AF37;--segontx:#0B0B0B;--fn:#2a2a2a;--thbg:#242424;--key:#1C1C1C;--inp:#141414;--av:#6b5a1f;--trk:#2a2a2a;--ok:#3ECF8E;--bad:#FF9F5A;--tagg:#12301f;--tagr:#3a2412;--tagz:#2a2a2a;--scg:#12301f;--scr:#3a2412;--ovl:#000000b3;--fg:#fff;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Noto Sans Devanagari","Segoe UI",sans-serif;line-height:1.45}
@@ -2902,7 +2918,7 @@ const T={
  catname:["श्रेणी का नाम","Category Name"],selcolor:["रंग चुनें","Select Color"],uncat:["अन्य / हटाई गई","Other / removed"],
  delcat:["यह श्रेणी हटाएँ? पुरानी प्रविष्टियाँ बनी रहेंगी।","Delete this category? Old entries are kept."],
  catfirst:["पहले श्रेणी चुनें।","Choose a category."],
- theme:["🎨 थीम बदलें","🎨 Change theme"],themeT:["थीम चुनें","Choose theme"],thred:["लाल (डिफॉल्ट)","Red (default)"],thgold:["काला और सुनहरा (डार्क)","Black & Gold (Dark)"],
+ theme:["🎨 थीम बदलें","🎨 Change theme"],themeT:["थीम चुनें","Choose theme"],thwhite:["फुल व्हाइट (डिफॉल्ट)","Full white (default)"],thgold:["काला और सुनहरा (डार्क)","Black & Gold (Dark)"],
  bizname:["✏️ दुकान / फर्म का नाम","✏️ Shop / business name"],backup:["⬇️ बैकअप डाउनलोड","⬇️ Download backup"],restore:["⬆️ बैकअप वापस लाएँ","⬆️ Restore backup"],
  install:["📲 ऐप इंस्टॉल करें","📲 Install app"],
  fontup:["🔠 अक्षर बड़े करें (A+)","🔠 Bigger text (A+)"],fontdown:["🔡 अक्षर छोटे करें (A−)","🔡 Smaller text (A−)"],
@@ -3465,7 +3481,7 @@ const ACT={
  settings(){
   push("settings",{dlg:true,sheet:true,build(L){
    L.el.innerHTML=`<div class="dlg"><div class="dh"><b>${t("setting")}</b><button class="mini" data-act="back">✕</button></div>
-   <button class="mi" data-act="theme">${t("theme")}</button><button class="mi" data-act="profile">${t("profile")}</button><button class="mi" data-act="fontup">${t("fontup")}</button><button class="mi" data-act="fontdown">${t("fontdown")}</button>${deferred?`<button class="mi" data-act="install">${t("install")}</button>`:""}</div>`;
+   <button class="mi" data-act="theme">${t("theme")}</button><button class="mi" data-act="profile">${t("profile")}</button>${deferred?`<button class="mi" data-act="install">${t("install")}</button>`:""}</div>`;
   }});
  },
  backsync(){
@@ -3592,7 +3608,7 @@ const ACT={
  menu(){
   if(document.querySelector(".menu")){closeMenu();return}
   const m=document.createElement("div");m.className="menu";
-  m.innerHTML=`<button data-act="theme">${t("theme")}</button><button data-act="profile">${t("profile")}</button><button data-act="fontup">${t("fontup")}</button><button data-act="fontdown">${t("fontdown")}</button><button data-act="export">${t("backup")}</button><button data-act="import">${t("restore")}</button>${deferred?`<button data-act="install">${t("install")}</button>`:""}`;
+  m.innerHTML=`<button data-act="theme">${t("theme")}</button><button data-act="profile">${t("profile")}</button><button data-act="export">${t("backup")}</button><button data-act="import">${t("restore")}</button>${deferred?`<button data-act="install">${t("install")}</button>`:""}`;
   document.body.appendChild(m);
  },
  theme(){
@@ -3600,7 +3616,7 @@ const ACT={
   push("theme",{dlg:true,build(L){
    const cur=document.documentElement.dataset.theme;
    L.el.innerHTML=`<div class="dlg"><div class="dh"><b>${t("themeT")}</b><button class="mini" data-act="back">✕</button></div>
-   <button class="thopt ${cur==="red"?"on":""}" data-act="settheme" data-id="red"><span class="sw" style="background:linear-gradient(135deg,#c62828,#8e1414)"></span><span>${t("thred")}</span><span style="margin-left:auto">${cur==="red"?"✓":""}</span></button>
+   <button class="thopt ${cur==="white"?"on":""}" data-act="settheme" data-id="white"><span class="sw" style="background:#fff;border-color:#ccc"></span><span>${t("thwhite")}</span><span style="margin-left:auto">${cur==="white"?"✓":""}</span></button>
    <button class="thopt ${cur==="gold"?"on":""}" data-act="settheme" data-id="gold"><span class="sw" style="background:linear-gradient(135deg,#1c1c1c,#050505);border-color:#f5c542"></span><span>${t("thgold")}</span><span style="margin-left:auto">${cur==="gold"?"✓":""}</span></button></div>`;
   }});
  },
@@ -3623,10 +3639,10 @@ const ACT={
  install(){closeMenu();if(deferred){deferred.prompt();deferred=null}}
 };
 function applyTheme(n){
- n=n==="red"?"red":"gold";
+ n=n==="gold"?"gold":"white";
  document.documentElement.dataset.theme=n;
  try{localStorage.setItem("bk_theme",n)}catch(e){}
- const m=document.getElementById("tc");if(m)m.setAttribute("content",n==="gold"?"#0B0B0B":"#b71c1c");
+ const m=document.getElementById("tc");if(m)m.setAttribute("content",n==="gold"?"#0B0B0B":"#ffffff");
 }
 function closeMenu(){const m=document.querySelector(".menu");if(m)m.remove()}
 /* ---------- ईवेंट ---------- */
@@ -3662,6 +3678,7 @@ applyTheme(document.documentElement.dataset.theme);
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});
 
 render();
+window.setHostZoom=i=>{ZI=i;applyZ()};
 window.setHostLang=l=>{if(l!==LANG){LANG=l;closeMenu();render()}};
 <\/script>
 </body>
@@ -3678,6 +3695,7 @@ function info(){let b={},ph="",logo="./logo.png";try{b=biz()||{};ph=[].concat(bi
 function paint(){
  const{b,ph,logo}=info();
  hub.innerHTML=`<div class="hd"><button type="button" data-act="menu" aria-label="menu">⋮</button><img class="lg" src="${E(logo)}" alt=""><h1>${E(b.name||"Event Pro")}</h1><div class="sub">${E(ph||b.address||"")}</div></div>
+ <div class="grp fz"><span>🔠 ${L("अक्षर का आकार","Text size")}</span><button type="button" data-hub="fz" data-id="-1" ${fzIndex()?"":"disabled"} aria-label="${L("अक्षर छोटे करें","Smaller text")}">A−</button><em>${Math.round(FZ[fzIndex()]*100)}%</em><button type="button" data-hub="fz" data-id="1" ${fzIndex()<FZ.length-1?"":"disabled"} aria-label="${L("अक्षर बड़े करें","Bigger text")}">A+</button></div>
  <h3>${L("बुकिंग हिसाब","Booking accounts")}</h3><div class="grp">${it("📅",L("बुकिंग","Bookings"),"go","home")}${it("💰",L("मेरी बचत","My savings"),"go","savings")}${it("👥",L("ग्राहक सूची","Customers"),"go","customers")}</div>
  <h3>${L("लेन-देन हिसाब","Len-den accounts")}</h3><div class="grp">${it("📒",L("हिसाब खाता","Account book"),"bk","",L("मिलेगा / देना","Get / Give"))}${it("₹",L("खर्च और आय","Expense and income"),"bk")}${it("📊",L("रिपोर्ट","Report"),"bk")}</div>
  <h3>${L("अन्य","Other")}</h3><div class="grp">${it("🧾",L("बिल / कोटेशन","Bill / Quote"),"go","invoices")}${it("📦",L("सामान सूची","Items list"),"go","stock")}${it("⚙️",L("सेटिंग और बैकअप","Settings and backup"),"go","settings")}</div>
@@ -3693,7 +3711,7 @@ function paintProf(){
 }
 let last="",lastSig="";
 /* प्रोफाइल का नाम/लोगो/फ़ोन बदले (या डेटा बाद में लोड हो) तो होम दोबारा बने */
-const sig=()=>{const{b,ph,logo}=info();return[LANG,b.name,b.type,b.address,b.email,ph,logo].join("|")};
+const sig=()=>{const{b,ph,logo}=info();return[fzIndex(),LANG,b.name,b.type,b.address,b.email,ph,logo].join("|")};
 function sync(){
  const h=location.hash,showHub=h==="#/hub",showBk=h==="#/bahi",showPf=h==="#/profile",isHome=h==="#/home"||h==="#/bookings";
  const sg=sig(),changed=last!==h||sg!==lastSig;
@@ -3722,6 +3740,7 @@ function onHub(e){
  const a=t.dataset.hub;
  if(a==="go")location.hash="#/"+t.dataset.id;
  else if(a==="hub")location.hash="#/hub";
+ else if(a==="fz"){setFz(+t.dataset.id);paint()}
  else if(a==="bk")openBk();
  else if(a==="prof")location.hash="#/profile";
  else if(a==="edit"){try{closeAllModals();ACT.editbiz()}catch(x){}}
