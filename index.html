@@ -148,6 +148,10 @@ table.tb{width:100%;border-collapse:collapse;font-size:14px}table.tb th{backgrou
 .pkchip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 6px 4px 10px;margin:4px 4px 0 0;font-size:14px}.pkchip b{cursor:pointer;color:#c0392b;padding:0 4px}
 #packList .irow{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #packList .irow input{-webkit-user-select:text;user-select:text}
+#selList .irow{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#selList .irow input{-webkit-user-select:text;user-select:text}
+#selList .irow.pkdrag{position:relative;z-index:50;background:#fff;border-color:#16a34a;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:.97}
+#packList{max-height:50vh;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:2px 6px;-webkit-overflow-scrolling:touch}
 #packList .irow.pkdrag{position:relative;z-index:50;background:#fff;border-color:#16a34a;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:.97}
 .qty{width:130px!important;padding:6px 9px!important;font-size:14px!important;margin-top:4px}
 /* settings */
@@ -1758,22 +1762,35 @@ ACT.itemhist=t=>{
 const packItems=()=>rows("inventory").sort((a,b)=>(a.ord||0)-(b.ord||0));
 function packBodyHtml(){return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h4 style="color:var(--p);margin:0">${L("कुल सामान","Total items")} (<span id="pkTotal">0</span>)</h4><button class="btn wa" id="pkShare" data-act="packpdf">📤 ${L("WhatsApp शेयर","WhatsApp share")}</button></div>
  <div style="margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:var(--soft)"><b>🍽️ ${L("बनाने वाला सामान (PDF में सबसे ऊपर)","Items to prepare (on top of PDF)")}</b><div style="display:flex;gap:6px;margin-top:6px"><input id="pkMenuIn" placeholder="${L("जैसे: गुलाब जामुन, हलवा, मिक्स वेज, रोटी","e.g. Gulab jamun, Halwa, Mix veg, Roti")}" style="flex:1;min-width:0;margin:0"><button class="btn" data-act="menuadd" style="margin:0;width:auto">➕</button></div><div id="pkMenuList"></div></div>
- <input id="pkSearch" data-in="pksearch" placeholder="🔎 ${L("सामान खोजें...","Search items...")}" style="margin-top:10px"><div class="small muted" id="pkInfo" style="margin-top:6px"></div><div class="small muted" style="margin-top:2px">↕ ${L("क्रम बदलने के लिए किसी सामान को देर तक दबाकर ऊपर-नीचे खिसकाएँ","Long-press an item and drag up/down to reorder")}</div><div id="packList" style="margin-top:6px"></div>
- <hr style="margin:16px 0;border:0;border-top:1px solid var(--line)">
- <div><button class="btn sec" data-act="packall" data-v="1">✔ ${L("सभी चुनें","Select all")}</button><button class="btn sec" data-act="packall" data-v="0">✖ ${L("कोई नहीं","Select none")}</button><button class="btn danger" data-act="packdel">🗑️ ${L("चुने हुए हटाएं","Delete selected")}</button></div>
+ <h4 style="color:var(--p);margin:18px 0 6px">2️⃣ ${L("सामान जोड़ें","Add items")}</h4>
  ${fld(L("सामान एक साथ जोड़ें (कॉमा , से अलग करें)","Add many items at once (separate with comma ,)"),`<textarea id="pkBulk" rows="4" data-in="pkbulk" placeholder="${L("जैसे: टेंट, कुर्सी, दरी, माइक:2, गैस सिलेंडर:3 पीस","e.g. Tent, Chair, Mat, Mic:2, Gas cylinder:3 pcs")}"></textarea>`)}
  <div class="small muted" id="pkBulkCnt"></div><button class="btn" data-act="packadd">➕ ${L("सभी सामान जोड़ें","Add all items")}</button><button class="btn sec" data-act="packclear">${L("साफ़ करें","Clear")}</button>
- <p class="small muted">${L("💡 हर सामान कॉमा (,) से अलग लिखें। मात्रा भी डालनी हो तो नाम के बाद : लगाएँ, जैसे दरी:10। जिस सामान में मात्रा भरी हो वह अपने-आप चुना (हरा टिक) हो जाता है। एक बार में 500 तक सामान डाल सकते हैं।","💡 Write each item separated by a comma (,). To add quantity, put : after the name, e.g. Mat:10. An item with a quantity is selected automatically (green tick). You can add up to 500 items at once.")}</p>`}
+ <p class="small muted">${L("💡 हर सामान कॉमा (,) से अलग लिखें। मात्रा भी डालनी हो तो नाम के बाद : लगाएँ, जैसे दरी:10। जिस सामान में मात्रा भरी हो वह अपने-आप चुना (हरा टिक) हो जाता है। एक बार में 500 तक सामान डाल सकते हैं।","💡 Write each item separated by a comma (,). To add quantity, put : after the name, e.g. Mat:10. An item with a quantity is selected automatically (green tick). You can add up to 500 items at once.")}</p>
+ <h4 style="color:var(--p);margin:18px 0 6px">3️⃣ ${L("सामान चुनें","Pick items")}</h4><input id="pkSearch" data-in="pksearch" placeholder="🔎 ${L("सामान खोजें...","Search items...")}"><div class="small muted" id="pkInfo" style="margin-top:6px"></div>
+ <div style="margin:6px 0"><button class="btn sec sm" data-act="packall" data-v="1">✔ ${L("सभी चुनें","Select all")}</button><button class="btn sec sm" data-act="packall" data-v="0">✖ ${L("कोई नहीं","Select none")}</button></div><div id="packList"></div>
+ <h4 style="color:var(--p);margin:18px 0 6px">4️⃣ ${L("चुने हुए सामान — मात्रा भरें","Selected items — fill quantity")} (<span id="selCnt">0</span>)</h4>
+ <div class="small muted" style="margin-bottom:4px">↕ ${L("क्रम बदलने के लिए किसी सामान को देर तक दबाकर ऊपर-नीचे खिसकाएँ","Long-press an item and drag up/down to reorder")}</div><div id="selList"></div>
+ <div style="margin-top:10px"><button class="btn wa" data-act="packpdf">📤 ${L("ग्राहक को PDF भेजें","Send PDF to customer")}</button><button class="btn sec" data-act="packnew">🧹 ${L("नई सूची (चुनाव और मात्रा साफ़)","New list (clear picks and quantity)")}</button><button class="btn danger sm" data-act="packdel">🗑️ ${L("चुने हुए सामान डिलीट","Delete selected items")}</button></div>`}
 ACT.packing=()=>{closeAllModals();go("stock")};
 function packVisible(){const q=(el("pkSearch")?el("pkSearch").value:"").trim().toLowerCase();return packItems().map((it,i)=>({it,i})).filter(x=>!q||String(x.it.name||"").toLowerCase().includes(q))}
 function packInfo(){const all=packItems(),sel=all.filter(i=>i.selected!==false).length;el("pkTotal").textContent=all.length;el("pkInfo").textContent=L("चुने हुए: ","Selected: ")+sel+" / "+L("कुल: ","Total: ")+all.length}
+function renderMaster(){
+ const box=el("packList");if(!box)return;
+ const st=box.scrollTop,vis=packVisible(),all=packItems().length;packInfo();
+ box.innerHTML=vis.length?vis.map(({it,i})=>`<div class="irow"><label style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer"><input type="checkbox" ${it.selected!==false?"checked":""} data-ch="packchk" data-id="${esc(it.id)}"><span class="serial">${i+1}</span><b style="overflow-wrap:anywhere">${esc(it.name)}</b></label><button class="btn sm sec" style="margin:0" data-act="packedit" data-id="${esc(it.id)}">✏️</button></div>`).join(""):`<p class="small muted">${all?L("कोई सामान नहीं मिला।","No items match."):L("कोई सामान नहीं है।","No items.")}</p>`;
+ box.scrollTop=st;
+}
+function renderSel(){
+ const box=el("selList");if(!box)return;
+ const ae=document.activeElement,fid=ae&&ae.dataset?ae.dataset.pq:undefined,fpos=fid?ae.selectionStart:null;
+ const sel=packItems().filter(i=>i.selected!==false);
+ if(el("selCnt"))el("selCnt").textContent=sel.length;
+ box.innerHTML=sel.length?sel.map((it,i)=>`<div class="irow" data-rid="${esc(it.id)}"><div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1"><span class="serial">${i+1}</span><div style="min-width:0;flex:1"><b>${esc(it.name)}</b><br><input class="qty" data-in="pqty" data-pq="${esc(it.id)}" value="${esc(it.qty||"")}" placeholder="${esc(L("मात्रा","Quantity"))}"></div></div><button class="btn sm orange" style="margin:0" data-act="packclr" data-id="${esc(it.id)}">✖</button></div>`).join(""):`<p class="small muted">${L("ऊपर की सूची से सामान चुनें, वे यहाँ आ जाएँगे।","Pick items above; they will appear here.")}</p>`;
+ if(fid){const n=box.querySelector('[data-pq="'+(window.CSS&&CSS.escape?CSS.escape(fid):fid)+'"]');if(n){n.focus();try{n.setSelectionRange(fpos,fpos)}catch(e){}}}
+}
 function renderPack(){
  if(!el("packList"))return;
- initPackDnD(el("packList"));renderPkMenu();
- const ae=document.activeElement,fid=ae&&ae.dataset?ae.dataset.pq:undefined,fpos=fid?ae.selectionStart:null;
- const vis=packVisible(),all=packItems().length;packInfo();
- el("packList").innerHTML=vis.length?vis.map(({it,i})=>`<div class="irow" data-rid="${esc(it.id)}"><div style="display:flex;align-items:center;gap:8px;min-width:0"><div class="pkcol"><span class="serial">${i+1}</span><input type="checkbox" ${it.selected!==false?"checked":""} data-ch="packchk" data-id="${esc(it.id)}"></div><div><b>${esc(it.name)}</b><br><input class="qty" data-in="pqty" data-pq="${esc(it.id)}" value="${esc(it.qty||"")}" placeholder="${esc(L("मात्रा","Quantity"))}"></div></div><div style="white-space:nowrap"><button class="btn sm sec" data-act="packedit" data-id="${esc(it.id)}">✏️</button><button class="btn sm orange" data-act="packclr" data-id="${esc(it.id)}">${L("✖ क्लियर","✖ Clear")}</button></div></div>`).join(""):`<p class="small muted">${all?L("कोई सामान नहीं मिला।","No items match."):L("कोई सामान नहीं है।","No items.")}</p>`;
- if(fid){const n=el("packList").querySelector('[data-pq="'+(window.CSS&&CSS.escape?CSS.escape(fid):fid)+'"]');if(n){n.focus();try{n.setSelectionRange(fpos,fpos)}catch(e){}}}
+ initPackDnD(el("selList"));renderPkMenu();renderMaster();renderSel();
 }
 function initPackDnD(pl){
  if(pl._dnd)return;pl._dnd=1;
@@ -1798,7 +1815,6 @@ function initPackDnD(pl){
  }
  function activate(){
   if(!st)return;
-  if((el("pkSearch")?el("pkSearch").value:"").trim()){toast(L("क्रम बदलने के लिए पहले खोज हटाएँ।","Clear the search first to reorder."),"err");finish(false);return}
   const r=st.row.getBoundingClientRect();
   st.on=true;st.grab=st.y0-r.top;st.sc=scroller(st.row);
   st.row.classList.add("pkdrag");
@@ -1822,8 +1838,9 @@ function initPackDnD(pl){
   s.row.classList.remove("pkdrag");s.row.style.transform="";
   if(save){
    const ids=[...pl.querySelectorAll(".irow")].map(r=>r.dataset.rid),by={};
-   packItems().forEach(i=>by[i.id]=i);
-   ids.forEach((id,k)=>{const it=by[id];if(it&&it.ord!==k+1){it.ord=k+1;put("inventory",it)}});
+   const all=packItems();all.forEach(i=>by[i.id]=i);
+   const set=new Set(ids);let q=0;
+   all.map(it=>set.has(it.id)?by[ids[q++]]:it).forEach((it,x)=>{if(it&&it.ord!==x+1){it.ord=x+1;put("inventory",it)}});
   }
   renderPack();
  }
@@ -1860,17 +1877,17 @@ ACT.menuadd=()=>{
 ACT.menudel=t=>{const a=packMenu().slice();a.splice(+t.dataset.i,1);savePackMenu(a);renderPkMenu()};
 ACT.menuclear=()=>{savePackMenu([]);renderPkMenu()};
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="pkMenuIn"){e.preventDefault();ACT.menuadd()}});
-INP.pksearch=()=>renderPack();
+INP.pksearch=()=>renderMaster();
 const pqT={};
 INP.pqty=t=>{
  const it=getR("inventory",t.dataset.pq);if(!it)return;
- it.qty=t.value.trim();it.selected=!!it.qty;
- const row=t.closest(".irow"),cb=row&&row.querySelector("[data-id]");if(cb)cb.checked=it.selected;
- packInfo();clearTimeout(pqT[it.id]);pqT[it.id]=setTimeout(()=>put("inventory",it),600);
+ it.qty=t.value.trim();
+ clearTimeout(pqT[it.id]);pqT[it.id]=setTimeout(()=>put("inventory",it),600);
 };
-CHG.packchk=t=>{const it=getR("inventory",t.dataset.id);if(it){it.selected=t.checked;put("inventory",it);packInfo()}};
+CHG.packchk=t=>{const it=getR("inventory",t.dataset.id);if(it){it.selected=t.checked;put("inventory",it);packInfo();renderSel()}};
 ACT.packall=t=>{const v=t.dataset.v==="1";packVisible().forEach(x=>{x.it.selected=v;put("inventory",x.it)});renderPack()};
-ACT.packclr=t=>{const it=getR("inventory",t.dataset.id);if(!it)return;it.qty="";it.selected=false;put("inventory",it);renderPack()};
+ACT.packclr=t=>{const it=getR("inventory",t.dataset.id);if(!it)return;it.selected=false;put("inventory",it);renderPack()};
+ACT.packnew=()=>{const l=packItems().filter(i=>i.selected!==false||i.qty);if(!l.length)return;if(!confirm(L("सभी चुने हुए सामान और उनकी मात्रा साफ़ हों? (सामान सूची में बने रहेंगे)","Clear all picks and quantities? (items stay in the list)")))return;l.forEach(i=>{i.selected=false;i.qty="";put("inventory",i)});renderPack()};
 ACT.packdel=()=>{
  const sel=packItems().filter(i=>i.selected!==false);
  if(!sel.length){toast(L("कोई सामान चुना नहीं है।","No item is selected."),"err");return}
@@ -3165,8 +3182,7 @@ wrap("openBookingForm",()=>{const f=el("bkForm");if(f)f.insertAdjacentHTML("afte
 wrap("openInvoiceForm",()=>{const l=el("invLines");if(l&&l.parentElement)l.parentElement.insertAdjacentHTML("beforebegin",panel("invoice"))});
 wrap("renderPack",()=>{
  const b=el("pkBulk");
- const sb=el("pkSearch");
- if(b&&sb&&!document.querySelector('.vcp[data-kind="stock"]'))sb.insertAdjacentHTML("beforebegin",panel("stock"))
+ if(b&&!document.querySelector('.vcp[data-kind="stock"]')){const w=b.closest(".fld");if(w)w.insertAdjacentHTML("beforebegin",panel("stock"))}
 });
 })();
 </script>
