@@ -154,6 +154,42 @@ table.tb{width:100%;border-collapse:collapse;font-size:14px}table.tb th{backgrou
 #packList{max-height:50vh;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:2px 6px;-webkit-overflow-scrolling:touch}
 #packList .irow.pkdrag{position:relative;z-index:50;background:#fff;border-color:#16a34a;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:.97}
 .qty{width:130px!important;padding:6px 9px!important;font-size:14px!important;margin-top:4px}
+/* ---- नया सामान चयन इंटरफ़ेस (कॉम्पैक्ट, एक लाइन में चयन + मात्रा) ---- */
+#pkWrap{padding-bottom:96px}
+.pkt1{display:flex;gap:6px;align-items:center}
+.pkt1 input{flex:1;min-width:0;padding:9px 12px;height:42px}
+.pkt1 .btn{margin:0;height:42px;min-width:42px;padding:0 10px}
+.pkt2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:7px 0 2px}.pkt2::-webkit-scrollbar{display:none}
+.pkt2 .chip{padding:8px 13px;white-space:nowrap;font-size:13.5px}
+.pkcnt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin:6px 2px 4px;color:var(--text)}
+.pkcnt b{color:var(--p)}
+#pkWrap #packList{max-height:none;min-height:200px;padding:0;margin:0;border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;overflow-y:auto;overscroll-behavior:contain;background:var(--card)}
+#pkWrap #packList.c2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}
+#packList .irow.pkr{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(92px,36%) 32px;align-items:center;gap:6px;margin:0;padding:4px 6px;min-height:46px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;cursor:pointer}
+#packList .irow.pkr.on{background:var(--okbg);box-shadow:inset 4px 0 0 var(--ok)}
+#packList.c2 .irow.pkr{grid-template-columns:26px minmax(0,1fr) 30px;gap:4px 6px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+#packList.c2 .irow.pkr.on{background:var(--okbg);border-color:var(--ok);box-shadow:none}
+#packList.c2 .pkq{grid-column:1/-1}
+.pkn{font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+#packList .pkq{width:100%;height:38px;padding:4px 8px;font-size:16px;font-weight:700;text-align:center;border-radius:9px;margin:0}
+#packList .pke{background:none;border:0;padding:0;width:32px;height:38px;font-size:16px;cursor:pointer;color:var(--muted)}
+#packList .irow.pkr.pkdrag{background:var(--card);border:1px solid var(--ok);border-radius:10px}
+details.pkd{border:1px solid var(--line);border-radius:10px;margin-top:10px;background:var(--card)}
+details.pkd>summary{padding:12px;font-weight:800;font-size:15px;cursor:pointer;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.pkd>summary::-webkit-details-marker{display:none}
+details.pkd>summary::after{content:"▾";color:var(--muted)}details.pkd[open]>summary::after{content:"▴"}
+details.pkd>.pkdb{padding:0 12px 12px}
+#pkBar{position:fixed;left:0;right:0;bottom:0;z-index:900;background:var(--card);border-top:2px solid var(--acc);box-shadow:0 -4px 14px rgba(0,0,0,.2);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+#pkBar .in{max-width:1000px;margin:0 auto}
+#pkUnits{display:none;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 8px}#pkUnits::-webkit-scrollbar{display:none}
+#pkBar.ed #pkUnits{display:flex}
+#pkUnits button{flex:none;border:1px solid var(--line);background:var(--soft);color:var(--text);border-radius:18px;padding:8px 15px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+#pkBar .stat{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:6px;color:var(--text)}
+#pkBar .stat b{color:var(--p);font-size:15px}
+#pkBar .acts{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+#pkBar .acts .btn{margin:0;min-height:46px;padding:10px 8px;font-size:15px}
+body:has(#pkBar) #toasts{bottom:calc(128px + env(safe-area-inset-bottom))}
+@media(max-width:339px){#pkColBtn{display:none}}
 /* settings */
 details.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--sh)}
 details.sec>summary{padding:14px;font-weight:800;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
@@ -1760,19 +1796,60 @@ ACT.itemhist=t=>{
 
 /* ----- सामान सूची (पुराना फीचर: टिक, मात्रा, एक साथ जोड़ना, PDF + WhatsApp शेयर) ----- */
 const packItems=()=>rows("inventory").sort((a,b)=>(a.ord||0)-(b.ord||0));
-function packBodyHtml(){return `<div style="padding:10px;border:1px dashed var(--line);border-radius:10px;background:var(--soft)"><b>🍽️ ${L("बनाने वाला सामान","Items to prepare")}</b><div style="display:flex;gap:6px;margin-top:6px"><input id="pkMenuIn" placeholder="${L("जैसे: हलवा, मिक्स वेज, रोटी","e.g. Halwa, Mix veg, Roti")}" style="flex:1;min-width:0;margin:0"><button class="btn" data-act="menuadd" style="margin:0;width:auto">➕</button></div><div id="pkMenuList"></div></div>
- <h4 style="color:var(--p);margin:16px 0 6px">${L("सामान जोड़ें","Add items")}</h4><textarea id="pkBulk" rows="2" data-in="pkbulk" placeholder="${L("कॉमा से अलग लिखें: टेंट, कुर्सी, दरी","Separate with commas: Tent, Chair, Mat")}"></textarea><div class="small muted" id="pkBulkCnt"></div><button class="btn" data-act="packadd">➕ ${L("जोड़ें","Add")}</button>
- <h4 style="color:var(--p);margin:16px 0 6px">${L("सामान चुनें","Pick items")} (<span id="pkTotal">0</span>)</h4><input id="pkSearch" data-in="pksearch" placeholder="🔎 ${L("खोजें...","Search...")}" style="margin-bottom:6px"><div id="packList"></div>
- <h4 style="color:var(--p);margin:16px 0 6px">${L("चुने हुए सामान — मात्रा भरें","Selected — fill quantity")} (<span id="selCnt">0</span>)</h4><div id="selList"></div>
- <div style="margin-top:10px"><button class="btn wa" data-act="packpdf">📤 ${L("ग्राहक को PDF भेजें","Send PDF to customer")}</button><button class="btn sec" data-act="packnew">🧹 ${L("नई सूची","New list")}</button></div>`}
+var PKS={only:false,fq:null,c2:(function(){try{var v=localStorage.getItem("pk_c2");return v===null?window.innerWidth>=700:v==="1"}catch(e){return false}})()};
+const PK_UNITS=[["किलो","kg"],["ग्राम","g"],["लीटर","L"],["मिली","ml"],["पीस","pcs"],["पैकेट","pkt"],["दर्जन","dozen"],["बोरी","bag"],["सेट","set"],["नग","nos"]];
+function packBodyHtml(){return `<div id="pkWrap">
+ <div id="pkTools">
+  <div class="pkt1"><input id="pkSearch" data-in="pksearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔎 ${L("सामान खोजें...","Search items...")}"><button type="button" class="btn sm ghost" data-act="pkclrsearch" aria-label="clear">✕</button></div>
+  <div class="pkt2">
+   <button type="button" class="chip" data-act="packall" data-v="1">☑ ${L("सभी चुनें","Select all")}</button>
+   <button type="button" class="chip" data-act="packall" data-v="0">☐ ${L("सभी हटाएँ","Clear all")}</button>
+   <button type="button" class="chip ${PKS.only?"on":""}" id="pkOnlyBtn" data-act="pkonly">✔ ${L("केवल चुने हुए","Selected only")}</button>
+   <button type="button" class="chip ${PKS.c2?"on":""}" id="pkColBtn" data-act="pkcols">▥ ${L("2 कॉलम","2 columns")}</button>
+   <button type="button" class="chip" data-act="packnew">🧹 ${L("नई सूची","New list")}</button>
+   <button type="button" class="chip" data-act="packdel">🗑️ ${L("चुने हुए मिटाएँ","Delete selected")}</button>
+  </div>
+ </div>
+ <div class="pkcnt"><span>${L("चुने हुए","Selected")}: <b id="pkSel">0</b> / <b id="pkTotal">0</b></span><span id="pkShown" class="small muted"></span></div>
+ <div id="packList"></div>
+ <details class="pkd"><summary><span>🍽️ ${L("बनाने वाला सामान","Items to prepare")} <span class="small muted" id="pkMenuCnt"></span></span></summary><div class="pkdb"><div style="display:flex;gap:6px"><input id="pkMenuIn" placeholder="${L("जैसे: हलवा, मिक्स वेज, रोटी","e.g. Halwa, Mix veg, Roti")}" style="flex:1;min-width:0;margin:0"><button class="btn" data-act="menuadd" style="margin:0;width:auto">➕</button></div><div id="pkMenuList"></div></div></details>
+ <details class="pkd"><summary><span>➕ ${L("कई सामान एक साथ जोड़ें","Add many items at once")}</span></summary><div class="pkdb"><textarea id="pkBulk" rows="2" data-in="pkbulk" placeholder="${L("कॉमा से अलग लिखें: टेंट, कुर्सी, दरी","Separate with commas: Tent, Chair, Mat")}"></textarea><div class="small muted" id="pkBulkCnt"></div><button class="btn" data-act="packadd">➕ ${L("जोड़ें","Add")}</button></div></details>
+ <div id="pkBar"><div class="in">
+  <div id="pkUnits">${PK_UNITS.map(u=>`<button type="button" data-u="${esc(L(u[0],u[1]))}">${esc(L(u[0],u[1]))}</button>`).join("")}</div>
+  <div class="stat"><span>✔ ${L("चुने","Selected")}: <b id="pkBS">0</b> ${L("सामान","items")}</span><span>✍ ${L("मात्रा भरी","With qty")}: <b id="pkBQ">0</b></span></div>
+  <div class="acts"><button type="button" class="btn sec" data-act="pksave">💾 ${L("सेव","Save")}</button><button type="button" class="btn wa" data-act="packpdf">📤 PDF / WhatsApp</button></div>
+ </div></div>
+</div>`}
 ACT.packing=()=>{closeAllModals();go("stock")};
 function packVisible(){const q=(el("pkSearch")?el("pkSearch").value:"").trim().toLowerCase();return packItems().map((it,i)=>({it,i})).filter(x=>!q||String(x.it.name||"").toLowerCase().includes(q))}
-function packInfo(){const t=el("pkTotal");if(t)t.textContent=packItems().length}
+function packInfo(){pkStats()}
+const pkSel=it=>it.selected!==false;
+const pkRow=id=>{const b=el("packList");return b?[...b.children].find(r=>r.dataset&&r.dataset.id===String(id)):null};
+function pkRowHtml(it){
+ const on=pkSel(it),id=esc(it.id);
+ return `<div class="irow pkr${on?" on":""}" data-act="pkrow" data-id="${id}" data-rid="${id}"><input type="checkbox" class="pkc" ${on?"checked":""} data-ch="packchk" data-id="${id}" aria-label="${esc(it.name)}"><span class="pkn">${esc(it.name)}</span><input class="pkq" data-in="pkq" data-pq="${id}" value="${esc(it.qty||"")}" placeholder="${esc(L("मात्रा","Qty"))}" autocomplete="off" enterkeyhint="next" aria-label="${esc(L("मात्रा","Qty"))}"><button type="button" class="pke" data-act="packedit" data-id="${id}" aria-label="edit">✏️</button></div>`;
+}
+function pkVisible(){let v=packVisible();if(PKS.only)v=v.filter(x=>pkSel(x.it));return v}
 function renderMaster(){
  const box=el("packList");if(!box)return;
- const st=box.scrollTop,vis=packVisible(),all=packItems().length;packInfo();
- box.innerHTML=vis.length?vis.map(({it,i})=>`<div class="irow"><label style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer"><input type="checkbox" ${it.selected!==false?"checked":""} data-ch="packchk" data-id="${esc(it.id)}"><span class="serial">${i+1}</span><b style="overflow-wrap:anywhere">${esc(it.name)}</b></label><button class="btn sm sec" style="margin:0" data-act="packedit" data-id="${esc(it.id)}">✏️</button></div>`).join(""):`<p class="small muted">${all?L("कोई सामान नहीं मिला।","No items match."):L("कोई सामान नहीं है।","No items.")}</p>`;
- box.scrollTop=st;
+ const st=box.scrollTop,vis=pkVisible(),all=packItems().length;
+ box.classList.toggle("c2",!!PKS.c2&&window.innerWidth>=340);
+ box.innerHTML=vis.length?vis.map(x=>pkRowHtml(x.it)).join(""):`<p class="small muted" style="padding:14px;margin:0;grid-column:1/-1">${all?(PKS.only&&!(el("pkSearch")&&el("pkSearch").value.trim())?L("अभी कोई सामान चुना नहीं है।","No item selected yet."):L("कोई सामान नहीं मिला।","No items match.")):L("कोई सामान नहीं है। नीचे 'कई सामान एक साथ जोड़ें' से या ऊपर ➕ नया सामान से जोड़ें।","No items yet. Add them below or with ➕ New item above.")}</p>`;
+ box.scrollTop=st;pkStats();pkFit();
+}
+function pkStats(){
+ const all=packItems(),sel=all.filter(pkSel),qn=sel.filter(i=>String(i.qty||"").trim()).length;
+ const set=(id,v)=>{const n=el(id);if(n)n.textContent=v};
+ set("pkSel",sel.length);set("pkTotal",all.length);set("pkBS",sel.length);set("pkBQ",qn);
+ const q=(el("pkSearch")?el("pkSearch").value:"").trim();
+ set("pkShown",(q||PKS.only)?pkVisible().length+" "+L("दिख रहे","shown"):"");
+}
+function pkFit(){
+ const box=el("packList"),bar=el("pkBar");if(!box||!bar)return;
+ const un=el("pkUnits"),extra=bar.classList.contains("ed")&&un?un.offsetHeight:0,base=bar.offsetHeight-extra;
+ const top=box.getBoundingClientRect().top+(window.scrollY||0);
+ box.style.height=Math.max(220,Math.round(window.innerHeight-top-base-10))+"px";
+ const w=el("pkWrap");if(w)w.style.paddingBottom=(base+16)+"px";
 }
 function renderSel(){
  const box=el("selList");if(!box)return;
@@ -1784,7 +1861,7 @@ function renderSel(){
 }
 function renderPack(){
  if(!el("packList"))return;
- initPackDnD(el("selList"));renderPkMenu();renderMaster();renderSel();
+ initPackDnD(el("packList"));renderPkMenu();renderMaster();pkVV();
 }
 function initPackDnD(pl){
  if(pl._dnd)return;pl._dnd=1;
@@ -1829,6 +1906,7 @@ function initPackDnD(pl){
   document.removeEventListener("mousemove",move);document.removeEventListener("mouseup",end);
   if(s.tgt){s.tgt.removeEventListener("touchmove",move);s.tgt.removeEventListener("touchend",end);s.tgt.removeEventListener("touchcancel",end)}
   if(!s.on)return;
+  window.__pkDrag=Date.now();
   s.row.classList.remove("pkdrag");s.row.style.transform="";
   if(save){
    const ids=[...pl.querySelectorAll(".irow")].map(r=>r.dataset.rid),by={};
@@ -1843,6 +1921,7 @@ function initPackDnD(pl){
   if(touch&&e.touches&&e.touches.length>1)return;
   if(!touch&&e.button!==0)return;
   if(e.target.closest("input,button,a,select,textarea"))return;
+  if(pl.classList.contains("c2"))return;
   const row=e.target.closest(".irow");if(!row||!pl.contains(row))return;
   const q=P(e);
   st={row,x0:q.x,y0:q.y,y:q.y,on:false,tgt:touch?e.target:null};
@@ -1859,6 +1938,7 @@ function savePackMenu(a){const b=biz();if(!b)return;b.packMenu=a;put("businesses
 function renderPkMenu(){
  const box=el("pkMenuList");if(!box)return;
  const m=packMenu();
+ if(el("pkMenuCnt"))el("pkMenuCnt").textContent=m.length?"("+m.length+")":"";
  box.innerHTML=m.length?m.map((x,i)=>`<span class="pkchip">${i+1}. ${esc(x)} <b data-act="menudel" data-i="${i}">✖</b></span>`).join("")+`<div><button class="btn sec sm" data-act="menuclear">${L("सब हटाएँ","Remove all")}</button></div>`:`<div class="small muted" style="margin-top:6px">${L("अभी कोई नहीं जोड़ा। कॉमा (,) से अलग करके कई नाम एक साथ लिख सकते हैं।","Nothing added yet. You can write many names separated by commas (,).")}</div>`;
 }
 ACT.menuadd=()=>{
@@ -1871,14 +1951,99 @@ ACT.menuadd=()=>{
 ACT.menudel=t=>{const a=packMenu().slice();a.splice(+t.dataset.i,1);savePackMenu(a);renderPkMenu()};
 ACT.menuclear=()=>{savePackMenu([]);renderPkMenu()};
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="pkMenuIn"){e.preventDefault();ACT.menuadd()}});
-INP.pksearch=()=>renderMaster();
+INP.pksearch=()=>{renderMaster();const b=el("packList");if(b)b.scrollTop=0};
 const pqT={};
 INP.pqty=t=>{
  const it=getR("inventory",t.dataset.pq);if(!it)return;
  it.qty=t.value.trim();
  clearTimeout(pqT[it.id]);pqT[it.id]=setTimeout(()=>put("inventory",it),600);
 };
-CHG.packchk=t=>{const it=getR("inventory",t.dataset.id);if(it){it.selected=t.checked;put("inventory",it);packInfo();renderSel()}};
+CHG.packchk=t=>pkSet(t.dataset.id,t.checked);
+/* ----- नया चयन: पंक्ति पर टैप = चयन, मात्रा उसी लाइन में ----- */
+const pkPend={};
+function pkSet(id,v){
+ const it=getR("inventory",id);if(!it)return;
+ if(it.selected!==v){it.selected=v;put("inventory",it)}
+ if(PKS.only&&!v){renderMaster();return}
+ const r=pkRow(id);if(r){r.classList.toggle("on",v);const c=r.querySelector(".pkc");if(c)c.checked=v}
+ pkStats();
+}
+ACT.pkrow=(t,e)=>{
+ if(e&&e.target&&e.target.closest&&e.target.closest("input,button"))return;
+ if(Date.now()-(window.__pkDrag||0)<500)return;
+ const it=getR("inventory",t.dataset.id);if(!it)return;
+ pkSet(t.dataset.id,!pkSel(it));
+};
+INP.pkq=t=>{
+ const it=getR("inventory",t.dataset.pq);if(!it)return;
+ it.qty=t.value.trim();
+ if(it.qty&&it.selected===false){it.selected=true;const r=pkRow(it.id);if(r){r.classList.add("on");const c=r.querySelector(".pkc");if(c)c.checked=true}}
+ pkPend[it.id]=1;
+ clearTimeout(pqT[it.id]);pqT[it.id]=setTimeout(()=>pkFlush(it.id),500);
+ pkStats();
+};
+function pkFlush(id){
+ if(!pkPend[id])return;delete pkPend[id];clearTimeout(pqT[id]);
+ const it=getR("inventory",id);if(it)put("inventory",it);
+}
+function pkFlushAll(){Object.keys(pkPend).forEach(pkFlush)}
+ACT.pksave=()=>{
+ pkFlushAll();
+ const n=packItems().filter(pkSel).length;
+ toast(L("✅ सूची सेव हो गई — ","✅ List saved — ")+n+" "+L("सामान","items"),"ok");
+};
+ACT.pkonly=()=>{PKS.only=!PKS.only;const b=el("pkOnlyBtn");if(b)b.classList.toggle("on",PKS.only);renderMaster();const x=el("packList");if(x)x.scrollTop=0};
+ACT.pkcols=()=>{PKS.c2=!PKS.c2;try{localStorage.setItem("pk_c2",PKS.c2?"1":"0")}catch(e){}const b=el("pkColBtn");if(b)b.classList.toggle("on",PKS.c2);renderMaster()};
+ACT.pkclrsearch=()=>{const i=el("pkSearch");if(!i)return;i.value="";renderMaster();i.focus()};
+/* यूनिट बटन: मात्रा की लाइन में फोकस हो तो किलो/ग्राम/लीटर... जोड़ें */
+function pkUnit(u){
+ const i=PKS.fq;if(!i||!document.body.contains(i))return;
+ const v=i.value,m=/^\s*[0-9०-९]+(?:[.,\/][0-9०-९]+)*/.exec(v);let nv,caret;
+ if(m){nv=m[0].trim()+" "+u;caret=nv.length}
+ else if(v.trim()){nv=v.trim()+" "+u;caret=nv.length}
+ else{nv=" "+u;caret=0}
+ i.value=nv;
+ try{i.setSelectionRange(caret,caret)}catch(e){}
+ i.dispatchEvent(new Event("input",{bubbles:true}));
+}
+function pkVV(){
+ const b=el("pkBar"),v=window.visualViewport;if(!b||!v)return;
+ b.style.bottom=Math.max(0,Math.round(window.innerHeight-(v.height+v.offsetTop)))+"px";
+}
+function pkReveal(inp){
+ const box=el("packList"),bar=el("pkBar");if(!box||!bar||!document.body.contains(inp))return;
+ const r=inp.closest(".pkr")||inp,rr=r.getBoundingClientRect(),br=box.getBoundingClientRect(),lim=bar.getBoundingClientRect().top-8;
+ if(rr.bottom>lim)box.scrollTop+=rr.bottom-lim;
+ else if(rr.top<br.top)box.scrollTop-=br.top-rr.top;
+}
+(function(){
+ let dn=null,rt=0;
+ const U=e=>e.target.closest&&e.target.closest("#pkUnits button");
+ document.addEventListener("pointerdown",e=>{const b=U(e);if(b){e.preventDefault();dn=b}});
+ document.addEventListener("pointerup",e=>{const b=U(e);if(b&&b===dn){e.preventDefault();pkUnit(b.dataset.u)}dn=null});
+ document.addEventListener("pointercancel",()=>{dn=null});
+ document.addEventListener("click",e=>{const b=U(e);if(b&&e.detail===0)pkUnit(b.dataset.u)});
+ document.addEventListener("focusin",e=>{
+  const t=e.target;if(!t.classList||!t.classList.contains("pkq"))return;
+  PKS.fq=t;const bar=el("pkBar");if(bar)bar.classList.add("ed");
+  pkVV();setTimeout(()=>pkReveal(t),320);setTimeout(()=>pkReveal(t),700);
+ });
+ document.addEventListener("focusout",e=>{
+  const t=e.target;if(!t.classList||!t.classList.contains("pkq"))return;
+  pkFlush(t.dataset.pq);
+  setTimeout(()=>{const a=document.activeElement;if(a&&a.classList&&a.classList.contains("pkq"))return;const bar=el("pkBar");if(bar)bar.classList.remove("ed");PKS.fq=null;pkFit()},150);
+ });
+ if(window.visualViewport){visualViewport.addEventListener("resize",pkVV);visualViewport.addEventListener("scroll",pkVV)}
+ window.addEventListener("resize",()=>{
+  clearTimeout(rt);rt=setTimeout(()=>{
+   if(!el("packList"))return;
+   const a=document.activeElement;if(a&&(a.id==="pkSearch"||(a.classList&&a.classList.contains("pkq"))))return;
+   renderMaster();pkVV();
+  },150);
+ });
+ window.addEventListener("pagehide",()=>{try{pkFlushAll()}catch(e){}});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){try{pkFlushAll()}catch(e){}}});
+})();
 ACT.packall=t=>{const v=t.dataset.v==="1";packVisible().forEach(x=>{x.it.selected=v;put("inventory",x.it)});renderPack()};
 ACT.packclr=t=>{const it=getR("inventory",t.dataset.id);if(!it)return;it.selected=false;put("inventory",it);renderPack()};
 ACT.packnew=()=>{const l=packItems().filter(i=>i.selected!==false||i.qty);if(!l.length)return;if(!confirm(L("सभी चुने हुए सामान और उनकी मात्रा साफ़ हों? (सामान सूची में बने रहेंगे)","Clear all picks and quantities? (items stay in the list)")))return;l.forEach(i=>{i.selected=false;i.qty="";put("inventory",i)});renderPack()};
