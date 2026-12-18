@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" id="epTc" content="#ffffff">
+<meta name="theme-color" id="epTc" content="#8b0000">
 <script>try{document.documentElement.dataset.ept=localStorage.getItem("ep_theme")==="black"?"black":"white"}catch(e){document.documentElement.dataset.ept="white"}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -489,6 +489,69 @@ html[data-ept="white"] #app .li.bkc.bk-up{background:#fff}
 .wa-ov{z-index:100000!important}
 .modal{z-index:100001!important}
 #toasts{z-index:100002!important}
+</style>
+<style id="epMaroon">
+/* ===== लाइट थीम = भक्ति गीतिकाव्य शैली: गहरा मैरून हैडर, सुनहरी बॉर्डर, क्रीम बैकग्राउंड ===== */
+html[data-ept="white"]{--p:#8b0000;--pd:#6e0000;--gold:#f3d98b;--bg:#fdf6e3;--card:#fffaf0;--text:#2b1208;--muted:#7a5a3a;--line:#ecd08a;--soft:#fdf0d0;--acc:#e8b43c;--input:#fffdf6;--sh:0 2px 6px rgba(139,0,0,.12)}
+html[data-ept="white"] body{background-color:#fdf6e3!important;background-image:radial-gradient(rgba(232,180,60,.30) 1.4px,transparent 1.9px);background-size:54px 54px;color:#2b1208}
+html[data-ept="white"] #main,html[data-ept="white"] #app{background:transparent!important;color:#2b1208}
+html[data-ept="white"] #stick{background:transparent}
+/* हैडर + सुनहरी पट्टी */
+html[data-ept="white"] #topbar,html[data-ept="white"] #topbar[data-big="1"]{background:linear-gradient(180deg,#8b0000,#7a0000)!important;color:#fff4d6!important;border-bottom:4px solid #e8b43c!important;box-shadow:none!important}
+html[data-ept="white"] #topbar *{color:#fff4d6!important}
+html[data-ept="white"] #topbar .tb-btn b{color:#3b1c0a!important}
+html[data-ept="white"] #topbar::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:10px;background:repeating-linear-gradient(90deg,#e8b43c 0 14px,transparent 14px 24px);opacity:.75;pointer-events:none;z-index:2}
+html[data-ept="white"] #bnav{background:#6e0000!important;border-bottom:3px solid #e8b43c!important}
+html[data-ept="white"] #bnav button{color:#fde9b8!important}
+html[data-ept="white"] #bnav button.on{color:#fff!important}
+html[data-ept="white"] #bnav button.on span{background:#a31212!important}
+html[data-ept="white"] #bnav button.addb span{background:#f3d98b!important;color:#6e0000!important;border:3px solid #e8b43c}
+html[data-ept="white"] #splash{background:linear-gradient(160deg,#6e0000,#8b0000)!important;color:#fff4d6}
+html[data-ept="white"] #splash img{border-color:#e8b43c}
+/* कार्ड: सुनहरी दोहरी बॉर्डर */
+html[data-ept="white"] .card,html[data-ept="white"] details.sec,html[data-ept="white"] .pc,html[data-ept="white"] .kpi{background:linear-gradient(180deg,#fffaf0,#fdeec9);border:2px solid #e8b43c;border-radius:18px;box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4.5px #f0d28a,0 2px 6px rgba(139,0,0,.10)}
+html[data-ept="white"] .li{border:2px solid #e8b43c;border-radius:16px;box-shadow:0 2px 6px rgba(139,0,0,.10)}
+html[data-ept="white"] .li:not(.bk-up):not(.bk-done):not(.bk-x):not(.done){background:linear-gradient(180deg,#fffaf0,#fdeec9)}
+html[data-ept="white"] #app .li .top strong{color:#6e0000;background:#fdf0d0}
+html[data-ept="white"] .card h3,html[data-ept="white"] .pagehead h2,html[data-ept="white"] .sheet-h h3{color:#8b0000}
+html[data-ept="white"] .sheet{background:#fffaf0;border-top:4px solid #e8b43c}
+html[data-ept="white"] .chip{border-color:#e8b43c;background:#fffaf0}
+html[data-ept="white"] .chip.on{background:#8b0000;color:#fff4d6;border-color:#8b0000}
+html[data-ept="white"] .btn.ghost{border-color:#e8b43c}
+html[data-ept="white"] #packList .irow.pkr{border-bottom-color:#f0dba0}
+/* प्रोफाइल / हब / बुकिंग पेज */
+html[data-ept="white"] #epHub,html[data-ept="white"] #epProf,html[data-ept="white"] #bkWrap{background:#fdf6e3;color:#2b1208}
+html[data-ept="white"] #epHub .hd,html[data-ept="white"] #epProf .hd{background:#8b0000;border-bottom:4px solid #e8b43c}
+html[data-ept="white"] #epHub .lg,html[data-ept="white"] #epProf .lg{background:#fff;border-color:#e8b43c}
+html[data-ept="white"] #epHub h1,html[data-ept="white"] #epProf h1{color:#fff4d6}
+html[data-ept="white"] #epHub .sub,html[data-ept="white"] #epProf .sub{color:#f3d98b}
+html[data-ept="white"] #epHub h3,html[data-ept="white"] #epProf h3{color:#8b0000}
+html[data-ept="white"] #epHub .grp,html[data-ept="white"] #epProf .grp{background:#fffaf0;border:2px solid #e8b43c;border-radius:16px}
+html[data-ept="white"] #epHub .it,html[data-ept="white"] #epProf .it{color:#2b1208;border-bottom-color:#f0dba0}
+html[data-ept="white"] #epHub .it em,html[data-ept="white"] #epProf .kv span{color:#8b0000}
+html[data-ept="white"] #epHub .it u{color:#b08a4a}
+html[data-ept="white"] #epProf .kv{border-bottom-color:#f0dba0}
+html[data-ept="white"] #epProf .kv b,html[data-ept="white"] #epHub .fz{color:#2b1208}
+html[data-ept="white"] #epHub [data-act="menu"]{background:rgba(255,255,255,.18);color:#fff4d6}
+html[data-ept="white"] #bkWrap .tp{background:#8b0000;color:#fff4d6;border-bottom:3px solid #e8b43c}
+html[data-ept="white"] #epBar,html[data-ept="white"] #epHub .bar{background:#6e0000;border-top:3px solid #e8b43c}
+html[data-ept="white"] #epBar button,html[data-ept="white"] #epHub .bar button{color:#fde9b8}
+html[data-ept="white"] #epBar button.on,html[data-ept="white"] #epHub .bar button.on{background:#a31212;color:#fff}
+html[data-ept="white"] #epFab{background:#8b0000;color:#fff4d6;border:2px solid #e8b43c}
+</style>
+<style id="epTiles">
+/* ===== मुख्य पेज: सभी विकल्प ब्लॉक (टाइल) में ===== */
+#epHub .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px 14px 8px}
+#epHub .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:136px;padding:14px 8px;border-radius:22px;border:2px solid #ff9f1a;background:#1a1b1d;color:#fff;font:inherit;cursor:pointer;text-align:center;transition:transform .08s}
+#epHub .tile:active{transform:scale(.97)}
+#epHub .tile i{font-style:normal;font-size:46px;line-height:1.1}
+#epHub .tile b{font-size:18px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+#epHub .tile small{font-size:13px;font-weight:700;color:#a0a0a5}
+#epHub .tile em{position:absolute;top:10px;right:12px;min-width:24px;height:24px;line-height:24px;border-radius:12px;background:#d32f2f;color:#fff;font-style:normal;font-size:13px;font-weight:800;padding:0 7px}
+html[data-ept="white"] #epHub .tile{background:linear-gradient(180deg,#fffaf0,#fdeec9);border:3px solid #e8b43c;box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4.5px #f0d28a,0 3px 8px rgba(139,0,0,.12);color:#8b0000}
+html[data-ept="white"] #epHub .tile small{color:#2b1208}
+html[data-ept="white"] #epHub .hd{border-radius:0}
+@media(min-width:700px){#epHub .tiles{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin:0 auto}}
 </style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2771,7 +2834,7 @@ FORMS.invset=f=>{
 };
 function epApplyTheme(){let b=false;try{b=localStorage.getItem("ep_theme")==="black"}catch(e){}
  document.documentElement.dataset.ept=b?"black":"white";
- const m=document.getElementById("epTc");if(m)m.setAttribute("content",b?"#000000":"#ffffff");
+ const m=document.getElementById("epTc");if(m)m.setAttribute("content",b?"#000000":"#8b0000");
  try{localStorage.setItem("bk_theme",b?"gold":"white")}catch(e){}
  try{const f=document.querySelector("#bkWrap iframe");if(f&&f.contentWindow&&f.contentWindow.applyTheme)f.contentWindow.applyTheme(b?"gold":"white")}catch(e){}
  if(document.body)document.body.classList.toggle("dark",b)}
@@ -2930,12 +2993,31 @@ const it=(ic,t,a,id,tag)=>`<button class="it" data-hub="${a}"${id?` data-id="${i
 const barHtml=h=>{const v=h.replace(/^#\/?/,""),c=k=>k?"on":"";
  return `<button class="${c(v==="home"||v==="bookings")}" data-hub="go" data-id="home"><b>📅</b>${L("बुकिंग","Bookings")}</button><button class="${c(v==="hub")}" data-hub="hub"><b>🏠</b>${L("होम","Home")}</button><button class="${c(v==="invoices")}" data-hub="go" data-id="invoices"><b>🧾</b>${L("बिल","Bill")}</button><button class="${c(v==="profile")}" data-hub="prof"><b>👤</b>${L("प्रोफाइल","Profile")}</button>`};
 function info(){let b={},ph="",logo="./logo.png";try{b=biz()||{};ph=[].concat(bizPhones(b)||[]).join(" • ");logo=b.logo||DEFAULT_LOGO}catch(e){}return{b,ph,logo}}
+function tiles(){
+ const cnt=c=>{try{return rows(c).length}catch(e){return 0}};
+ const on=k=>{try{return modOn(k)}catch(e){return true}};
+ const T=[];
+ const add=(k,id,ic,hi,en,sub,badge)=>{if(k&&!on(k))return;T.push(`<button type="button" class="tile" data-hub="go" data-id="${id}"><i>${ic}</i><b>${L(hi,en)}</b><small>${sub}</small>${badge?`<em>${badge}</em>`:""}</button>`)};
+ let rc=0;try{rc=remCount()}catch(e){}
+ add("bookings","home","📅","बुकिंग","Bookings",cnt("bookings")+" "+L("बुकिंग","bookings"));
+ add("customers","customers","👥","ग्राहक सूची","Customers",cnt("customers")+" "+L("ग्राहक","customers"));
+ add("payments","payments","💳","भुगतान","Payments",cnt("payments")+" "+L("भुगतान","payments"));
+ add("ledger","ledger","📒","आय-खर्च","Income & Expense",cnt("ledger")+" "+L("एंट्री","entries"));
+ add("invoices","invoices","🧾","बिल / कोटेशन","Bill / Quote",cnt("invoices")+" "+L("बिल","bills"));
+ add("stock","stock","📦","सामान सूची","Items list",cnt("inventory")+" "+L("सामान","items"));
+ add("employees","employees","👷","कर्मचारी","Employees",cnt("employees")+" "+L("कर्मचारी","employees"));
+ add("reminders","reminders","🔔","रिमाइंडर","Reminders",rc?rc+" "+L("जरूरी","urgent"):cnt("reminders")+" "+L("रिमाइंडर","reminders"),rc||"");
+ add("reports","reports","📊","रिपोर्ट","Reports",L("हिसाब देखें","View summary"));
+ add("","dash","📈","डैशबोर्ड","Dashboard",L("आय-खर्च का सार","Business summary"));
+ T.push(`<button type="button" class="tile" data-hub="prof"><i>👤</i><b>${L("प्रोफाइल","Profile")}</b><small>${L("व्यवसाय की जानकारी","Business details")}</small></button>`);
+ add("","trash","🗑️","रीसायकल बिन","Recycle bin",L("हटाया हुआ वापस लाएँ","Restore deleted"));
+ add("","settings","⚙️","सेटिंग्स","Settings",L("सेटिंग और बैकअप","Settings & backup"));
+ return `<div class="tiles">${T.join("")}</div>`;
+}
 function paint(){
  const{b,ph,logo}=info();
  hub.innerHTML=`<div class="hd"><button type="button" data-act="menu" aria-label="menu">⋮</button><img class="lg" src="${E(logo)}" alt=""><h1>${E(b.name||"Event Pro")}</h1><div class="sub">${E(ph||b.address||"")}</div></div>
- 
- <h3>${L("बुकिंग हिसाब","Booking accounts")}</h3><div class="grp">${it("📅",L("बुकिंग","Bookings"),"go","home")}${it("👥",L("ग्राहक सूची","Customers"),"go","customers")}</div>
- <h3>${L("अन्य","Other")}</h3><div class="grp">${it("🧾",L("बिल / कोटेशन","Bill / Quote"),"go","invoices")}${it("📦",L("सामान सूची","Items list"),"go","stock")}${it("⚙️",L("सेटिंग और बैकअप","Settings and backup"),"go","settings")}</div>
+ ${tiles()}
  <div class="bar">${barHtml("#/hub")}</div>`;
 }
 function paintProf(){
