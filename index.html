@@ -190,6 +190,14 @@ details.pkd>.pkdb{padding:0 12px 12px}
 #pkBar .acts .btn{margin:0;min-height:46px;padding:10px 8px;font-size:15px}
 body:has(#pkBar) #toasts{bottom:calc(128px + env(safe-area-inset-bottom))}
 @media(max-width:339px){#pkColBtn{display:none}}
+#pkTop{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+#pkTop .pks{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap}#pkTop .pks b{color:var(--p)}
+#pkTop .btn{margin:0;min-height:40px;padding:8px 12px;font-size:14.5px}
+#pkBar{display:none;padding:4px 6px;border-top:1px solid var(--line);box-shadow:none;background:var(--soft)}
+#pkBar.ed{display:block}
+#pkUnits,#pkBar.ed #pkUnits{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0}
+#pkUnits button{padding:6px 0;border-radius:8px;font-size:15px}
+body:has(#pkBar) #toasts{bottom:calc(70px + env(safe-area-inset-bottom))}
 /* settings */
 details.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;box-shadow:var(--sh)}
 details.sec>summary{padding:14px;font-weight:800;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
@@ -1797,8 +1805,9 @@ ACT.itemhist=t=>{
 /* ----- सामान सूची (पुराना फीचर: टिक, मात्रा, एक साथ जोड़ना, PDF + WhatsApp शेयर) ----- */
 const packItems=()=>rows("inventory").sort((a,b)=>(a.ord||0)-(b.ord||0));
 var PKS={only:false,fq:null,c2:(function(){try{var v=localStorage.getItem("pk_c2");return v===null?window.innerWidth>=700:v==="1"}catch(e){return false}})()};
-const PK_UNITS=[["किलो","kg"],["ग्राम","g"],["लीटर","L"],["मिली","ml"],["पीस","pcs"],["पैकेट","pkt"],["दर्जन","dozen"],["बोरी","bag"],["सेट","set"],["नग","nos"]];
+const PK_UNITS=[["किलो","kg"],["ग्राम","g"],["लीटर","L"],["पीस","pcs"]];
 function packBodyHtml(){return `<div id="pkWrap">
+ <div id="pkTop"><span class="pks">✔ <b id="pkBS">0</b> / <b id="pkTotal">0</b> &nbsp;✍ <b id="pkBQ">0</b></span><button type="button" class="btn sec" data-act="pksave" aria-label="save">💾</button><button type="button" class="btn wa" data-act="packpdf">📤 PDF / WhatsApp</button></div>
  <div id="pkTools">
   <div class="pkt1"><input id="pkSearch" data-in="pksearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔎 ${L("सामान खोजें...","Search items...")}"><button type="button" class="btn sm ghost" data-act="pkclrsearch" aria-label="clear">✕</button></div>
   <div class="pkt2">
@@ -1810,15 +1819,11 @@ function packBodyHtml(){return `<div id="pkWrap">
    <button type="button" class="chip" data-act="packdel">🗑️ ${L("चुने हुए मिटाएँ","Delete selected")}</button>
   </div>
  </div>
- <div class="pkcnt"><span>${L("चुने हुए","Selected")}: <b id="pkSel">0</b> / <b id="pkTotal">0</b></span><span id="pkShown" class="small muted"></span></div>
+ 
  <div id="packList"></div>
  <details class="pkd"><summary><span>🍽️ ${L("बनाने वाला सामान","Items to prepare")} <span class="small muted" id="pkMenuCnt"></span></span></summary><div class="pkdb"><div style="display:flex;gap:6px"><input id="pkMenuIn" placeholder="${L("जैसे: हलवा, मिक्स वेज, रोटी","e.g. Halwa, Mix veg, Roti")}" style="flex:1;min-width:0;margin:0"><button class="btn" data-act="menuadd" style="margin:0;width:auto">➕</button></div><div id="pkMenuList"></div></div></details>
  <details class="pkd"><summary><span>➕ ${L("कई सामान एक साथ जोड़ें","Add many items at once")}</span></summary><div class="pkdb"><textarea id="pkBulk" rows="2" data-in="pkbulk" placeholder="${L("कॉमा से अलग लिखें: टेंट, कुर्सी, दरी","Separate with commas: Tent, Chair, Mat")}"></textarea><div class="small muted" id="pkBulkCnt"></div><button class="btn" data-act="packadd">➕ ${L("जोड़ें","Add")}</button></div></details>
- <div id="pkBar"><div class="in">
-  <div id="pkUnits">${PK_UNITS.map(u=>`<button type="button" data-u="${esc(L(u[0],u[1]))}">${esc(L(u[0],u[1]))}</button>`).join("")}</div>
-  <div class="stat"><span>✔ ${L("चुने","Selected")}: <b id="pkBS">0</b> ${L("सामान","items")}</span><span>✍ ${L("मात्रा भरी","With qty")}: <b id="pkBQ">0</b></span></div>
-  <div class="acts"><button type="button" class="btn sec" data-act="pksave">💾 ${L("सेव","Save")}</button><button type="button" class="btn wa" data-act="packpdf">📤 PDF / WhatsApp</button></div>
- </div></div>
+ <div id="pkBar"><div id="pkUnits">${PK_UNITS.map(u=>`<button type="button" data-u="${esc(L(u[0],u[1]))}">${esc(L(u[0],u[1]))}</button>`).join("")}</div></div>
 </div>`}
 ACT.packing=()=>{closeAllModals();go("stock")};
 function packVisible(){const q=(el("pkSearch")?el("pkSearch").value:"").trim().toLowerCase();return packItems().map((it,i)=>({it,i})).filter(x=>!q||String(x.it.name||"").toLowerCase().includes(q))}
@@ -1846,10 +1851,21 @@ function pkStats(){
 }
 function pkFit(){
  const box=el("packList"),bar=el("pkBar");if(!box||!bar)return;
- const un=el("pkUnits"),extra=bar.classList.contains("ed")&&un?un.offsetHeight:0,base=bar.offsetHeight-extra;
+ const base=0;
  const top=box.getBoundingClientRect().top+(window.scrollY||0);
  box.style.height=Math.max(220,Math.round(window.innerHeight-top-base-10))+"px";
  const w=el("pkWrap");if(w)w.style.paddingBottom=(base+16)+"px";
+}
+function pkFitEd(){
+ const box=el("packList"),bar=el("pkBar"),v=window.visualViewport;if(!box||!bar||!v)return;
+ const r=box.getBoundingClientRect();
+ box.style.height=Math.max(150,Math.round(v.offsetTop+v.height-r.top-bar.offsetHeight-4))+"px";
+ const w=el("pkWrap");if(w)w.style.paddingBottom="60vh";
+}
+function pkDock(){
+ const box=el("packList");if(!box)return;
+ const st=el("stick"),sb=st?Math.max(0,st.getBoundingClientRect().bottom):0,dy=box.getBoundingClientRect().top-sb-2;
+ if(Math.abs(dy)>2)window.scrollBy(0,dy);
 }
 function renderSel(){
  const box=el("selList");if(!box)return;
@@ -2009,6 +2025,7 @@ function pkUnit(u){
 function pkVV(){
  const b=el("pkBar"),v=window.visualViewport;if(!b||!v)return;
  b.style.bottom=Math.max(0,Math.round(window.innerHeight-(v.height+v.offsetTop)))+"px";
+ if(b.classList.contains("ed"))pkFitEd();
 }
 function pkReveal(inp){
  const box=el("packList"),bar=el("pkBar");if(!box||!bar||!document.body.contains(inp))return;
@@ -2026,7 +2043,7 @@ function pkReveal(inp){
  document.addEventListener("focusin",e=>{
   const t=e.target;if(!t.classList||!t.classList.contains("pkq"))return;
   PKS.fq=t;const bar=el("pkBar");if(bar)bar.classList.add("ed");
-  pkVV();setTimeout(()=>pkReveal(t),320);setTimeout(()=>pkReveal(t),700);
+  pkVV();pkFitEd();setTimeout(()=>{pkDock();pkFitEd();pkReveal(t)},350);setTimeout(()=>{pkDock();pkFitEd();pkReveal(t)},800);
  });
  document.addEventListener("focusout",e=>{
   const t=e.target;if(!t.classList||!t.classList.contains("pkq"))return;
