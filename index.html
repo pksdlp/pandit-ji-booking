@@ -553,6 +553,10 @@ html[data-ept="white"] #epHub .tile small{color:#2b1208}
 html[data-ept="white"] #epHub .hd{border-radius:0}
 @media(min-width:700px){#epHub .tiles{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin:0 auto}}
 </style>
+<style id="epNoBar">
+#epBar,#epHub .bar{display:none!important}
+#epHub{padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
+</style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -667,10 +671,10 @@ const MODS=[
  {k:"bookings",ic:"📋",hi:"बुकिंग",en:"Bookings"},
  {k:"customers",ic:"👥",hi:"ग्राहक",en:"Customers"},
  {k:"payments",ic:"💳",hi:"भुगतान",en:"Payments"},
- {k:"ledger",ic:"📒",hi:"आय-खर्च",en:"Income & Expense"},
+ {k:"ledger",ic:"📒",hi:"आय-खर्च",en:"Income & Expense",hidden:1},
  {k:"stock",ic:"📋",hi:"सामान सूची",en:"Items list"},
  {k:"invoices",ic:"🧾",hi:"बिल / कोटेशन",en:"Invoice / Quote"},
- {k:"reports",ic:"📊",hi:"रिपोर्ट",en:"Reports"},
+ {k:"reports",ic:"📊",hi:"रिपोर्ट",en:"Reports",hidden:1},
  {k:"employees",ic:"👷",hi:"कर्मचारी",en:"Employees"},
  {k:"reminders",ic:"🔔",hi:"रिमाइंडर",en:"Reminders"},
  {k:"search",ic:"🔎",hi:"खोजें",en:"Search",core:1,hidden:1},
@@ -1203,12 +1207,14 @@ function closeWaMenu(nav){const o=document.getElementById("waov");if(!o)return;o
 ACT.menu=()=>{
  if(document.getElementById("waov")){closeWaMenu();return}
  const n=remCount(),it=(act,ic,t,id,badge)=>`<button data-act="${act}"${id?` data-id="${id}"`:""}><span>${ic}</span>${t}${badge?`<b>${badge}</b>`:""}</button>`;
- const mods=MODS.filter(m=>!m.hidden&&m.k!=="home"&&m.k!=="settings"&&m.k!=="trash"&&(m.core||modOn(m.k)));
- const html=it("mprof","👤",L("प्रोफाइल","Profile"))+it("mgo","⚙️",L("सेटिंग्स","Settings"),"settings")+mods.map(m=>it("mgo",m.ic,L(m.hi,m.en),m.k,m.k==="reminders"&&n?n:0)).join("")+it("mgo","📊",L("डैशबोर्ड","Dashboard"),"dash")+it("mgo","🗑️",L("रीसायकल बिन","Recycle bin"),"trash")+it("mbiz","🔁",L("व्यवसाय बदलें","Switch business"))+it("mlang","🌐",LANG==="en"?"हिंदी":"English");
+ const go=(k,ic,hi,en)=>(k==="home"||modOn(k))?it("mgo",ic,L(hi,en),k):"";
+ const html=it("mhome","🏠",L("होम","Home"))+it("mprof","👤",L("प्रोफाइल","Profile"))+it("mgo","⚙️",L("सेटिंग्स","Settings"),"settings")+go("home","📅","बुकिंग","Bookings")+go("stock","📦","सामान सूची","Items list")+go("invoices","🧾","बिल / कोटेशन","Bill / Quote")+go("customers","👥","ग्राहक","Customers")+go("payments","💳","भुगतान","Payments")+it("mgo","🗑️",L("रीसायकल बिन","Recycle bin"),"trash")+it("mbiz","🔁",L("व्यवसाय बदलें","Switch business"))+it("mshare","📤",L("ऐप शेयर करें","Share app"))+it("mlang","🌐",LANG==="en"?"हिंदी":"English");
  const o=document.createElement("div");o.id="waov";o.className="wa-ov";o.setAttribute("data-act","wamclose");o.innerHTML=`<div class="wa-menu">${html}</div>`;document.body.appendChild(o);wmPush();
 };
 ACT.wamclose=closeWaMenu;
 ACT.mgo=t=>{closeWaMenu(true);closeAllModals();go(t.dataset.id)};
+ACT.mhome=()=>{closeWaMenu(true);closeAllModals();location.hash="#/hub"};
+ACT.mshare=()=>{closeWaMenu(true);ACT.shareapp()};
 ACT.mprof=()=>{closeWaMenu(true);closeAllModals();location.hash="#/profile"};
 ACT.mbiz=()=>{closeWaMenu(true);ACT.bizswitch()};
 ACT.mlang=()=>{closeWaMenu(true);ACT.lang()};
@@ -1217,7 +1223,7 @@ ACT.more=()=>{
  const d=openModal(L("सभी सेक्शन","All sections"),`<div class="pick">${MODS.filter(m=>!m.hidden&&(m.core||modOn(m.k))).map(m=>`<button data-act="go" data-id="${m.k}"><span>${m.ic}</span>${L(m.hi,m.en)}</button>`).join("")}</div>`);
 };
 ACT.quick=()=>{
- const items=[["newbooking","➕",L("नई बुकिंग","New booking"),"bookings"],["addpay","💳",L("भुगतान जोड़ें","Add payment"),"payments"],["addexp","📉",L("खर्च जोड़ें","Add expense"),"ledger"],["addinc","📈",L("आय जोड़ें","Add income"),"ledger"],["newcust","👥",L("नया ग्राहक","New customer"),"customers"],["newinv","🧾",L("बिल बनाएँ","Create bill"),"invoices"],["newitem","📦",L("नया सामान","New item"),"stock"],["stockmove","🔁",L("स्टॉक आवक/जावक","Stock in/out"),"stock"],["newrem","🔔",L("रिमाइंडर","Reminder"),"reminders"],["newemp","👷",L("कर्मचारी जोड़ें","Add employee"),"employees"]].filter(x=>modOn(x[3]));
+ const items=[["newbooking","➕",L("नई बुकिंग","New booking"),"bookings"],["addpay","💳",L("भुगतान जोड़ें","Add payment"),"payments"],["addexp","📉",L("खर्च जोड़ें","Add expense"),"ledger"],["addinc","📈",L("आय जोड़ें","Add income"),"ledger"],["newcust","👥",L("नया ग्राहक","New customer"),"customers"],["newinv","🧾",L("बिल बनाएँ","Create bill"),"invoices"],["newitem","📦",L("नया सामान","New item"),"stock"],["stockmove","🔁",L("स्टॉक आवक/जावक","Stock in/out"),"stock"],["newrem","🔔",L("रिमाइंडर","Reminder"),"reminders"],["newemp","👷",L("कर्मचारी जोड़ें","Add employee"),"employees"]].filter(x=>modOn(x[3])&&x[3]!=="ledger");
  openModal(L("जल्दी जोड़ें","Quick add"),`<div class="pick">${items.map(x=>`<button data-act="${x[0]}"><span>${x[1]}</span>${x[2]}</button>`).join("")}</div>`);
 };
 ACT.bizswitch=()=>{
@@ -3002,13 +3008,10 @@ function tiles(){
  add("bookings","home","📅","बुकिंग","Bookings",cnt("bookings")+" "+L("बुकिंग","bookings"));
  add("customers","customers","👥","ग्राहक सूची","Customers",cnt("customers")+" "+L("ग्राहक","customers"));
  add("payments","payments","💳","भुगतान","Payments",cnt("payments")+" "+L("भुगतान","payments"));
- add("ledger","ledger","📒","आय-खर्च","Income & Expense",cnt("ledger")+" "+L("एंट्री","entries"));
  add("invoices","invoices","🧾","बिल / कोटेशन","Bill / Quote",cnt("invoices")+" "+L("बिल","bills"));
  add("stock","stock","📦","सामान सूची","Items list",cnt("inventory")+" "+L("सामान","items"));
  add("employees","employees","👷","कर्मचारी","Employees",cnt("employees")+" "+L("कर्मचारी","employees"));
  add("reminders","reminders","🔔","रिमाइंडर","Reminders",rc?rc+" "+L("जरूरी","urgent"):cnt("reminders")+" "+L("रिमाइंडर","reminders"),rc||"");
- add("reports","reports","📊","रिपोर्ट","Reports",L("हिसाब देखें","View summary"));
- add("","dash","📈","डैशबोर्ड","Dashboard",L("आय-खर्च का सार","Business summary"));
  T.push(`<button type="button" class="tile" data-hub="prof"><i>👤</i><b>${L("प्रोफाइल","Profile")}</b><small>${L("व्यवसाय की जानकारी","Business details")}</small></button>`);
  add("","trash","🗑️","रीसायकल बिन","Recycle bin",L("हटाया हुआ वापस लाएँ","Restore deleted"));
  add("","settings","⚙️","सेटिंग्स","Settings",L("सेटिंग और बैकअप","Settings & backup"));
