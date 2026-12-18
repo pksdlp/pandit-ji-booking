@@ -424,6 +424,15 @@ html[data-ept="black"] #app .li.bkc.bk-done{background:#2a0d0d!important;border-
 html[data-ept="black"] #app .li.bkc.bk-done .bkc-name,html[data-ept="black"] #app .li.bkc.bk-done .bkc-cat{color:#fecaca!important}
 html[data-ept="black"] #app .li.bkc.bk-x{background:#000!important;border-color:#555!important}
 html[data-ept="white"] #app .li.bkc.bk-up{background:#fff}
+/* compact booking cards: 4-5 visible per screen */
+#app .li.bkc{margin:6px 0;padding:8px 10px;border-radius:12px}
+.bkc-h{gap:8px}
+.bkc-av{width:32px;height:32px;font-size:16px}
+.bkc-name{font-size:15.5px;line-height:1.2}
+.bkc-cat{font-size:11.5px;line-height:1.25;margin-top:0}
+.bkc-due small{font-size:10.5px;line-height:1.1}
+.bkc-due b{font-size:15px}.bkc-due b.ok{font-size:12.5px}
+.bkc-when{margin-top:5px;padding:2px 8px;border-radius:8px;font-size:12px;line-height:1.3}
 </style>
 <style id="epMenu">
 [data-act="menu"]{display:none!important}
@@ -2728,14 +2737,13 @@ const hub=document.getElementById("epHub"),bk=document.getElementById("bkWrap"),
 const E=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const it=(ic,t,a,id,tag)=>`<button class="it" data-hub="${a}"${id?` data-id="${id}"`:""}><i>${ic}</i><span>${t}</span>${tag?`<em>${tag}</em>`:""}<u>›</u></button>`;
 const barHtml=h=>{const v=h.replace(/^#\/?/,""),c=k=>k?"on":"";
- return `<button class="${c(v==="home"||v==="bookings")}" data-hub="go" data-id="home"><b>📅</b>${L("बुकिंग","Bookings")}</button><button class="${c(v==="bahi")}" data-hub="bk"><b>📒</b>${L("लेन-देन","Len-den")}</button><button class="${c(v==="hub")}" data-hub="hub"><b>🏠</b>${L("होम","Home")}</button><button class="${c(v==="invoices")}" data-hub="go" data-id="invoices"><b>🧾</b>${L("बिल","Bill")}</button><button class="${c(v==="profile")}" data-hub="prof"><b>👤</b>${L("प्रोफाइल","Profile")}</button>`};
+ return `<button class="${c(v==="home"||v==="bookings")}" data-hub="go" data-id="home"><b>📅</b>${L("बुकिंग","Bookings")}</button><button class="${c(v==="hub")}" data-hub="hub"><b>🏠</b>${L("होम","Home")}</button><button class="${c(v==="invoices")}" data-hub="go" data-id="invoices"><b>🧾</b>${L("बिल","Bill")}</button><button class="${c(v==="profile")}" data-hub="prof"><b>👤</b>${L("प्रोफाइल","Profile")}</button>`};
 function info(){let b={},ph="",logo="./logo.png";try{b=biz()||{};ph=[].concat(bizPhones(b)||[]).join(" • ");logo=b.logo||DEFAULT_LOGO}catch(e){}return{b,ph,logo}}
 function paint(){
  const{b,ph,logo}=info();
  hub.innerHTML=`<div class="hd"><button type="button" data-act="menu" aria-label="menu">⋮</button><img class="lg" src="${E(logo)}" alt=""><h1>${E(b.name||"Event Pro")}</h1><div class="sub">${E(ph||b.address||"")}</div></div>
  
  <h3>${L("बुकिंग हिसाब","Booking accounts")}</h3><div class="grp">${it("📅",L("बुकिंग","Bookings"),"go","home")}${it("💰",L("मेरी बचत","My savings"),"go","savings")}${it("👥",L("ग्राहक सूची","Customers"),"go","customers")}</div>
- <h3>${L("लेन-देन हिसाब","Len-den accounts")}</h3><div class="grp">${it("📒",L("हिसाब खाता","Account book"),"bk","",L("मिलेगा / देना","Get / Give"))}${it("₹",L("खर्च और आय","Expense and income"),"bk")}${it("📊",L("रिपोर्ट","Report"),"bk")}</div>
  <h3>${L("अन्य","Other")}</h3><div class="grp">${it("🧾",L("बिल / कोटेशन","Bill / Quote"),"go","invoices")}${it("📦",L("सामान सूची","Items list"),"go","stock")}${it("⚙️",L("सेटिंग और बैकअप","Settings and backup"),"go","settings")}</div>
  <div class="bar">${barHtml("#/hub")}</div>`;
 }
@@ -3084,7 +3092,7 @@ function panel(kind){
   stock:[L("बोलकर सामान जोड़ें","Add items by voice"),L("पहले नाम, फिर मात्रा बोलें। जैसे: टेंट 2, कुर्सी 50, दरी 10 पीस, गैस सिलेंडर 3","Say name then quantity: Tent 2, Chair 50, Mat 10 pcs")],
   invoice:[L("बोलकर बिल की लाइनें जोड़ें","Add bill lines by voice"),L("जैसे: टेंट 2 पाँच सौ रुपये, कुर्सी 50 दस रुपये, साउंड सिस्टम पाँच हजार","e.g. Tent 2 500 rupees, Chair 50 10 rupees, Sound system 5000")]
  }[kind];
- return `<div class="vcp" data-kind="${kind}"><b>🎤 ${T[0]}</b><div class="vcb" style="margin-top:6px">${SR?`<button type="button" class="btn vcmic" data-act="vcmic">${L("🎤 बोलें","🎤 Speak")}</button>`:""}<button type="button" class="btn sec sm" data-act="vcapply">✨ ${L("भरें","Apply")}</button></div><textarea rows="2" placeholder="${esc(SR?L("बोला हुआ यहाँ दिखेगा — सुधार भी सकते हैं","Your speech appears here — you can edit it"):L("कीबोर्ड के 🎙 माइक से बोलें या यहाँ लिखें","Dictate with keyboard 🎙 or type here"))}"></textarea><div class="small muted" style="margin-top:4px">${T[1]}</div><div class="small vcr"></div></div>`;
+ return `<div class="vcp" data-kind="${kind}"><b>🎤 ${T[0]}</b><div class="vcb" style="margin-top:6px"><button type="button" class="btn vcmic" data-act="vcmic">${L("🎤 बोलें","🎤 Speak")}</button><button type="button" class="btn sec sm" data-act="vcapply">✨ ${L("भरें","Apply")}</button></div><textarea rows="2" placeholder="${esc(SR?L("बोला हुआ यहाँ दिखेगा — सुधार भी सकते हैं","Your speech appears here — you can edit it"):L("कीबोर्ड के 🎙 माइक से बोलें या यहाँ लिखें","Dictate with keyboard 🎙 or type here"))}"></textarea><div class="small muted" style="margin-top:4px">${T[1]}</div><div class="small vcr"></div></div>`;
 }
 const vcr=(p,h)=>{const d=p.querySelector(".vcr");if(d)d.innerHTML=h};
 
@@ -3119,10 +3127,9 @@ function applyStock(p,text){
  const ta=el("pkBulk");if(!ta)return;
  const add=items.map(x=>x.name+(x.qty?":"+x.qty:"")).join(", ");
  ta.value=ta.value.trim()?ta.value.trim().replace(/[,\s]+$/,"")+", "+add:add;
- if(typeof INP!=="undefined"&&INP.pkbulk)INP.pkbulk(ta);
  p.querySelector("textarea").value="";
- vcr(p,"✅ "+esc(items.length+" "+L("सामान नीचे बॉक्स में जुड़े: ","items added to the box below: "))+"<b>"+esc(add)+"</b><br>"+esc(L("जाँचकर 'सभी सामान जोड़ें' दबाएँ।","Check, then tap 'Add all items'.")));
- try{ta.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
+ ACT.packadd();
+ vcr(p,"✅ "+esc(L("सामान सूची में जुड़ गए: ","Added to the list: "))+"<b>"+esc(add)+"</b>");
 }
 function applyInvoice(p,text){
  const ls=parseInvoice(text);
@@ -3161,7 +3168,8 @@ wrap("openBookingForm",()=>{const f=el("bkForm");if(f)f.insertAdjacentHTML("afte
 wrap("openInvoiceForm",()=>{const l=el("invLines");if(l&&l.parentElement)l.parentElement.insertAdjacentHTML("beforebegin",panel("invoice"))});
 wrap("renderPack",()=>{
  const b=el("pkBulk");
- if(b&&!document.querySelector('.vcp[data-kind="stock"]')){const w=b.closest(".fld");if(w)w.insertAdjacentHTML("beforebegin",panel("stock"))}
+ const sb=el("pkSearch");
+ if(b&&sb&&!document.querySelector('.vcp[data-kind="stock"]'))sb.insertAdjacentHTML("beforebegin",panel("stock"))
 });
 })();
 </script>
