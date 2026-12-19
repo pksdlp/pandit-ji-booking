@@ -1898,8 +1898,7 @@ function packBodyHtml(){return `<div id="pkWrap">
    <button type="button" class="chip" data-act="packall" data-v="1">☑ ${L("सभी चुनें","Select all")}</button>
    <button type="button" class="chip" data-act="packall" data-v="0">☐ ${L("सभी हटाएँ","Clear all")}</button>
    <button type="button" class="chip ${PKS.only?"on":""}" id="pkOnlyBtn" data-act="pkonly">✔ ${L("केवल चुने हुए","Selected only")}</button>
-   <button type="button" class="chip ${PKS.cols>1?"on":""}" id="pkColBtn" data-act="pkcols">▥ ${PKS.cols} ${L("कॉलम","col")}</button>
-   <button type="button" class="chip" data-act="packnew">🧹 ${L("नई सूची","New list")}</button>
+      <button type="button" class="chip" data-act="packnew">🧹 ${L("नई सूची","New list")}</button>
    <button type="button" class="chip" data-act="packdel">🗑️ ${L("चुने हुए मिटाएँ","Delete selected")}</button>
   </div>
  </div>
@@ -1922,7 +1921,7 @@ function pkVisible(){let v=packVisible();if(PKS.only)v=v.filter(x=>pkSel(x.it));
 function renderMaster(){
  const box=el("packList");if(!box)return;
  const st=box.scrollTop,vis=pkVisible(),all=packItems().length;
- {const w=window.innerWidth;let n=PKS.cols;if(n===3&&w<360)n=2;if(n>=2&&w<340)n=1;box.classList.toggle("c2",n===2);box.classList.toggle("c3",n===3)}
+ box.classList.remove("c2","c3");
  box.innerHTML=vis.length?vis.map(x=>pkRowHtml(x.it)).join(""):`<p class="small muted" style="padding:14px;margin:0;grid-column:1/-1">${all?(PKS.only&&!(el("pkSearch")&&el("pkSearch").value.trim())?L("अभी कोई सामान चुना नहीं है।","No item selected yet."):L("कोई सामान नहीं मिला।","No items match.")):L("कोई सामान नहीं है। नीचे 'कई सामान एक साथ जोड़ें' से या ऊपर ➕ नया सामान से जोड़ें।","No items yet. Add them below or with ➕ New item above.")}</p>`;
  box.scrollTop=st;pkStats();pkFit();
 }
@@ -2106,7 +2105,7 @@ ACT.pksave=()=>{
  toast(L("✅ सूची सेव हो गई — ","✅ List saved — ")+n+" "+L("सामान","items"),"ok");
 };
 ACT.pkonly=()=>{PKS.only=!PKS.only;const b=el("pkOnlyBtn");if(b)b.classList.toggle("on",PKS.only);renderMaster();const x=el("packList");if(x)x.scrollTop=0};
-ACT.pkcols=()=>{PKS.cols=PKS.cols%3+1;try{localStorage.setItem("pk_cols",String(PKS.cols))}catch(e){}const b=el("pkColBtn");if(b){b.classList.toggle("on",PKS.cols>1);b.textContent="▥ "+PKS.cols+" "+L("कॉलम","col")}renderMaster()};
+ACT.pkcols=()=>{};
 ACT.pkclrsearch=()=>{const i=el("pkSearch");if(!i)return;i.value="";renderMaster();i.focus()};
 /* यूनिट बटन: मात्रा की लाइन में फोकस हो तो किलो/ग्राम/लीटर... जोड़ें */
 function pkUnit(u){
