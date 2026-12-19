@@ -572,6 +572,39 @@ html[data-ept="white"] #epHub .hd{border-radius:0}
 #epBar,#epHub .bar{display:none!important}
 #epHub{padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
 </style>
+<style id="epV3">
+/* ===== 3-डॉट मेन्यू: छोटे ब्लॉक, दो कॉलम ===== */
+.wa-menu{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:10px!important;width:min(320px,calc(100vw - 16px));min-width:0!important;border-radius:16px!important}
+.wa-menu button{flex-direction:column;justify-content:center;gap:2px!important;padding:10px 6px!important;font-size:13.5px!important;font-weight:800;text-align:center!important;border:2px solid var(--acc);border-radius:14px;background:var(--soft);color:var(--text);position:relative;min-height:62px}
+.wa-menu button span{width:auto!important;font-size:22px!important}
+.wa-menu button b{position:absolute;top:4px;right:6px;margin:0!important}
+.wa-menu button.on{background:var(--p);color:#fff;border-color:var(--p)}
+html[data-ept="white"] .wa-menu{background:#fffaf0;border:3px solid #e8b43c}
+html[data-ept="white"] .wa-menu button{background:linear-gradient(180deg,#fffaf0,#fdeec9);border-color:#e8b43c;color:#8b0000;box-shadow:inset 0 0 0 2px #fffaf0}
+html[data-ept="white"] .wa-menu button.on{background:#8b0000;color:#fff4d6;border-color:#8b0000}
+html[data-ept="black"] .wa-menu{background:#141414;border:2px solid #ff9f1a}
+html[data-ept="black"] .wa-menu button{background:#1a1b1d;color:#fff;border-color:#ff9f1a}
+html[data-ept="black"] .wa-menu button.on{background:#b45f06;color:#fff}
+/* ===== होम (हब) पेज: लोगो बाएँ, छोटी पट्टी ===== */
+#epHub .hd{display:flex;align-items:center;gap:12px;text-align:left!important;padding:calc(10px + env(safe-area-inset-top)) 60px 12px 14px!important;border-radius:0!important;min-height:0}
+#epHub .hd .lg{width:56px!important;height:56px!important;margin:0!important;flex:none;border-width:3px}
+#epHub .hd h1{font-size:19px!important;line-height:1.3;margin:0;overflow-wrap:anywhere}
+#epHub .hd .sub{font-size:12px!important;margin-top:2px}
+#epHub .hd>div{min-width:0}
+#epHub [data-act="menu"]{top:calc(8px + env(safe-area-inset-top))!important}
+/* ===== बुकिंग कार्ड: ग्राहक सूची वाली थीम ===== */
+html[data-ept="white"] #app .li.bkc{border:2px solid #e8b43c;border-radius:16px;box-shadow:0 2px 6px rgba(139,0,0,.10)}
+html[data-ept="white"] #app .li.bkc.bk-up{background:linear-gradient(180deg,#fffaf0,#fdeec9)}
+html[data-ept="white"] #app .li.bkc.bk-up .bkc-av{background:#f3d98b;color:#8b0000}
+html[data-ept="white"] #app .li.bkc.bk-up .bkc-name{color:#6e0000;background:#fdf0d0;padding:2px 8px;border-radius:8px;display:inline-block;font-weight:800}
+html[data-ept="white"] #app .li.bkc.bk-up .bkc-when{background:#8b0000;color:#fff4d6}
+html[data-ept="white"] #app .li.bkc.bk-up .bkc-cat{color:#7a5a3a}
+html[data-ept="white"] #app .li.bkc.bk-done{border-color:#e8b43c}
+html[data-ept="white"] #app .li.bkc.bk-x{border-color:#e8b43c}
+html[data-ept="white"] .bksec{border:2px solid #e8b43c}
+html[data-ept="black"] #app .li.bkc{border-radius:16px}
+html[data-ept="black"] #app .li.bkc.bk-up .bkc-av{background:#b45f06;color:#fff}
+</style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -1221,11 +1254,12 @@ ACT.lang=()=>epSetLang(LANG==="en"?"hi":"en");
 function closeWaMenu(nav){const o=document.getElementById("waov");if(!o)return;o.remove();if(nav){if(history.state&&history.state.wm===1)history.replaceState({wm:2},"")}else wmPop()}
 ACT.menu=()=>{
  if(document.getElementById("waov")){closeWaMenu();return}
- const n=remCount(),it=(act,ic,t,id,badge)=>`<button data-act="${act}"${id?` data-id="${id}"`:""}><span>${ic}</span>${t}${badge?`<b>${badge}</b>`:""}</button>`;
+ const n=remCount(),dk=themeIsDark(),it=(act,ic,t,id,badge,cls)=>`<button${cls?` class="${cls}"`:""} data-act="${act}"${id?` data-id="${id}"`:""}><span>${ic}</span>${t}${badge?`<b>${badge}</b>`:""}</button>`;
  const go=(k,ic,hi,en)=>(k==="home"||modOn(k))?it("mgo",ic,L(hi,en),k):"";
- const html=it("mhome","🏠",L("होम","Home"))+it("mprof","👤",L("प्रोफाइल","Profile"))+it("mgo","⚙️",L("सेटिंग्स","Settings"),"settings")+go("home","📅","बुकिंग","Bookings")+go("stock","📦","सामान सूची","Items list")+go("invoices","🧾","बिल / कोटेशन","Bill / Quote")+go("customers","👥","ग्राहक","Customers")+go("payments","💳","भुगतान","Payments")+it("mgo","🗑️",L("रीसायकल बिन","Recycle bin"),"trash")+it("mbiz","🔁",L("व्यवसाय बदलें","Switch business"))+it("mshare","📤",L("ऐप शेयर करें","Share app"))+it("mlang","🌐",LANG==="en"?"हिंदी":"English");
+ const html=it("mtheme","🪔",L("रॉयल मैरून","Royal Maroon"),"white","",dk?"":"on")+it("mtheme","🌙",L("डार्क ब्लैक","Dark black"),"black","",dk?"on":"")+it("mhome","🏠",L("होम","Home"))+it("mprof","👤",L("प्रोफाइल","Profile"))+it("mgo","⚙️",L("सेटिंग्स","Settings"),"settings")+go("home","📅","बुकिंग","Bookings")+go("stock","📦","सामान सूची","Items list")+go("invoices","🧾","बिल / कोटेशन","Bill / Quote")+go("customers","👥","ग्राहक","Customers")+go("payments","💳","भुगतान","Payments")+it("mgo","🗑️",L("रीसायकल बिन","Recycle bin"),"trash")+it("mbiz","🔁",L("व्यवसाय बदलें","Switch business"))+it("mshare","📤",L("ऐप शेयर करें","Share app"))+it("mlang","🌐",LANG==="en"?"हिंदी":"English");
  const o=document.createElement("div");o.id="waov";o.className="wa-ov";o.setAttribute("data-act","wamclose");o.innerHTML=`<div class="wa-menu">${html}</div>`;document.body.appendChild(o);wmPush();
 };
+ACT.mtheme=t=>{closeWaMenu(true);epSetTheme(t.dataset.id);refresh();toast(L("थीम बदल गई","Theme changed"),"ok")};
 ACT.wamclose=closeWaMenu;
 ACT.mgo=t=>{closeWaMenu(true);closeAllModals();go(t.dataset.id)};
 ACT.mhome=()=>{closeWaMenu(true);closeAllModals();location.hash="#/hub"};
@@ -2843,7 +2877,7 @@ VIEWS.settings=()=>{
  setS("🏢 "+L("बिज़नेस प्रोफाइल","Business Profile"),true)+`<div>${DB.businesses.filter(x=>!x.del).map(x=>`<div class="li ${x.id===ACTIVE?"":"cancel"}" style="opacity:1" data-act="setbiz" data-id="${esc(x.id)}"><div class="top"><strong>${esc(x.name)}</strong>${x.id===ACTIVE?`<span class="pill ok">${L("चालू","Active")}</span>`:""}</div><div class="small muted">${esc(btL(x.type))}${x.phone?" • "+esc(x.phone):""}</div></div>`).join("")}
  <button class="btn" data-act="editbiz">✏️ ${L("चालू प्रोफाइल एडिट करें","Edit current profile")}</button><button class="btn orange" data-act="newbiz">➕ ${L("नया व्यवसाय जोड़ें","Add new business")}</button></div></details>`+
  setS("👤 "+L("उपयोगकर्ता प्रोफाइल","User Profile"))+`<div><form data-form="user">${fld(L("आपका नाम","Your name"),inp("name",u.name||""))}${fld(L("मोबाइल","Mobile"),inp("phone",u.phone||"",'type="tel"'))}<div class="small muted" style="margin-top:6px">${L("Google खाता: ","Google account: ")}${CU?esc(CU.email||CU.displayName):L("लॉगिन नहीं","not logged in")} • ${L("भूमिका: ","Role: ")}<b>Admin</b></div><button class="btn" type="submit">${L("सेव करें","Save")}</button></form></div></details>`+
- setS("🎨 "+L("थीम","Theme"))+`<div>${chipsHtml([["white",L("⚪ फुल व्हाइट (डिफॉल्ट)","⚪ Full white (default)")],["black",L("⚫ डार्क ब्लैक","⚫ Dark black")]],dark?"black":"white","theme")}</div></details>`+
+ setS("🎨 "+L("थीम","Theme"))+`<div>${chipsHtml([["white",L("🪔 रॉयल मैरून (डिफॉल्ट)","🪔 Royal Maroon (default)")],["black",L("⚫ डार्क ब्लैक","⚫ Dark black")]],dark?"black":"white","theme")}</div></details>`+
   setS("🔠 "+L("अक्षर का आकार","Text size"))+`<div><div style="display:flex;align-items:center;justify-content:center;gap:14px"><button type="button" class="btn" id="fzMinus" data-act="fzsz" data-id="-1" style="margin:0;min-width:64px" ${fzIndex()?"":"disabled"}>A−</button><b id="fzPct" style="font-size:20px;min-width:60px;text-align:center">${Math.round(FZ[fzIndex()]*100)}%</b><button type="button" class="btn" id="fzPlus" data-act="fzsz" data-id="1" style="margin:0;min-width:64px" ${fzIndex()<FZ.length-1?"":"disabled"}>A+</button></div><div class="small muted" style="margin-top:8px;text-align:center">${L("पूरी ऐप के अक्षर बड़े / छोटे होंगे।","Makes text bigger / smaller across the whole app.")}</div></div></details>`+
  setS("🌐 "+L("भाषा","Language"))+`<div>${chipsHtml([["hi","हिंदी"],["en","English"]],LANG,"setlang")}<div class="small muted">${L("डेटा (स्टेटस, कैटेगरी आदि) जैसा आपने भरा वैसा ही रहता है; सिर्फ़ स्क्रीन की भाषा बदलती है।","Your data stays as entered; only the screen language changes.")}</div></div></details>`+
  setS("💾 "+L("बैकअप और वापसी","Backup & Restore"))+`<div><div class="small muted">${lastBk?L("आखिरी बैकअप: ","Last backup: ")+esc(new Date(lastBk).toLocaleString("en-IN")):L("अभी तक बैकअप नहीं लिया गया।","No backup taken yet.")}</div>
