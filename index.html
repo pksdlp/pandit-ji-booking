@@ -611,6 +611,26 @@ body:has(#pkWrap) #app>.card{margin-bottom:0}
 #pkTop .btn{flex:1 1 auto}
 #pkTop .btn.sec{flex:0 0 auto}
 #pkTools{position:sticky;top:var(--stkh,0px);z-index:40;background:var(--card);padding:6px 0 6px;margin-bottom:4px}
+/* ===== पोस्टर जैसा बैनर (होम पेज) ===== */
+.pbn{position:relative;background:radial-gradient(circle at 12% 10%,rgba(255,255,255,.6),transparent 55%),linear-gradient(180deg,#f9e8c6,#f1d49c);color:#3a1b09;border-bottom:3px solid #c8963e}
+.pbn-top{display:flex;justify-content:center;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 52px 0;font-size:12.5px;font-weight:800;color:#4a2410}
+.pbn-top i{font-style:normal;color:#b8741a}
+.pbn-main{display:flex;align-items:center;gap:10px;padding:4px 14px 6px}
+.pbn-logo{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid #c8963e;flex:none}
+.pbn-name{flex:1;min-width:0;text-align:center}
+.pbn-name .n1{font-size:clamp(24px,8.2vw,36px);font-weight:900;line-height:1.4;color:#3a1b09;overflow-wrap:anywhere}
+.pbn-name .n2{font-size:clamp(19px,6.2vw,28px);font-weight:900;line-height:1.4;color:#4a2410;overflow-wrap:anywhere}
+.pbn-rib{margin-top:3px}
+.pbn-rib span{display:inline-block;max-width:100%;background:#3a1b09;color:#f9e6bd;font-size:clamp(14px,4.4vw,19px);font-weight:800;line-height:1.5;padding:1px 28px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%,10px 50%);overflow-wrap:anywhere}
+.pbn-tag{text-align:center;font-size:12.5px;font-weight:700;color:#4a2410;padding:2px 14px 7px;line-height:1.5}
+.pbn-bar{display:flex;align-items:center;background:linear-gradient(180deg,#3a1b09,#2e1403);color:#f9e6bd;border-top:2px solid #c8963e;padding:7px 12px;gap:10px;margin-top:4px}
+.pbn-ph{flex:1 1 45%;display:flex;gap:8px;align-items:center;min-width:0}
+.pbn-ph i{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:18px}
+.pbn-ph small{display:block;font-size:11px;font-weight:700;color:#f2d7aa;line-height:1.2}
+.pbn-ph b{display:block;font-size:clamp(16px,5.4vw,22px);font-weight:900;color:#fff;line-height:1.25;white-space:nowrap}
+.pbn-ad{flex:1 1 55%;display:flex;gap:7px;align-items:center;border-left:1px solid rgba(249,230,189,.35);padding-left:10px;font-size:12.5px;font-weight:700;line-height:1.35;min-width:0;overflow-wrap:anywhere;align-self:stretch}
+.pbn-ad i{font-style:normal;font-size:20px;flex:none}
+html[data-ept] #epHub .pbn [data-act="menu"]{top:calc(6px + env(safe-area-inset-top))!important;right:10px;width:36px;height:36px;background:rgba(58,27,9,.12);color:#3a1b09;font-size:24px}
 </style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3092,9 +3112,17 @@ function tiles(){
  add("","settings","⚙️","सेटिंग्स","Settings",L("सेटिंग और बैकअप","Settings & backup"));
  return `<div class="tiles">${T.join("")}</div>`;
 }
+function bannerHtml(){
+ const{b,logo}=info();let ln=[b.name||"Event Pro"],phs=[];
+ try{ln=nameLines(b.name||"Event Pro");phs=bizPhones(b)}catch(e){}
+ const n2=ln.length>2?`<div class="n2">${E(ln[1])}</div>`:"",rib=ln.length>1?`<div class="pbn-rib"><span>${E(ln[ln.length-1])}</span></div>`:"";
+ const ph=phs.length?`<div class="pbn-ph"><i>📞</i><div><small>${L("संपर्क करें","Contact")}</small>${phs.slice(0,2).map(x=>`<b>${E(x)}</b>`).join("")}</div></div>`:"";
+ const ad=b.address?`<div class="pbn-ad"><i>📍</i><span>${E(b.address)}</span></div>`:"";
+ return `<div class="pbn"><div class="pbn-top"><i>❖</i> ॥ श्री गणेशाय नमः ॥ <i>❖</i><button type="button" data-act="menu" aria-label="menu">⋮</button></div><div class="pbn-main"><img class="pbn-logo" src="${E(logo)}" alt=""><div class="pbn-name"><div class="n1">${E(ln[0])}</div>${n2}${rib}</div></div>${b.tagline?`<div class="pbn-tag">${E(b.tagline)}</div>`:""}${(ph||ad)?`<div class="pbn-bar">${ph}${ad}</div>`:""}</div>`;
+}
 function paint(){
  const{b,ph,logo}=info();
- hub.innerHTML=`<div class="hd"><button type="button" data-act="menu" aria-label="menu">⋮</button><img class="lg" src="${E(logo)}" alt=""><h1>${E(b.name||"Event Pro")}</h1><div class="sub">${E(ph||b.address||"")}</div></div>
+ hub.innerHTML=`${bannerHtml()}
  ${tiles()}
  <div class="bar">${barHtml("#/hub")}</div>`;
 }
@@ -3108,7 +3136,7 @@ function paintProf(){
 }
 let last="",lastSig="";
 /* प्रोफाइल का नाम/लोगो/फ़ोन बदले (या डेटा बाद में लोड हो) तो होम दोबारा बने */
-const sig=()=>{const{b,ph,logo}=info();return[fzIndex(),LANG,b.name,b.type,b.address,b.email,ph,logo].join("|")};
+const sig=()=>{const{b,ph,logo}=info();return[fzIndex(),LANG,b.name,b.type,b.address,b.email,b.tagline,ph,logo].join("|")};
 function sync(){
  const h=location.hash,showHub=h==="#/hub",showBk=h==="#/bahi",showPf=h==="#/profile",isHome=h==="#/home"||h==="#/bookings";
  const sg=sig(),changed=last!==h||sg!==lastSig;
