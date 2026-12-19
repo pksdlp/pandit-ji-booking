@@ -604,6 +604,8 @@ html[data-ept="white"] #app .li.bkc.bk-x{border-color:#e8b43c}
 html[data-ept="white"] .bksec{border:2px solid #e8b43c}
 html[data-ept="black"] #app .li.bkc{border-radius:16px}
 html[data-ept="black"] #app .li.bkc.bk-up .bkc-av{background:#b45f06;color:#fff}
+body:has(#pkWrap) #app{padding-bottom:10px}
+body:has(#pkWrap) #app>.card{margin-bottom:0}
 #pkTop{flex-wrap:wrap}
 #pkTop .pks{flex:1 1 100%}
 #pkTop .btn{flex:1 1 auto}
@@ -1966,11 +1968,13 @@ function pkStats(){
 }
 function pkFit(){
  const box=el("packList"),bar=el("pkBar");if(!box||!bar)return;
- const base=58;
- const top=box.getBoundingClientRect().top+(window.scrollY||0);
- {const st=el("stick");document.documentElement.style.setProperty("--stkh",(st&&getComputedStyle(st).display!=="contents"?st.offsetHeight:0)+"px")}
- box.style.height=Math.max(220,Math.round(window.innerHeight-top-base-10))+"px";
- const w=el("pkWrap");if(w)w.style.paddingBottom="16px";
+ const st=el("stick"),stkh=(st&&getComputedStyle(st).display!=="contents")?st.offsetHeight:0;
+ document.documentElement.style.setProperty("--stkh",stkh+"px");
+ const w=el("pkWrap");if(w)w.style.paddingBottom="8px";
+ const tl=el("pkTools"),th=tl?tl.offsetHeight+4:0;
+ // सूची के नीचे (रीसेट बटन, एक साथ जोड़ें, पेज का निचला हिस्सा) जितनी जगह घिरती है, उसे छोड़कर बाकी पूरी जगह सूची को
+ const sy=window.scrollY||0,docH=document.documentElement.scrollHeight,boxBottom=box.getBoundingClientRect().bottom+sy,below=docH-boxBottom;
+ box.style.height=Math.max(160,Math.round(window.innerHeight-stkh-th-below))+"px";
 }
 function pkFitEd(){
  const box=el("packList"),bar=el("pkBar"),v=window.visualViewport;if(!box||!bar||!v)return;
