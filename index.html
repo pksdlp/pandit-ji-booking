@@ -165,7 +165,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:14px}table.tb th{backgrou
 .pkcnt b{color:var(--p)}
 #pkWrap #packList{max-height:none;min-height:200px;padding:0;margin:0;border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;overflow-y:auto;overscroll-behavior:contain;background:var(--card)}
 #pkWrap #packList.c2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}
-#packList .irow.pkr{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(92px,36%) 32px;align-items:center;gap:6px;margin:0;padding:4px 6px;min-height:46px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;cursor:pointer}
+#packList .irow.pkr{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(72px,27%);align-items:center;gap:8px;margin:0;padding:4px 8px;min-height:44px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;cursor:pointer}
 #packList .irow.pkr.on{background:var(--okbg);box-shadow:inset 4px 0 0 var(--ok)}
 #packList.c2 .irow.pkr{grid-template-columns:26px minmax(0,1fr) 30px;gap:4px 6px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 #packList.c2 .irow.pkr.on{background:var(--okbg);border-color:var(--ok);box-shadow:none}
@@ -634,6 +634,8 @@ html[data-ept] #epHub .pbn [data-act="menu"]{top:calc(6px + env(safe-area-inset-
 .pbimg{background:#f3dba8;border-bottom:3px solid #c8963e;padding-top:env(safe-area-inset-top)}
 .pbn-img{display:block;width:100%;height:auto}
 html[data-ept] #epHub .pbimg [data-act="menu"]{top:calc(6px + env(safe-area-inset-top))!important;right:8px;width:34px;height:34px;background:rgba(58,27,9,.55);color:#fff4d6;font-size:22px}
+#packList .irow.pkr .pkn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+#packList .irow.pkr .pkq{height:34px;font-size:15px;padding:2px 4px}
 </style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1972,7 +1974,7 @@ const pkSel=it=>it.selected!==false;
 const pkRow=id=>{const b=el("packList");return b?[...b.children].find(r=>r.dataset&&r.dataset.id===String(id)):null};
 function pkRowHtml(it){
  const on=pkSel(it),id=esc(it.id);
- return `<div class="irow pkr${on?" on":""}" data-act="pkrow" data-id="${id}" data-rid="${id}"><input type="checkbox" class="pkc" ${on?"checked":""} data-ch="packchk" data-id="${id}" aria-label="${esc(it.name)}"><span class="pkn">${esc(it.name)}</span><span class="pkqt">${esc(it.qty||"")}</span><input class="pkq" data-in="pkq" data-pq="${id}" value="${esc(it.qty||"")}" placeholder="${esc(L("मात्रा","Qty"))}" autocomplete="off" enterkeyhint="next" aria-label="${esc(L("मात्रा","Qty"))}"><button type="button" class="pke" data-act="packedit" data-id="${id}" aria-label="edit">✏️</button></div>`;
+ return `<div class="irow pkr${on?" on":""}" data-act="pkrow" data-id="${id}" data-rid="${id}"><input type="checkbox" class="pkc" ${on?"checked":""} data-ch="packchk" data-id="${id}" aria-label="${esc(it.name)}"><span class="pkn">${esc(it.name)}</span><span class="pkqt">${esc(it.qty||"")}</span><input class="pkq" data-in="pkq" data-pq="${id}" value="${esc(it.qty||"")}" placeholder="${esc(L("मात्रा","Qty"))}" autocomplete="off" enterkeyhint="next" aria-label="${esc(L("मात्रा","Qty"))}"></div>`;
 }
 function pkVisible(){let v=packVisible();if(PKS.only)v=v.filter(x=>pkSel(x.it));return v}
 function renderMaster(){
