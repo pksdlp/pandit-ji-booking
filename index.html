@@ -591,6 +591,17 @@ html[data-ept="white"] #epHub .hd{border-radius:0}
 #packList .pkea button{background:none;border:0;padding:0;width:34px;height:36px;font-size:17px;cursor:pointer}
 @media(max-width:339px){.pkcolb{display:none}}
 </style>
+<style id="epHdCompact">
+#epHub .hd,#epProf .hd{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:0;align-items:center;align-content:center;text-align:left!important;padding:calc(8px + env(safe-area-inset-top)) 58px 8px 12px!important;border-radius:0!important;min-height:0}
+#epProf .hd{padding-right:12px!important}
+#epHub .hd .lg,#epProf .hd .lg{grid-column:1;grid-row:1 / span 2;width:52px!important;height:52px!important;margin:0!important;border-width:3px!important}
+#epHub .hd h1,#epProf .hd h1{grid-column:2;grid-row:1;font-size:18px!important;line-height:1.3;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#epHub .hd .sub,#epProf .hd .sub{grid-column:2;grid-row:2;font-size:12px!important;line-height:1.3;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#epHub .hd .sub:empty,#epProf .hd .sub:empty{display:none}
+#epHub .hd .sub:empty~*{}
+html[data-ept="white"] #epHub .hd,html[data-ept="white"] #epProf .hd{border-bottom-width:3px!important}
+#epHub [data-act="menu"]{top:calc(50% + env(safe-area-inset-top)/2 - 19px)!important;right:10px!important;width:38px!important;height:38px!important;font-size:24px!important}
+</style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
