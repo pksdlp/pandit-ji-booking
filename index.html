@@ -324,6 +324,21 @@ body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .savtotal small{display:block;color:var(--muted)}.savtotal b{font-size:30px;color:var(--ok)}
 .savhead{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:none;padding:2px 0;color:var(--text);font-size:18px;font-weight:800;cursor:pointer;text-align:left}
 .savlist{background:var(--soft);border-radius:10px;padding:2px 10px;margin-bottom:6px}
+/* सामान सूची: 2/3 कॉलम में मात्रा कटने की समस्या ठीक + 3 कॉलम + टैप पर पॉपअप */
+#pkWrap #packList.c2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}
+#pkWrap #packList.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px}
+#packList.c2 .irow.pkr,#packList.c3 .irow.pkr{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:7px;row-gap:3px;padding:8px;min-height:0;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+#packList.c3 .irow.pkr{padding:6px 5px;column-gap:5px}
+#packList.c2 .irow.pkr.on,#packList.c3 .irow.pkr.on{background:var(--okbg);border-color:var(--ok);box-shadow:none}
+#packList.c2 .pkc,#packList.c3 .pkc{grid-column:1;grid-row:1/3;align-self:center;width:24px;height:24px;margin:0;flex:none}
+#packList.c2 .pkn,#packList.c3 .pkn{grid-column:2;grid-row:1;min-width:0}
+#packList.c3 .pkn{font-size:13.5px}
+#packList.c2 .pkq,#packList.c3 .pkq,#packList.c2 .pke,#packList.c3 .pke{display:none}
+.pkqt{display:none}
+#packList.c2 .pkqt,#packList.c3 .pkqt{grid-column:2;grid-row:2;display:block;font-size:13px;font-weight:800;color:var(--ok);line-height:1.25;overflow-wrap:anywhere}
+#packList.c2 .pkqt:empty,#packList.c3 .pkqt:empty{display:none}
+.pkpop .pkpn{font-size:22px;font-weight:800;color:var(--p);overflow-wrap:anywhere}
+.pkpop .pkpq{font-size:18px;margin:8px 0 4px}.pkpop .pkps{font-size:15px;font-weight:700;margin:0 0 10px}
 </style>
 <style>
 #epHub{position:fixed;inset:0;z-index:99990;background:#000;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(96px + env(safe-area-inset-bottom));font-family:"Noto Sans Devanagari",system-ui,sans-serif}
@@ -556,76 +571,6 @@ html[data-ept="white"] #epHub .hd{border-radius:0}
 <style id="epNoBar">
 #epBar,#epHub .bar{display:none!important}
 #epHub{padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
-</style>
-<style id="pkCols">
-#pkWrap #packList{grid-auto-rows:max-content}
-#packList .pkqt{display:none}
-#pkWrap #packList.c2,#pkWrap #packList.c3{gap:6px;padding:6px}
-#pkWrap #packList.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-#pkWrap #packList.c2 .irow.pkr,#pkWrap #packList.c3 .irow.pkr{grid-template-columns:24px minmax(0,1fr);align-items:start;gap:2px 6px;padding:8px 6px;min-height:0;height:auto;overflow:visible;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
-#pkWrap #packList.c2 .irow.pkr.on,#pkWrap #packList.c3 .irow.pkr.on{background:var(--okbg);border-color:var(--ok)}
-#pkWrap #packList.c2 .pkq,#pkWrap #packList.c3 .pkq,#pkWrap #packList.c2 .pke,#pkWrap #packList.c3 .pke{display:none}
-#pkWrap #packList.c2 .pkqt,#pkWrap #packList.c3 .pkqt{display:block;grid-column:1/-1;font-weight:800;color:#7a0000;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
-#pkWrap #packList.c2 .pkqt:empty,#pkWrap #packList.c3 .pkqt:empty{display:none}
-#pkWrap #packList.c3 .pkn{font-size:13.5px}
-#pkWrap #packList.c3 .pkqt{font-size:12.5px}
-#pkWrap #packList.c3 .irow.pkr{grid-template-columns:22px minmax(0,1fr);padding:6px 4px}
-</style>
-<style id="pkOpts">
-#pkTools{position:relative}
-.pkt2{flex-wrap:wrap;overflow:visible;gap:6px}
-.pkt2 .chip{flex:1 1 auto;text-align:center;padding:8px 10px;font-size:13px}
-.pkt1 .pkmore{font-size:22px;font-weight:900;line-height:1;padding:0 12px}
-#pkMenu{display:none;position:absolute;right:0;top:46px;z-index:60;min-width:230px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.35);padding:6px 0}
-#pkMenu.open{display:block}
-#pkMenu button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:var(--text);font-size:15px;padding:12px 16px;text-align:left;cursor:pointer;font-family:inherit}
-#pkMenu button:active{background:var(--soft)}
-#pkMenu button.on{font-weight:800;color:var(--p)}
-#pkEditBar{display:none;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 0;padding:6px 10px;border-radius:10px;background:var(--okbg);font-size:13.5px;font-weight:700}
-#pkEditBar.on{display:flex}
-#pkEditBar .btn{margin:0;min-height:34px;padding:4px 12px;font-size:13.5px}
-#pkWrap #packList:not(.c2):not(.c3) .irow.pkr{grid-template-columns:26px minmax(0,1fr) minmax(92px,36%)}
-#pkWrap #packList.ed:not(.c2):not(.c3) .irow.pkr{grid-template-columns:26px minmax(0,1fr) minmax(80px,30%) auto}
-#packList .pkea{display:flex;gap:2px;align-items:center}
-#pkWrap #packList.c2 .pkea,#pkWrap #packList.c3 .pkea{grid-column:1/-1;justify-content:flex-end}
-#packList .pkea button{background:none;border:0;padding:0;width:34px;height:36px;font-size:17px;cursor:pointer}
-@media(max-width:339px){.pkcolb{display:none}}
-</style>
-<style id="epHdCompact">
-#epHub .hd,#epProf .hd{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:0;align-items:center;align-content:center;text-align:left!important;padding:calc(8px + env(safe-area-inset-top)) 58px 8px 12px!important;border-radius:0!important;min-height:0}
-#epProf .hd{padding-right:12px!important}
-#epHub .hd .lg,#epProf .hd .lg{grid-column:1;grid-row:1 / span 2;width:52px!important;height:52px!important;margin:0!important;border-width:3px!important}
-#epHub .hd h1,#epProf .hd h1{grid-column:2;grid-row:1;font-size:18px!important;line-height:1.3;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#epHub .hd .sub,#epProf .hd .sub{grid-column:2;grid-row:2;font-size:12px!important;line-height:1.3;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#epHub .hd .sub:empty,#epProf .hd .sub:empty{display:none}
-#epHub .hd .sub:empty~*{}
-html[data-ept="white"] #epHub .hd,html[data-ept="white"] #epProf .hd{border-bottom-width:3px!important}
-#epHub [data-act="menu"]{top:calc(50% + env(safe-area-inset-top)/2 - 19px)!important;right:10px!important;width:38px!important;height:38px!important;font-size:24px!important}
-</style>
-<style id="blocksCompact">
-.wa-ov{z-index:100000}
-.wa-menu{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:8px;padding:10px!important;width:min(300px,calc(100vw - 16px));min-width:0!important;max-height:82vh!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
-.wa-menu button{position:relative;flex-direction:column;justify-content:center;gap:4px!important;padding:10px 4px!important;min-height:76px;font-size:13px!important;line-height:1.2;text-align:center!important;background:var(--soft)!important;border:1px solid var(--line)!important;border-radius:12px}
-.wa-menu button span{width:auto!important;font-size:26px!important;line-height:1}
-.wa-menu b{position:absolute;top:4px;right:6px;margin-left:0!important}
-/* बुकिंग सूची: हर बुकिंग एक लाइन वाला ब्लॉक */
-#blist{padding:0 10px}
-#app #blist .li.bkc,#app .custbks .li.bkc{margin:7px 0;padding:8px 10px;border-radius:14px}
-.custbks{margin:0 0 6px;padding:0 0 2px 6px}
-/* ग्राहक सूची: हर ग्राहक एक लाइन वाला ब्लॉक */
-#app #clist .li{margin:7px 0;padding:10px 10px 10px 66px;min-height:64px;border-radius:14px}
-/* फोटो वाली थीम: क्रीम + सुनहरा दोहरा बॉर्डर + गहरा लाल */
-html[data-ept="white"] .wa-menu{background:#fffaf0;border:3px solid #e8b43c;box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4.5px #f0d28a,0 6px 24px rgba(139,0,0,.35)}
-html[data-ept="white"] .wa-menu button{background:linear-gradient(180deg,#fffaf0,#fdeec9)!important;border:2px solid #e8b43c!important;color:#8b0000!important;font-weight:800}
-html[data-ept="white"] #app #blist .li.bkc,html[data-ept="white"] #app .custbks .li.bkc,html[data-ept="white"] #app #clist .li{background:linear-gradient(180deg,#fffaf0,#fdeec9);border:3px solid #e8b43c;box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4.5px #f0d28a,0 3px 8px rgba(139,0,0,.12)}
-html[data-ept="white"] #app #blist .li.bkc.bk-done,html[data-ept="white"] #app .custbks .li.bkc.bk-done{background:linear-gradient(180deg,#fff3f3,#fcd9d9);border-color:#c40000;box-shadow:inset 0 0 0 3px #fff3f3,inset 0 0 0 4.5px #f3b0b0,0 3px 8px rgba(139,0,0,.12)}
-html[data-ept="white"] #app #blist .li.bkc.bk-x,html[data-ept="white"] #app .custbks .li.bkc.bk-x{background:#111;border-color:#e8b43c;box-shadow:inset 0 0 0 3px #111,inset 0 0 0 4.5px #6b5520}
-html[data-ept="white"] #blist .bkc-name,html[data-ept="white"] .custbks .bkc-name{color:#8b0000}
-html[data-ept="white"] #blist .bkc-cat,html[data-ept="white"] .custbks .bkc-cat{color:#2b1208}
-html[data-ept="white"] #blist .bk-x .bkc-name,html[data-ept="white"] .custbks .bk-x .bkc-name{color:#fff4d6}
-html[data-ept="white"] #blist .bk-x .bkc-cat,html[data-ept="white"] .custbks .bk-x .bkc-cat{color:#e5d3a0}
-html[data-ept="white"] #blist .bkc-when,html[data-ept="white"] .custbks .bkc-when{background:#fdeec9;color:#8b0000;border:1px solid #e8b43c}
-html[data-ept="white"] #app #clist .li .top strong{color:#8b0000;background:transparent;padding:0}
 </style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1943,24 +1888,19 @@ ACT.itemhist=t=>{
 
 /* ----- सामान सूची (पुराना फीचर: टिक, मात्रा, एक साथ जोड़ना, PDF + WhatsApp शेयर) ----- */
 const packItems=()=>rows("inventory").sort((a,b)=>(a.ord||0)-(b.ord||0));
-var PKS={only:false,edit:false,fq:null,cols:(function(){try{var v=+localStorage.getItem("pk_cols");if(v>=1&&v<=3)return v;var o=localStorage.getItem("pk_c2");return o===null?(window.innerWidth>=700?2:1):(o==="1"?2:1)}catch(e){return 1}})()};
+var PKS={only:false,fq:null,cols:(function(){try{var v=localStorage.getItem("pk_cols");if(v==="1"||v==="2"||v==="3")return +v;var o=localStorage.getItem("pk_c2");if(o!==null)return o==="1"?2:1}catch(e){}return window.innerWidth>=700?2:1})()};
 const PK_UNITS=[["किलो","kg"],["ग्राम","g"],["लीटर","L"],["पीस","pcs"]];
-function packBodyHtml(){PKS.edit=false;return `<div id="pkWrap">
+function packBodyHtml(){return `<div id="pkWrap">
  <div id="pkTop"><span class="pks">✔ <b id="pkBS">0</b> / <b id="pkTotal">0</b> &nbsp;✍ <b id="pkBQ">0</b></span><button type="button" class="btn sec" data-act="pksave" aria-label="save">💾</button><button type="button" class="btn wa" data-act="packpdf">📤 PDF / WhatsApp</button></div>
  <div id="pkTools">
-  <div class="pkt1"><input id="pkSearch" data-in="pksearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔎 ${L("सामान खोजें...","Search items...")}"><button type="button" class="btn sm ghost" data-act="pkclrsearch" aria-label="clear">✕</button><button type="button" class="btn sm ghost pkmore" data-act="pkmenu" aria-label="menu">⋮</button></div>
+  <div class="pkt1"><input id="pkSearch" data-in="pksearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔎 ${L("सामान खोजें...","Search items...")}"><button type="button" class="btn sm ghost" data-act="pkclrsearch" aria-label="clear">✕</button></div>
   <div class="pkt2">
-   <button type="button" class="chip" id="pkMarkBtn" data-act="packall" data-v="1">☑ ${L("मार्क करें","Mark")}</button>
-   <button type="button" class="chip" data-act="pkqclr">🔢 ${L("मात्रा साफ करें","Clear qty")}</button>
-   <button type="button" class="chip" data-act="packnew">🧹 ${L("सूची क्लियर करें","Clear list")}</button>
-   <button type="button" class="chip pkcolb ${PKS.cols===2?"on":""}" id="pkCol2" data-act="pkcols" data-n="2">▥ 2 ${L("कॉलम","columns")}</button>
-   <button type="button" class="chip pkcolb ${PKS.cols===3?"on":""}" id="pkCol3" data-act="pkcols" data-n="3">▥ 3 ${L("कॉलम","columns")}</button>
-  </div>
-  <div id="pkEditBar"><span>✏️ ${L("एडिट मोड चालू — सामान के आगे ✏️ / 🗑️ दबाएँ","Edit mode — use ✏️ / 🗑️ on an item")}</span><button type="button" class="btn sm" data-act="pkedit">✔ ${L("पूरा","Done")}</button></div>
-  <div id="pkMenu">
-   <button type="button" id="pkEditBtn" data-act="pkedit"><span>✏️</span> ${L("सामान सूची एडिट करें","Edit items list")}</button>
-   <button type="button" data-act="packdel"><span>🗑️</span> ${L("सामान डिलीट करें (चुने हुए)","Delete items (selected)")}</button>
-   <button type="button" id="pkOnlyBtn" class="${PKS.only?"on":""}" data-act="pkonly"><span>✔</span> ${L("केवल चुने हुए दिखाएँ","Show selected only")}</button>
+   <button type="button" class="chip" data-act="packall" data-v="1">☑ ${L("सभी चुनें","Select all")}</button>
+   <button type="button" class="chip" data-act="packall" data-v="0">☐ ${L("सभी हटाएँ","Clear all")}</button>
+   <button type="button" class="chip ${PKS.only?"on":""}" id="pkOnlyBtn" data-act="pkonly">✔ ${L("केवल चुने हुए","Selected only")}</button>
+   <button type="button" class="chip ${PKS.cols>1?"on":""}" id="pkColBtn" data-act="pkcols">▥ ${PKS.cols} ${L("कॉलम","col")}</button>
+   <button type="button" class="chip" data-act="packnew">🧹 ${L("नई सूची","New list")}</button>
+   <button type="button" class="chip" data-act="packdel">🗑️ ${L("चुने हुए मिटाएँ","Delete selected")}</button>
   </div>
  </div>
  
@@ -1976,24 +1916,22 @@ const pkSel=it=>it.selected!==false;
 const pkRow=id=>{const b=el("packList");return b?[...b.children].find(r=>r.dataset&&r.dataset.id===String(id)):null};
 function pkRowHtml(it){
  const on=pkSel(it),id=esc(it.id);
- return `<div class="irow pkr${on?" on":""}" data-act="pkrow" data-id="${id}" data-rid="${id}"><input type="checkbox" class="pkc" ${on?"checked":""} data-ch="packchk" data-id="${id}" aria-label="${esc(it.name)}"><span class="pkn">${esc(it.name)}</span><span class="pkqt">${esc(it.qty||"")}</span><input class="pkq" data-in="pkq" data-pq="${id}" value="${esc(it.qty||"")}" placeholder="${esc(L("मात्रा","Qty"))}" autocomplete="off" enterkeyhint="next" aria-label="${esc(L("मात्रा","Qty"))}">${PKS.edit?`<span class="pkea"><button type="button" data-act="packedit" data-id="${id}" aria-label="edit">✏️</button><button type="button" data-act="packrm" data-id="${id}" aria-label="delete">🗑️</button></span>`:""}</div>`;
+ return `<div class="irow pkr${on?" on":""}" data-act="pkrow" data-id="${id}" data-rid="${id}"><input type="checkbox" class="pkc" ${on?"checked":""} data-ch="packchk" data-id="${id}" aria-label="${esc(it.name)}"><span class="pkn">${esc(it.name)}</span><span class="pkqt">${esc(it.qty||"")}</span><input class="pkq" data-in="pkq" data-pq="${id}" value="${esc(it.qty||"")}" placeholder="${esc(L("मात्रा","Qty"))}" autocomplete="off" enterkeyhint="next" aria-label="${esc(L("मात्रा","Qty"))}"><button type="button" class="pke" data-act="packedit" data-id="${id}" aria-label="edit">✏️</button></div>`;
 }
 function pkVisible(){let v=packVisible();if(PKS.only)v=v.filter(x=>pkSel(x.it));return v}
 function renderMaster(){
  const box=el("packList");if(!box)return;
  const st=box.scrollTop,vis=pkVisible(),all=packItems().length;
- const nc=window.innerWidth>=340?PKS.cols:1;box.classList.toggle("c2",nc===2);box.classList.toggle("c3",nc===3);box.classList.toggle("ed",!!PKS.edit);pkColSync();
+ {const w=window.innerWidth;let n=PKS.cols;if(n===3&&w<360)n=2;if(n>=2&&w<340)n=1;box.classList.toggle("c2",n===2);box.classList.toggle("c3",n===3)}
  box.innerHTML=vis.length?vis.map(x=>pkRowHtml(x.it)).join(""):`<p class="small muted" style="padding:14px;margin:0;grid-column:1/-1">${all?(PKS.only&&!(el("pkSearch")&&el("pkSearch").value.trim())?L("अभी कोई सामान चुना नहीं है।","No item selected yet."):L("कोई सामान नहीं मिला।","No items match.")):L("कोई सामान नहीं है। नीचे 'कई सामान एक साथ जोड़ें' से या ऊपर ➕ नया सामान से जोड़ें।","No items yet. Add them below or with ➕ New item above.")}</p>`;
  box.scrollTop=st;pkStats();pkFit();
 }
-function pkColSync(){[2,3].forEach(n=>{const b=el("pkCol"+n);if(b)b.classList.toggle("on",PKS.cols===n)})}
 function pkStats(){
  const all=packItems(),sel=all.filter(pkSel),qn=sel.filter(i=>String(i.qty||"").trim()).length;
  const set=(id,v)=>{const n=el(id);if(n)n.textContent=v};
  set("pkSel",sel.length);set("pkTotal",all.length);set("pkBS",sel.length);set("pkBQ",qn);
  const q=(el("pkSearch")?el("pkSearch").value:"").trim();
  set("pkShown",(q||PKS.only)?pkVisible().length+" "+L("दिख रहे","shown"):"");
- const mb=el("pkMarkBtn");if(mb){const pv=packVisible(),on=pv.length>0&&pv.every(x=>pkSel(x.it));mb.dataset.v=on?"0":"1";mb.textContent=on?"☐ "+L("अनमार्क करें","Unmark"):"☑ "+L("मार्क करें","Mark")}
 }
 function pkFit(){
  const box=el("packList"),bar=el("pkBar");if(!box||!bar)return;
@@ -2133,8 +2071,21 @@ function pkSet(id,v){
 ACT.pkrow=(t,e)=>{
  if(e&&e.target&&e.target.closest&&e.target.closest("input,button"))return;
  if(Date.now()-(window.__pkDrag||0)<500)return;
- if(PKS.edit){ACT.packedit(t);return}
- const it=getR("inventory",t.dataset.id);if(it)pkSet(t.dataset.id,!pkSel(it));
+ const it=getR("inventory",t.dataset.id);if(!it)return;
+ pkPopup(t.dataset.id);
+};
+function pkPopup(id){
+ const it=getR("inventory",id);if(!it)return;
+ const on=pkSel(it),q=String(it.qty||"").trim();
+ openModal("📦 "+L("सामान","Item"),`<div class="pkpop"><div class="pkpn">${esc(it.name)}</div><div class="pkpq">${L("मात्रा","Quantity")}: ${q?`<b>${esc(q)}</b>`:`<span class="muted">${L("अभी नहीं डाली","not set")}</span>`}</div><div class="pkps" id="pkpSt">${on?"✔ "+L("सूची में चुना हुआ","Selected"):"☐ "+L("चुना नहीं गया","Not selected")}</div><button type="button" class="btn orange" data-act="pkpopedit" data-id="${esc(id)}">✏️ ${L("सामान / मात्रा एडिट करें","Edit item / quantity")}</button><button type="button" class="btn" id="pkpTog" data-act="pkpoptog" data-id="${esc(id)}">${on?"☐ "+L("चुना हुआ हटाएँ","Unselect"):"☑ "+L("सूची में चुनें","Select")}</button><button type="button" class="btn sec" data-act="mclose">${L("बंद करें","Close")}</button></div>`);
+}
+ACT.pkpopedit=t=>{closeAllModals();ACT.packedit(t)};
+ACT.pkpoptog=t=>{
+ const it=getR("inventory",t.dataset.id);if(!it)return;
+ const v=!pkSel(it);pkSet(t.dataset.id,v);
+ const s=el("pkpSt"),b=el("pkpTog");
+ if(s)s.textContent=v?"✔ "+L("सूची में चुना हुआ","Selected"):"☐ "+L("चुना नहीं गया","Not selected");
+ if(b)b.textContent=v?"☐ "+L("चुना हुआ हटाएँ","Unselect"):"☑ "+L("सूची में चुनें","Select");
 };
 INP.pkq=t=>{
  const it=getR("inventory",t.dataset.pq);if(!it)return;
@@ -2155,11 +2106,7 @@ ACT.pksave=()=>{
  toast(L("✅ सूची सेव हो गई — ","✅ List saved — ")+n+" "+L("सामान","items"),"ok");
 };
 ACT.pkonly=()=>{PKS.only=!PKS.only;const b=el("pkOnlyBtn");if(b)b.classList.toggle("on",PKS.only);renderMaster();const x=el("packList");if(x)x.scrollTop=0};
-ACT.pkcols=t=>{const n=+t.dataset.n||2;PKS.cols=PKS.cols===n?1:n;try{localStorage.setItem("pk_cols",PKS.cols)}catch(e){}renderMaster()};
-ACT.pkmenu=()=>{const m=el("pkMenu");if(m)m.classList.toggle("open")};
-ACT.pkedit=()=>{PKS.edit=!PKS.edit;const b=el("pkEditBtn");if(b)b.classList.toggle("on",PKS.edit);const bar=el("pkEditBar");if(bar)bar.classList.toggle("on",PKS.edit);renderMaster()};
-ACT.pkqclr=()=>{pkFlushAll();const l=packVisible().filter(x=>String(x.it.qty||"").trim());if(!l.length){toast(L("कोई मात्रा भरी नहीं है।","No quantity is filled."),"err");return}if(!confirm(L("सभी सामान की मात्रा साफ़ हो? (सामान चुने हुए ही रहेंगे)","Clear all quantities? (picks stay)")))return;l.forEach(x=>{x.it.qty="";put("inventory",x.it)});renderPack()};
-document.addEventListener("click",e=>{const m=el("pkMenu");if(!m||!m.classList.contains("open"))return;if(e.target.closest("[data-act=pkmenu]"))return;m.classList.remove("open")});
+ACT.pkcols=()=>{PKS.cols=PKS.cols%3+1;try{localStorage.setItem("pk_cols",String(PKS.cols))}catch(e){}const b=el("pkColBtn");if(b){b.classList.toggle("on",PKS.cols>1);b.textContent="▥ "+PKS.cols+" "+L("कॉलम","col")}renderMaster()};
 ACT.pkclrsearch=()=>{const i=el("pkSearch");if(!i)return;i.value="";renderMaster();i.focus()};
 /* यूनिट बटन: मात्रा की लाइन में फोकस हो तो किलो/ग्राम/लीटर... जोड़ें */
 function pkUnit(u){
@@ -2222,18 +2169,10 @@ ACT.packdel=()=>{
 };
 ACT.packedit=t=>{
  const it=getR("inventory",t.dataset.id);if(!it)return;
- openModal(L("✏️ सामान एडिट करें","✏️ Edit item"),`<form data-form="packedit"><input type="hidden" name="id" value="${esc(it.id)}">${fld(L("सामान का नाम *","Item name *"),inp("name",it.name,"required"))}${fld(L("मात्रा / क्वांटिटी","Quantity"),inp("qty",it.qty||"",`id="pkEdQty" autocomplete="off" placeholder="${esc(L("जैसे: 20 किलो","e.g. 20 kg"))}"`))}
- <div class="chips" style="margin-top:8px;flex-wrap:wrap">${PK_UNITS.map(u=>`<button type="button" class="chip" data-act="pkedunit" data-u="${esc(L(u[0],u[1]))}">${esc(L(u[0],u[1]))}</button>`).join("")}</div>
- <div class="sw"><span>${L("सूची / PDF में शामिल करें","Include in list / PDF")}</span><input type="checkbox" name="sel" value="1" ${pkSel(it)?"checked":""}></div>
- <button class="btn" type="submit">${L("सेव करें","Save")}</button><button type="button" class="btn sec" data-act="mclose">${L("रद्द करें","Cancel")}</button><button type="button" class="btn danger" data-act="packrm" data-id="${esc(it.id)}">🗑️ ${L("सामान हटाएँ","Delete item")}</button></form>`,{sticky:true});
-};
-ACT.pkedunit=t=>{
- const i=el("pkEdQty");if(!i)return;const u=t.dataset.u,v=i.value,m=/^\s*[0-9०-९]+(?:[.,\/][0-9०-९]+)*/.exec(v);
- let nv,c;if(m){nv=m[0].trim()+" "+u;c=nv.length}else if(v.trim()){nv=v.trim()+" "+u;c=nv.length}else{nv=" "+u;c=0}
- i.value=nv;i.focus();try{i.setSelectionRange(c,c)}catch(e){}
+ openModal(L("✏️ सामान एडिट करें","✏️ Edit item"),`<form data-form="packedit"><input type="hidden" name="id" value="${esc(it.id)}">${fld(L("सामान का नाम *","Item name *"),inp("name",it.name,"required"))}${fld(L("मात्रा / क्वांटिटी","Quantity"),inp("qty",it.qty||""))}<button class="btn" type="submit">${L("सेव करें","Save")}</button><button type="button" class="btn sec" data-act="mclose">${L("रद्द करें","Cancel")}</button><button type="button" class="btn danger" data-act="packrm" data-id="${esc(it.id)}">🗑️ ${L("सामान हटाएँ","Delete item")}</button></form>`,{sticky:true});
 };
 ACT.packrm=t=>{if(!confirm(L("इस सामान को रीसायकल बिन में भेजें?","Move this item to Recycle bin?")))return;softDel("inventory",t.dataset.id);closeAllModals();renderPack()};
-FORMS.packedit=f=>{const d=fd(f),it=getR("inventory",d.id);if(!it||!d.name)return false;const oq=it.qty||"";it.name=d.name;it.qty=d.qty;if(it.qty!==oq&&it.qty)it.selected=true;if(d.sel)it.selected=true;else if(!(it.qty!==oq&&it.qty))it.selected=false;put("inventory",it);setTimeout(renderPack,0)};
+FORMS.packedit=f=>{const d=fd(f),it=getR("inventory",d.id);if(!it||!d.name)return false;const oq=it.qty||"";it.name=d.name;it.qty=d.qty;if(it.qty!==oq)it.selected=!!it.qty;put("inventory",it);setTimeout(renderPack,0)};
 function parseBulk(txt){
  const seen=new Set(DB.inventory.filter(i=>i.bid===ACTIVE&&!i.del).map(i=>String(i.name||"").trim().toLowerCase())),out=[];let dup=0;
  String(txt||"").split(/[,\n，、;]+/).forEach(raw=>{
@@ -3169,6 +3108,214 @@ document.addEventListener("visibilitychange",()=>{
  hid=0;
 });
 sync();
+})();
+</script>
+<script id="evStore">
+/* ===== 🛡️ Event Pro — Offline-first डेटा सुरक्षा =====
+   IndexedDB दूसरी कॉपी • checksum • अपने-आप रिकवरी • ऑटो-बैकअप • सेव की पुष्टि • सिंक टकराव की कॉपी */
+(function(){
+"use strict";
+if(typeof DB==="undefined"||typeof flushLocal!=="function"||typeof loadAll!=="function")return;
+const IDBN="wm2_idb",KV="kv",SUM_KEY="wm2_sum",AT_KEY="wm2_savedat",AUTO_KEY="wm2_autobk_day",CONF_KEY="wm2_conflicts";
+let idb=null,idbOK=false,SNAP=null,RECOVERED="",LAST=null,BKLIST=[],PERSISTED=null,lastErr="";
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return(h>>>0).toString(16)+":"+s.length};
+const iso=()=>new Date().toISOString();
+
+/* ---------- IndexedDB ---------- */
+function openIdb(){return new Promise(res=>{try{const r=indexedDB.open(IDBN,1);r.onupgradeneeded=()=>r.result.createObjectStore(KV);r.onsuccess=()=>{idb=r.result;idb.onclose=()=>{idbOK=false};idbOK=true;res(true)};r.onerror=r.onblocked=()=>res(false)}catch(e){res(false)}})}
+const tx=(mode,fn)=>new Promise((res,rej)=>{
+ if(!idb)return rej(new Error("noidb"));
+ let t,out;try{t=idb.transaction(KV,mode);out=fn(t.objectStore(KV))}catch(e){return rej(e)}
+ t.oncomplete=()=>res(out&&"result" in out?out.result:undefined);t.onerror=t.onabort=()=>rej(t.error||new Error("idb"));
+});
+const idbGet=k=>tx("readonly",s=>s.get(k)),idbPut=(k,v)=>tx("readwrite",s=>{s.put(v,k)}),idbDel=k=>tx("readwrite",s=>{s.delete(k)}),idbKeys=()=>tx("readonly",s=>s.getAllKeys());
+
+/* ---------- सेव: localStorage + IndexedDB दोनों ---------- */
+window.flushLocal=function(){
+ clearTimeout(saveT);saveT=null;
+ const json=JSON.stringify({v:2,data:DB}),qj=JSON.stringify(Q),at=iso();
+ let ls=true;
+ try{localStorage.setItem(DB_KEY,json);localStorage.setItem(Q_KEY,qj);localStorage.setItem(SUM_KEY,fnv(json));localStorage.setItem(AT_KEY,at)}catch(e){ls=false}
+ const p=idbOK?idbPut("snap",{at,sum:fnv(json),json,q:qj,active:ACTIVE}).then(()=>true).catch(e=>{lastErr=String(e&&e.message||e);return false}):Promise.resolve(false);
+ LAST={ls,p,at};
+ if(!ls)p.then(ok=>{if(!ok)toastRaw(L("⚠ मोबाइल की मेमोरी भर गई है — डेटा सेव नहीं हो पाया। तुरंत बैकअप डाउनलोड करें।","⚠ Storage is full — data could not be saved. Download a backup now."),"err")});
+ return LAST;
+};
+window.addEventListener("pagehide",()=>{try{flushLocal()}catch(e){}});
+window.addEventListener("beforeunload",()=>{try{if(saveT)flushLocal()}catch(e){}});
+
+/* सफल-सेव का संदेश तभी, जब डेटा सच में लिखा जा चुका हो */
+const toastRaw=window.toast;
+window.toast=function(msg,type,action){
+ if(type!=="ok"||!saveT){return toastRaw(msg,type,action)}
+ const r=flushLocal();
+ r.p.then(ok=>{
+  let lsok=false;
+  if(r.ls){try{lsok=localStorage.getItem(AT_KEY)===r.at}catch(e){}}
+  if(lsok||ok)toastRaw(msg,type,action);
+  else toastRaw(L("⚠ डेटा सेव होने की पुष्टि नहीं हुई। बैकअप डाउनलोड कर लें।","⚠ Could not confirm the data was saved. Please download a backup."),"err");
+ });
+};
+
+/* ---------- लोड पर जाँच और रिकवरी ---------- */
+function lsState(){
+ const raw=localStorage.getItem(DB_KEY);if(!raw)return{ok:false,why:"missing",at:""};
+ let okp=false;try{const o=JSON.parse(raw);okp=!!(o&&o.data&&typeof o.data==="object")}catch(e){}
+ const sum=localStorage.getItem(SUM_KEY),sumok=!sum||sum===fnv(raw);
+ return{ok:okp&&sumok,why:okp?(sumok?"":"checksum"):"parse",at:localStorage.getItem(AT_KEY)||""};
+}
+function recover(){
+ const s=SNAP;if(!s||!s.json||fnv(s.json)!==s.sum)return;
+ const st=lsState();
+ if(!st.ok||(st.at&&s.at>st.at)){
+  try{
+   localStorage.setItem(DB_KEY,s.json);localStorage.setItem(Q_KEY,s.q||"{}");localStorage.setItem(SUM_KEY,s.sum);localStorage.setItem(AT_KEY,s.at);
+   if(s.active)localStorage.setItem(ACT_KEY,s.active);
+   RECOVERED=st.ok?"newer":(st.why||"bad");
+  }catch(e){console.error(e)}
+ }
+}
+const loadOrig=window.loadAll;
+window.loadAll=function(){
+ try{recover()}catch(e){console.error(e)}
+ loadOrig.apply(this,arguments);
+ try{flushLocal()}catch(e){}
+ if(RECOVERED)setTimeout(()=>toastRaw(L("🛡️ फोन के मुख्य डेटा में गड़बड़ी मिली थी — सुरक्षित Local Database से सारा डेटा वापस लाया गया।","🛡️ Main storage was damaged — all data was restored from the safe local database."),"ok"),1200);
+};
+
+/* ---------- बूट से पहले IndexedDB पढ़ना ---------- */
+const bootOrig=window.boot;
+const ready=openIdb().then(async ok=>{if(ok){try{SNAP=await idbGet("snap")}catch(e){}}});
+if(typeof bootOrig==="function"&&document.readyState==="loading"){
+ document.removeEventListener("DOMContentLoaded",bootOrig);
+ document.addEventListener("DOMContentLoaded",()=>{ready.then(()=>bootOrig(),()=>bootOrig()).then(afterBoot)});
+}else ready.then(afterBoot);
+function afterBoot(){
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(v=>{PERSISTED=v}).catch(()=>{})}catch(e){}
+ autoBackup(false).then(listBackups);
+ setInterval(()=>{autoBackup(false)},30*60*1000);
+ setInterval(paintPend,2000);paintPend();
+}
+
+/* ---------- ऑटो-बैकअप (रोज़ एक, आखिरी 10) ---------- */
+async function pruneKeys(prefix,keep){
+ const ks=(await idbKeys()).filter(k=>String(k).startsWith(prefix)).sort();
+ for(const k of ks.slice(0,Math.max(0,ks.length-keep)))await idbDel(k);
+}
+async function autoBackup(force){
+ if(!idbOK)return false;
+ try{
+  const day=iso().slice(0,10);
+  if(!force&&localStorage.getItem(AUTO_KEY)===day)return false;
+  const r=flushLocal();await r.p;
+  const json=JSON.stringify({v:2,data:DB});
+  await idbPut("bk:"+iso(),{at:iso(),sum:fnv(json),json,active:ACTIVE,manual:!!force});
+  localStorage.setItem(AUTO_KEY,day);
+  await pruneKeys("bk:",10);
+  return true;
+ }catch(e){lastErr=String(e&&e.message||e);return false}
+}
+async function listBackups(){
+ if(!idbOK)return[];
+ try{
+  const ks=(await idbKeys()).filter(k=>/^(bk|pre):/.test(String(k))).sort().reverse(),out=[];
+  for(const k of ks){const v=await idbGet(k);if(v)out.push({k,at:v.at,manual:v.manual,pre:String(k).startsWith("pre:"),n:(()=>{try{const d=JSON.parse(v.json).data;return(d.bookings||[]).filter(b=>!b.del).length}catch(e){return"?"}})()})}
+  BKLIST=out;
+  const box=document.getElementById("evSafeBody");if(box)box.innerHTML=safeBody();
+  return out;
+ }catch(e){return[]}
+}
+const saveUndoOrig=window.saveUndo;
+if(typeof saveUndoOrig==="function")window.saveUndo=function(){
+ try{const json=JSON.stringify({v:2,data:DB});if(idbOK)idbPut("pre:"+iso(),{at:iso(),sum:fnv(json),json,active:ACTIVE}).then(()=>pruneKeys("pre:",5)).catch(()=>{})}catch(e){}
+ return saveUndoOrig.apply(this,arguments);
+};
+
+/* ---------- सिंक टकराव: दूसरे डिवाइस की कॉपी बचाकर रखना ---------- */
+const getConf=()=>{try{return JSON.parse(localStorage.getItem(CONF_KEY)||"[]")}catch(e){return[]}};
+const setConf=a=>{try{localStorage.setItem(CONF_KEY,JSON.stringify(a.slice(-30)))}catch(e){}};
+const arOrig=window.applyRemote;
+if(typeof arOrig==="function")window.applyRemote=function(c,r){
+ try{
+  const id=String(r&&r.id),cur=getR(c,id);
+  if(cur&&Q[c+"/"+id]&&recTs(r)>recTs(cur)){
+   const strip=x=>{const y=Object.assign({},x);delete y.updatedAt;delete y.logo;return JSON.stringify(y)};
+   if(strip(r)!==strip(cur)){
+    const a=getConf().filter(x=>!(x.c===c&&x.rid===id));
+    a.push({c,rid:id,at:iso(),label:String(cur.name||cur.title||cur.no||id).slice(0,40),remote:JSON.parse(JSON.stringify(r))});
+    setConf(a);if(typeof paintSync==="function")setTimeout(paintSync,0);
+   }
+  }
+ }catch(e){console.error(e)}
+ return arOrig.apply(this,arguments);
+};
+
+/* ---------- Pending Sync की गोली ---------- */
+function paintPend(){
+ let p=document.getElementById("evPend");
+ const n=Object.keys(Q).length,cf=getConf().length;
+ if(!n&&!cf){if(p)p.remove();return}
+ if(!p){p=document.createElement("div");p.id="evPend";p.setAttribute("data-act","go");p.setAttribute("data-id","settings");document.body.appendChild(p)}
+ p.textContent=(n?"⏳ "+n+" "+L("सिंक बाकी","pending"):"")+(cf?(n?" • ":"")+"⚠ "+cf+" "+L("टकराव","conflict"):"");
+}
+const pOrig=window.paintSync;
+if(typeof pOrig==="function")window.paintSync=function(){const r=pOrig.apply(this,arguments);try{paintPend()}catch(e){}return r};
+
+/* ---------- सेटिंग्स में 'सुरक्षा' कार्ड ---------- */
+const fmtAt=a=>{try{return new Date(a).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return a}};
+function safeBody(){
+ const n=Object.keys(Q).length,cf=getConf();
+ const st=L("Local Database: ","Local database: ")+(idbOK?"IndexedDB ✅":"⚠ "+L("सिर्फ़ फोन-स्टोरेज","phone storage only"))+(PERSISTED===true?" • "+L("स्थायी स्टोरेज ✅","persistent ✅"):"");
+ const last=LAST&&LAST.at?L("आखिरी सेव: ","Last saved: ")+fmtAt(LAST.at):"";
+ return `<div class="small muted pre">${esc(st)}\n${esc(L("भेजा जाना बाकी (Pending Sync): ","Pending sync: ")+n)}${last?"\n"+esc(last):""}${lastErr?"\n⚠ "+esc(lastErr):""}</div>
+ <button class="btn" data-act="evbk">🛡️ ${L("अभी बैकअप बनाएँ (ऐप के अंदर)","Back up now (inside app)")}</button>
+ ${cf.length?`<h4 style="margin:10px 0 4px">⚠ ${L("सिंक टकराव — दूसरे डिवाइस की कॉपी","Sync conflicts — other device's copy")}</h4>${cf.map((x,i)=>`<div class="li"><div class="top"><strong>${esc(x.label)}</strong><span class="small muted">${esc(x.c)} • ${esc(fmtAt(x.at))}</span></div><div class="small muted">${L("आपका बदलाव रखा गया है। चाहें तो दूसरे डिवाइस वाला वर्शन लगाएँ।","Your edit was kept. You can apply the other device's version instead.")}</div><div style="display:flex;gap:6px;margin-top:6px"><button class="btn sm" data-act="evconf" data-i="${i}" data-v="theirs">${L("दूसरे वाला लगाएँ","Use theirs")}</button><button class="btn sm sec" data-act="evconf" data-i="${i}" data-v="mine">${L("मेरा ही रखें","Keep mine")}</button></div></div>`).join("")}`:""}
+ <h4 style="margin:10px 0 4px">🗄️ ${L("सुरक्षित बैकअप (फोन के अंदर)","Safe backups (on this phone)")}</h4>
+ ${BKLIST.length?BKLIST.map(b=>`<div class="kv"><span>${b.pre?"↩ "+L("Restore से पहले","Before restore"):b.manual?"✋ "+L("मैनुअल","Manual"):"🕑 "+L("ऑटो","Auto")} • ${esc(fmtAt(b.at))} • ${esc(b.n)} ${L("बुकिंग","bookings")}</span><button class="btn sm sec" data-act="evrestore" data-k="${esc(b.k)}">${L("वापस लाएँ","Restore")}</button></div>`).join(""):`<div class="small muted">${L("अभी कोई बैकअप नहीं — ऑटो-बैकअप रोज़ एक बनता है।","No backups yet — one is made automatically each day.")}</div>`}`;
+}
+window.evSafetyHtml=()=>`<details class="sec" id="evSafe"><summary>🛡️ ${L("डेटा सुरक्षा और ऑटो-बैकअप","Data safety & auto-backup")}</summary><div id="evSafeBody">${safeBody()}</div></details>`;
+const vsOrig=VIEWS.settings;
+VIEWS.settings=function(){
+ let h=vsOrig.apply(this,arguments);const mark="<details class=\"sec\" ><summary>🗂️";
+ const i=h.indexOf(mark);h=i>=0?h.slice(0,i)+evSafetyHtml()+h.slice(i):h+evSafetyHtml();
+ setTimeout(listBackups,0);return h;
+};
+ACT.evbk=async()=>{
+ const ok=await autoBackup(true);await listBackups();
+ toastRaw(ok?L("✅ बैकअप फोन में सुरक्षित हो गया।","✅ Backup saved on this phone."):L("बैकअप नहीं बन पाया।","Backup failed."),ok?"ok":"err");
+};
+ACT.evrestore=async t=>{
+ if(!confirm(L("इस बैकअप जैसा पूरा डेटा कर दें? अभी का बाकी डेटा रीसायकल बिन में जाएगा, और पहले अपने-आप सुरक्षा-बैकअप बन जाएगा।","Make everything exactly like this backup? Current extras go to Recycle bin, and a safety backup is made first.")))return;
+ try{
+  const v=await idbGet(t.dataset.k);if(!v||fnv(v.json)!==v.sum){toastRaw(L("यह बैकअप खराब मिला।","This backup is damaged."),"err");return}
+  const d=JSON.parse(v.json).data,snap=emptyDB();COLS.forEach(c=>{snap[c]=Array.isArray(d[c])?d[c]:[]});
+  saveUndo();applyRestore({kind:"new",db:snap,skipped:0},"replace");
+  const m=getR("businesses",ACTIVE);if(!m||m.del)ensureBusiness();
+  refresh();toastRaw(L("बैकअप से डेटा वापस आ गया।","Data restored from backup."),"ok");
+ }catch(e){console.error(e);toastRaw("⚠ "+e.message,"err")}
+};
+ACT.evconf=t=>{
+ const a=getConf(),x=a[+t.dataset.i];if(!x)return;
+ if(t.dataset.v==="theirs"){put(x.c,Object.assign({},x.remote))}
+ a.splice(+t.dataset.i,1);setConf(a);persist(true);refresh();paintPend();
+};
+
+/* ---------- स्मार्ट डैशबोर्ड: आज का खर्च, वास्तविक लाभ, Pending कार्य, जरूरी रिमाइंडर ---------- */
+const vdOrig=VIEWS.dash;
+if(typeof vdOrig==="function")VIEWS.dash=function(){
+ let h=vdOrig.apply(this,arguments);
+ try{
+  const t=todayStr(),all=calc("",""),td=calc(t,t),rem=reminderList().length;
+  const open=rows("bookings").filter(b=>b.status!=="रद्द"&&b.status!=="काम पूरा"&&(b.endDate||b.date)<=t).length+rows("reminders").filter(r=>!r.done).length;
+  const x=`<div class="grid g4">${kpi("🧾",L("आज का खर्च","Today's expense"),money(td.expense),"bad","ledger")}${kpi("💹",L("वास्तविक लाभ","Actual profit"),money(all.profit),all.profit>=0?"ok":"bad","reports")}${kpi("📝",L("Pending कार्य","Pending tasks"),open,open?"warn":"","bookings")}${kpi("🔔",L("जरूरी रिमाइंडर","Urgent reminders"),rem,rem?"warn":"","reminders")}</div>`;
+  const m='<div class="grid g4">',i=h.indexOf(m);if(i>=0)h=h.slice(0,i)+x+h.slice(i);
+ }catch(e){console.error(e)}
+ return h;
+};
+const css=document.createElement("style");
+css.textContent="#evPend{position:fixed;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:#fff7e0;color:#7a4a00;border:1.5px solid #f0b429;border-radius:14px;padding:3px 9px;font-size:11.5px;font-weight:800;opacity:.92;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}";
+document.head.appendChild(css);
+window.EvStore={autoBackup,listBackups,lsState,fnv,get idbOK(){return idbOK},get recovered(){return RECOVERED},conflicts:getConf};
 })();
 </script>
 </body>

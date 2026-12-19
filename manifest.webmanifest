@@ -1,18 +1,18 @@
 {
- "name": "पंडित जी बुकिंग",
- "short_name": "पंडित जी बुकिंग",
- "description": "One App – Complete Business Management",
- "id": "./?app=pandit-booking-v2",
- "start_url": "./index.html?app=pandit-booking-v2",
- "scope": "./",
- "display": "standalone",
- "orientation": "portrait",
- "background_color": "#9b1515",
- "theme_color": "#9b1515",
- "lang": "hi",
- "icons": [
-  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
- ]
+  "name": "Event Pro — हर कार्यक्रम का पूरा हिसाब",
+  "short_name": "Event Pro",
+  "description": "बुकिंग, भुगतान, बिल, सामान और कर्मचारी — ऑफलाइन भी चलने वाली बिज़नेस ऐप",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "hi",
+  "background_color": "#fff7e0",
+  "theme_color": "#8b0000",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
