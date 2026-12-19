@@ -604,37 +604,28 @@ html[data-ept="white"] #epHub .hd,html[data-ept="white"] #epProf .hd{border-bott
 </style>
 <style id="blocksCompact">
 .wa-ov{z-index:100000}
-.wa-menu{display:grid!important;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:72px;gap:8px;padding:10px!important;width:min(344px,calc(100vw - 16px));min-width:0!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch}
-.wa-menu button{position:relative;flex-direction:column;justify-content:center;gap:4px!important;padding:8px 3px!important;min-height:74px;font-size:12px!important;line-height:1.2;text-align:center!important;background:var(--soft)!important;border:1px solid var(--line)!important;border-radius:12px}
-.wa-menu button span{width:auto!important;font-size:24px!important;line-height:1}
-.wa-menu b{position:absolute;top:3px;right:3px;margin-left:0!important}
-/* बुकिंग: हर बुकिंग अलग छोटा ब्लॉक (2 कॉलम) */
-#blist,.custbks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wa-menu{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;gap:8px;padding:10px!important;width:min(300px,calc(100vw - 16px));min-width:0!important;max-height:82vh!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+.wa-menu button{position:relative;flex-direction:column;justify-content:center;gap:4px!important;padding:10px 4px!important;min-height:76px;font-size:13px!important;line-height:1.2;text-align:center!important;background:var(--soft)!important;border:1px solid var(--line)!important;border-radius:12px}
+.wa-menu button span{width:auto!important;font-size:26px!important;line-height:1}
+.wa-menu b{position:absolute;top:4px;right:6px;margin-left:0!important}
+/* बुकिंग सूची: हर बुकिंग एक लाइन वाला ब्लॉक */
 #blist{padding:0 10px}
-#blist>*,.custbks>*{grid-column:1/-1}
-#blist>.li.bkc,.custbks>.li.bkc{grid-column:auto}
-#app #blist .li.bkc,#app .custbks .li.bkc{margin:0;padding:8px;border-radius:12px;min-width:0}
-#blist .bkc-h,.custbks .bkc-h{flex-wrap:wrap;gap:4px 6px}
-#blist .bkc-av,.custbks .bkc-av{width:26px;height:26px;font-size:13px}
-#blist .bkc-n,.custbks .bkc-n{flex:1 1 calc(100% - 34px)}
-#blist .bkc-name,.custbks .bkc-name{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#blist .bkc-cat,.custbks .bkc-cat{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#blist .bkc-due,.custbks .bkc-due{flex:1 1 100%;text-align:left;display:flex;gap:6px;align-items:baseline}
-#blist .bkc-due small,.custbks .bkc-due small{display:inline}
-#blist .bkc-due b,.custbks .bkc-due b{font-size:14px}
-#blist .bkc-when,.custbks .bkc-when{display:block;text-align:center;font-size:11.5px;padding:2px 6px;margin-top:6px}
-.custbks{margin:0 0 6px;padding:6px}
-/* ग्राहक सूची: हर ग्राहक छोटा ब्लॉक (2 कॉलम) */
-#clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 2px}
-#clist>.custbks,#clist>:not(.li){grid-column:1/-1}
-#app #clist .li{margin:0;padding:8px 10px;min-height:0;min-width:0;border-radius:12px}
-#clist .li::before,#clist .li::after{display:none!important}
-#app #clist .li .top{flex-direction:column;align-items:flex-start;gap:2px}
-#app #clist .li .top strong{flex:none;width:100%;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#clist .li .top .small{font-size:12px}
-#clist .li .small.muted{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#clist .li .meta{flex-direction:column;align-items:flex-start;gap:3px;margin-top:4px}
-#clist .li .meta .small{font-size:11.5px}
+#app #blist .li.bkc,#app .custbks .li.bkc{margin:7px 0;padding:8px 10px;border-radius:14px}
+.custbks{margin:0 0 6px;padding:0 0 2px 6px}
+/* ग्राहक सूची: हर ग्राहक एक लाइन वाला ब्लॉक */
+#app #clist .li{margin:7px 0;padding:10px 10px 10px 66px;min-height:64px;border-radius:14px}
+/* फोटो वाली थीम: क्रीम + सुनहरा दोहरा बॉर्डर + गहरा लाल */
+html[data-ept="white"] .wa-menu{background:#fffaf0;border:3px solid #e8b43c;box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4.5px #f0d28a,0 6px 24px rgba(139,0,0,.35)}
+html[data-ept="white"] .wa-menu button{background:linear-gradient(180deg,#fffaf0,#fdeec9)!important;border:2px solid #e8b43c!important;color:#8b0000!important;font-weight:800}
+html[data-ept="white"] #app #blist .li.bkc,html[data-ept="white"] #app .custbks .li.bkc,html[data-ept="white"] #app #clist .li{background:linear-gradient(180deg,#fffaf0,#fdeec9);border:3px solid #e8b43c;box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4.5px #f0d28a,0 3px 8px rgba(139,0,0,.12)}
+html[data-ept="white"] #app #blist .li.bkc.bk-done,html[data-ept="white"] #app .custbks .li.bkc.bk-done{background:linear-gradient(180deg,#fff3f3,#fcd9d9);border-color:#c40000;box-shadow:inset 0 0 0 3px #fff3f3,inset 0 0 0 4.5px #f3b0b0,0 3px 8px rgba(139,0,0,.12)}
+html[data-ept="white"] #app #blist .li.bkc.bk-x,html[data-ept="white"] #app .custbks .li.bkc.bk-x{background:#111;border-color:#e8b43c;box-shadow:inset 0 0 0 3px #111,inset 0 0 0 4.5px #6b5520}
+html[data-ept="white"] #blist .bkc-name,html[data-ept="white"] .custbks .bkc-name{color:#8b0000}
+html[data-ept="white"] #blist .bkc-cat,html[data-ept="white"] .custbks .bkc-cat{color:#2b1208}
+html[data-ept="white"] #blist .bk-x .bkc-name,html[data-ept="white"] .custbks .bk-x .bkc-name{color:#fff4d6}
+html[data-ept="white"] #blist .bk-x .bkc-cat,html[data-ept="white"] .custbks .bk-x .bkc-cat{color:#e5d3a0}
+html[data-ept="white"] #blist .bkc-when,html[data-ept="white"] .custbks .bkc-when{background:#fdeec9;color:#8b0000;border:1px solid #e8b43c}
+html[data-ept="white"] #app #clist .li .top strong{color:#8b0000;background:transparent;padding:0}
 </style>
 </head>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
