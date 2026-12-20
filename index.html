@@ -2604,8 +2604,26 @@ function pdfCanvasBlank(c){
   return wh>=n*.9995||bl>=n*.9995;
  }catch(e){return false}
 }
+// PDF का पूरा पेज भरने के लिए: बॉक्स को पेज की ऊँचाई तक खींचते हैं, फिर कैनवस को काटकर A4 पेज के बराबर टुकड़ों में बाँटते हैं
+function pdfFitCanvas(cv,PW,PH,MT){
+ const ctx=cv.getContext("2d"),w=cv.width,h=cv.height,nw=(d,i)=>!(d[i]>=252&&d[i+1]>=252&&d[i+2]>=252);
+ let x0=0,y0=0,bw=w,bh=h;
+ try{
+  const r=ctx.getImageData(0,Math.floor(h/2),w,1).data;let a=-1,b=-1;
+  for(let x=0;x<w;x++)if(nw(r,x*4)){if(a<0)a=x;b=x}
+  if(a>=0&&b-a>w*.3){
+   const c=ctx.getImageData(Math.floor((a+b)/2),0,1,h).data;let u=-1,v=-1;
+   for(let y=0;y<h;y++)if(nw(c,y*4)){if(u<0)u=y;v=y}
+   if(u>=0&&v-u>h*.3){x0=a;y0=u;bw=b-a+1;bh=v-u+1}
+  }
+ }catch(e){}
+ const pp=Math.max(1,Math.floor(bw*(PH-2*MT)/PW)),n=Math.max(1,Math.ceil(bh/pp-.005));
+ const out=document.createElement("canvas");out.width=bw;out.height=n*pp;
+ const g=out.getContext("2d");g.fillStyle="#fff9ec";g.fillRect(0,0,bw,out.height);g.drawImage(cv,x0,y0,bw,bh,0,0,bw,bh);
+ return out;
+}
 async function makePdfOnce(html,name,landscape,visible,maxScale){
- const W=landscape?960:640;
+ const W=landscape?960:640,PW=landscape?297:210,PH=landscape?210:297,MT=8;
  // तरीका 1: PDF वाला हिस्सा स्क्रीन के बाहर छिपा रहता है (बाहरी आवरण छिपता है, अंदर का box सामान्य जगह पर)
  // तरीका 2 (बैकअप): पूरे स्क्रीन पर सफ़ेद परत में सामने रेंडर, कुछ फ़ोन में यही चलता है
  const wrap=document.createElement("div");
@@ -2614,21 +2632,43 @@ async function makePdfOnce(html,name,landscape,visible,maxScale){
   :"position:fixed;left:-20000px;top:0;width:"+W+"px;pointer-events:none";
  const box=document.createElement("div");
  const framed=String(html).startsWith("<!--pdfhdr-->");
- box.style.cssText="width:"+W+"px;background:#fff;color:#222;padding:"+(framed?"4px":"24px")+";box-sizing:border-box;font-family:'Noto Sans Devanagari','Mangal',Arial,sans-serif";
- if(framed){const k=html.indexOf("<!--/pdfhdr-->");box.innerHTML=`<div style="border:3px solid #f0b429;border-radius:24px;background:#fff9ec;overflow:hidden">${html.slice(0,k)}<div style="padding:4px 20px 20px">${html.slice(k+14)}</div></div>`}else box.innerHTML=html;wrap.appendChild(box);document.body.appendChild(wrap);
+ let frame=null;
+ box.style.cssText="width:"+W+"px;background:"+(framed?"#fff9ec":"#fff")+";color:#222;padding:"+(framed?"10px":"24px")+";box-sizing:border-box;font-family:'Noto Sans Devanagari','Mangal',Arial,sans-serif";
+ if(framed){const k=html.indexOf("<!--/pdfhdr-->");box.innerHTML=`<div style="border:3px solid #f0b429;border-radius:24px;background:#fff9ec;overflow:hidden;box-sizing:border-box">${html.slice(0,k)}<div style="padding:4px 20px 20px">${html.slice(k+14)}</div></div>`;frame=box.firstChild}else box.innerHTML=html;wrap.appendChild(box);document.body.appendChild(wrap);
  try{
   try{if(document.fonts){await Promise.race([Promise.all(["400","700","800"].map(w=>document.fonts.load(w+" 16px 'Noto Sans Devanagari'","अआकपंडित"))),new Promise(r=>setTimeout(r,3500))]);await document.fonts.ready}}catch(e){}
   await Promise.all(Array.from(box.querySelectorAll("img")).map(im=>im.complete&&im.naturalWidth?Promise.resolve():new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,4000)})));
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-  const H=Math.max(box.scrollHeight,100);
+  let H=Math.max(box.scrollHeight,100);
+  // कार्ड को पूरे पेज की ऊँचाई तक फैलाओ ताकि नीचे सफ़ेद जगह न बचे
+  if(framed&&frame){const pb=W*(PH-2*MT)/PW,pg=Math.max(1,Math.ceil(H/pb));frame.style.minHeight=Math.max(0,pg*pb-8-20)+"px";H=Math.max(box.scrollHeight,100)}
   const scale=Math.max(1,Math.min(maxScale,Math.sqrt(12000000/(W*H))));
-  const blob=await html2pdf().from(box).set({
-   margin:10,filename:name,
+  const mk=full=>({
+   margin:full?[MT,0,MT,0]:10,filename:name,
    image:{type:"jpeg",quality:.95},
    html2canvas:{scale:scale,useCORS:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0,windowWidth:W+40,logging:false},
    jsPDF:{unit:"mm",format:"a4",orientation:landscape?"landscape":"portrait"},
    pagebreak:{mode:["css","legacy"],avoid:"tr"}
-  }).toCanvas().get("canvas",c=>{if(pdfCanvasBlank(c))throw new Error("blank canvas")}).outputPdf("blob");
+  });
+  if(framed){
+   try{
+    let cv=null;
+    await html2pdf().from(box).set(mk(true)).toCanvas().get("canvas",c=>{if(pdfCanvasBlank(c))throw new Error("blank canvas");cv=c});
+    if(!cv)throw new Error("no canvas");
+    const out=pdfFitCanvas(cv,PW,PH,MT);
+    const blob=await html2pdf().from(out,"canvas").set(mk(true)).toPdf().get("pdf",pdf=>{
+     const n=pdf.internal.getNumberOfPages(),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
+     pdf.setFillColor(255,249,236);
+     for(let p=1;p<=n;p++){pdf.setPage(p);pdf.rect(0,0,pw,MT,"F");pdf.rect(0,ph-MT,pw,MT,"F")}
+    }).outputPdf("blob");
+    if(!blob||blob.size<1500)throw new Error("empty pdf");
+    return new File([blob],name,{type:"application/pdf"});
+   }catch(e){
+    if(e&&e.message==="blank canvas")throw e;
+    console.warn("Full-page PDF failed, using normal method:",e);
+   }
+  }
+  const blob=await html2pdf().from(box).set(mk(false)).toCanvas().get("canvas",c=>{if(pdfCanvasBlank(c))throw new Error("blank canvas")}).outputPdf("blob");
   if(!blob||blob.size<1500)throw new Error("empty pdf");
   return new File([blob],name,{type:"application/pdf"});
  }finally{wrap.remove()}
