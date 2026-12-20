@@ -1301,7 +1301,7 @@ ACT.mbiz=()=>{closeWaMenu(true);ACT.bizswitch()};
 ACT.mlang=()=>{closeWaMenu(true);ACT.lang()};
 ACT.goback=()=>{closeAllModals();if(S.pushed&&history.length>1)history.back();else go("home")};
 ACT.more=()=>{
- const d=openModal(L("सभी सेक्शन","All sections"),`<div class="pick">${MODS.filter(m=>!m.hidden&&(m.core||modOn(m.k))).map(m=>`<button data-act="go" data-id="${m.k}"><span>${m.ic}</span>${L(m.hi,m.en)}</button>`).join("")}</div>`);
+ const d=openModal(L("सभी सेक्शन","All sections"),`<div class="pick">${MODS.filter(m=>!m.hidden&&(m.core||modOn(m.k))).map(m=>`<button data-act="go" data-id="${m.k}"><span>${m.ic}</span>${L(m.hi,m.en)}</button>`).join("")}<button data-act="pdfhist"><span>🕘</span>${L("PDF हिस्ट्री","PDF history")}</button></div>`);
 };
 ACT.quick=()=>{
  const items=[["newbooking","➕",L("नई बुकिंग","New booking"),"bookings"],["addpay","💳",L("भुगतान जोड़ें","Add payment"),"payments"],["addexp","📉",L("खर्च जोड़ें","Add expense"),"ledger"],["addinc","📈",L("आय जोड़ें","Add income"),"ledger"],["newcust","👥",L("नया ग्राहक","New customer"),"customers"],["newinv","🧾",L("बिल बनाएँ","Create bill"),"invoices"],["newitem","📦",L("नया सामान","New item"),"stock"],["stockmove","🔁",L("स्टॉक आवक/जावक","Stock in/out"),"stock"],["newrem","🔔",L("रिमाइंडर","Reminder"),"reminders"],["newemp","👷",L("कर्मचारी जोड़ें","Add employee"),"employees"]].filter(x=>modOn(x[3])&&x[3]!=="ledger");
@@ -1957,7 +1957,7 @@ const packItems=()=>rows("inventory").sort((a,b)=>(a.ord||0)-(b.ord||0));
 var PKS={only:false,fq:null,cols:(function(){try{var v=localStorage.getItem("pk_cols");if(v==="1"||v==="2"||v==="3")return +v;var o=localStorage.getItem("pk_c2");if(o!==null)return o==="1"?2:1}catch(e){}return window.innerWidth>=700?2:1})()};
 const PK_UNITS=[["किलो","kg"],["ग्राम","g"],["लीटर","L"],["पीस","pcs"]];
 function packBodyHtml(){return `<div id="pkWrap">
- <div id="pkTop"><span class="pks">✔ <b id="pkBS">0</b> / <b id="pkTotal">0</b> &nbsp;✍ <b id="pkBQ">0</b></span><button type="button" class="btn sec" data-act="pksave" aria-label="save">💾</button><button type="button" class="btn orange" data-act="menuopen">🍽️ ${L("बनाने वाला सामान","Items to prepare")} <span id="pkMenuCnt"></span></button><button type="button" class="btn wa" data-act="packpdf">📤 PDF / WhatsApp</button></div>
+ <div id="pkTop"><span class="pks">✔ <b id="pkBS">0</b> / <b id="pkTotal">0</b> &nbsp;✍ <b id="pkBQ">0</b></span><button type="button" class="btn sec" data-act="pksave" aria-label="save">💾</button><button type="button" class="btn orange" data-act="menuopen">🍽️ ${L("बनाने वाला सामान","Items to prepare")} <span id="pkMenuCnt"></span></button><button type="button" class="btn wa" data-act="packpdf">📤 PDF / WhatsApp</button><button type="button" class="btn ghost" data-act="pdfhist" aria-label="history">🕘 ${L("हिस्ट्री","History")}</button></div>
  <div id="pkTools">
   <div class="pkt1"><input id="pkSearch" data-in="pksearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔎 ${L("सामान खोजें...","Search items...")}"><button type="button" class="btn sm ghost" data-act="pkclrsearch" aria-label="clear">✕</button></div>
  </div>
@@ -2267,8 +2267,8 @@ ACT.packadd=()=>{
  ACT.packclear();renderPack();
  toast(r.out.length+" "+L("नए सामान जोड़े गए।","new items added.")+(r.dup?" "+r.dup+" "+L("सामान पहले से सूची में थे, छोड़ दिए गए।","items were already in the list and were skipped."):""),"ok");
 };
-ACT.packpdf=async t=>{
- const list=packItems().filter(i=>i.selected!==false),menu=packMenu();
+ACT.packpdf=t=>packPdfSend(packItems().filter(i=>i.selected!==false),packMenu(),t);
+async function packPdfSend(list,menu,t){
  if(!list.length&&!menu.length){toast(L("कम से कम एक सामान चुनें या बनाने वाला सामान जोड़ें।","Select at least one item or add an item to prepare."),"err");return}
  const stamp=nowStamp(),name="Saman-List-"+fileStamp()+".pdf",b=biz(),n=list.length;
  const ttl=x=>`<div style="display:flex;align-items:center;gap:10px;margin:10px 0 8px"><div style="flex:1;height:2px;border-radius:2px;background:#f0b429"></div><div style="background:#4a2410;color:#fff;font-weight:800;font-size:15.5px;padding:4px 22px;border-radius:30px;border:2px solid #f0b429;white-space:nowrap">${x}</div><div style="flex:1;height:2px;border-radius:2px;background:#f0b429"></div></div>`;
@@ -2289,8 +2289,8 @@ ACT.packpdf=async t=>{
  const note=`<div style="margin-top:14px;background:#fdd891;color:#3b1c0a;text-align:center;padding:9px 12px;border-radius:8px;font-size:14px"><b>${L("नोट:","Note:")}</b> ${n?L("कृपया सामान/कच्चा माल समय पर मंगवा कर रखें। धन्यवाद!","Please arrange the items / raw material on time. Thank you!"):L("कृपया कच्चे माल की सूची बनाकर भेजें। धन्यवाद!","Please send the raw material list. Thank you!")}</div>`;
  const html=pdfHeader(b,stamp)+menuHtml+listHtml+note;
  const msg=[menu.length?L("नमस्ते, PDF संलग्न है। कृपया बनाने वाले सामान के लिए कच्चे माल की सूची बनाकर भेजें। धन्यवाद!","Hello, the PDF is attached. Please prepare and send the raw material list for the items to prepare. Thank you!"):L("नमस्ते, सामान की सूची की PDF संलग्न है। कृपया सामान/कच्चा माल समय पर मंगवा कर रखें। धन्यवाद!","Hello, the PDF of the items list is attached. Please arrange the items / raw material on time. Thank you!"),menu.length?"🍽️ "+L("मेनू: ","Menu: ")+menu.map((x,i)=>(i+1)+". "+x).join(", "):"","🗓️ "+stamp,[b.name,bizPh(b)?"📞 "+bizPh(b):""].filter(Boolean).join("\n")].filter(Boolean).join("\n\n");
- await pdfAndShare(html,name,msg,"",t);
-};
+ await pdfAndShare(html,name,msg,"",t,false,{kind:"pack",title:L("सामान सूची","Items list")+(n?" · "+n+" "+L("सामान","items"):"")+(menu.length?" + "+L("मेनू","menu")+" "+menu.length:""),snap:{items:list.map(x=>[String(x.name||""),String(x.qty||""),x.id?String(x.id):""]),menu:menu.slice()}});
+}
 ACT.newitem2=()=>ACT.newitem();
 
 /* ---------- बिल / कोटेशन ---------- */
@@ -2408,7 +2408,7 @@ ACT.invpdf=async t=>{
  ${i.notes||(b.inv&&b.inv.terms)?`<div style="margin-top:10px;font-size:12.5px;white-space:pre-line"><b>${L("नोट / शर्तें:","Notes / terms:")}</b>\n${esc([i.notes,b.inv&&b.inv.terms].filter(Boolean).join("\n"))}</div>`:""}
  <div style="margin-top:18px;border:2px solid #f0b429;border-radius:14px;background:#fff6dc;color:#4a2410;text-align:center;padding:12px"><b>🙏 ${L("धन्यवाद!","Thank you!")}</b> ${esc(b.name||"")}</div>${pdfUpiHtml(b)}`;
  const msg=[L("नमस्ते "+i.name+" जी, आपका "+(isInv?"बिल":"कोटेशन")+" ("+i.no+") संलग्न है।","Hello "+i.name+", your "+(isInv?"bill":"quotation")+" ("+i.no+") is attached.")+(isInv&&c.total-p>0?"\n"+L("बाकी रकम: ","Balance due: ")+money(c.total-p):""),"🗓️ "+stamp,[b.name,bizPh(b)?"📞 "+bizPh(b):""].filter(Boolean).join("\n")].filter(Boolean).join("\n\n");
- await pdfAndShare(html,(isInv?"Invoice-":"Quotation-")+i.no+".pdf",msg,waPhone(i.phone),t);
+ await pdfAndShare(html,(isInv?"Invoice-":"Quotation-")+i.no+".pdf",msg,waPhone(i.phone),t,false,{kind:"invoice",ref:i.id,title:(isInv?L("बिल ","Bill "):L("कोटेशन ","Quotation "))+(i.no||""),who:i.name||"",amt:c.total});
 };
 
 /* ---------- कर्मचारी ---------- */
@@ -2560,6 +2560,64 @@ async function checkNotify(force){
    भाग 4: PDF/शेयर, रिपोर्ट, खोज, रीसायकल बिन, सेटिंग्स, बैकअप/Restore, शुरुआत
    ===================================================================== */
 
+/* ---------- PDF हिस्ट्री: जो PDF बनी/भेजी उसका रिकॉर्ड, सामान सूची वापस खोलकर एडिट करके दोबारा भेज सकते हैं ---------- */
+function addPdfHist(h,phone){
+ const b=biz();if(!b)return;
+ const a=Array.isArray(b.pdfHist)?b.pdfHist.slice():[];
+ a.unshift(Object.assign({id:uid(),at:nowISO(),phone:phone||""},h));
+ let o=a.slice(0,30);
+ while(o.length>1&&JSON.stringify(o).length>450000)o.pop();
+ b.pdfHist=o;put("businesses",b);
+}
+const pdfHistList=()=>{const b=biz();return b&&Array.isArray(b.pdfHist)?b.pdfHist:[]};
+function pdfHistWhen(iso){const d=new Date(iso);if(isNaN(d))return"";return fmtDate(ymd(d))+" • "+fmtTime(pad(d.getHours())+":"+pad(d.getMinutes()))}
+function pdfHistHtml(){
+ const l=pdfHistList();
+ if(!l.length)return `<p class="muted small">${L("अभी कोई PDF नहीं बनी। सामान सूची, बिल या बुकिंग की PDF बनाते ही यहाँ दिखेगी।","No PDF yet. Items list, bill or booking PDFs will show here once made.")}</p>`;
+ const IC={pack:"📦",invoice:"🧾",booking:"📋",report:"📊"};
+ return l.map(h=>{
+  const id=esc(h.id),sn=h.snap||{},its=Array.isArray(sn.items)?sn.items:[];
+  let pv="",bt="";
+  if(h.kind==="pack"){
+   pv=`<div class="small" style="margin-top:6px;line-height:1.6">${its.slice(0,8).map(x=>esc(x[0])+(x[1]?" <b>"+esc(x[1])+"</b>":"")).join(" • ")}${its.length>8?" • +"+(its.length-8)+" "+L("और","more"):""}${(sn.menu||[]).length?`<br>🍽️ ${esc(sn.menu.join(", "))}`:""}</div>`;
+   bt=`<button class="btn sm" data-act="pkhistopen" data-id="${id}">✏️ ${L("खोलें / एडिट","Open / Edit")}</button><button class="btn wa sm" data-act="pkhistsend" data-id="${id}">📤 ${L("फिर भेजें","Send again")}</button>`;
+  }else if(h.kind==="invoice"&&h.ref&&getR("invoices",h.ref)&&!getR("invoices",h.ref).del){
+   bt=`<button class="btn sm" data-act="editinv" data-id="${esc(h.ref)}">✏️ ${L("खोलें / एडिट","Open / Edit")}</button><button class="btn wa sm" data-act="invpdf" data-id="${esc(h.ref)}">📤 ${L("फिर भेजें","Send again")}</button>`;
+  }else if(h.kind==="booking"&&h.ref&&getR("bookings",h.ref)&&!getR("bookings",h.ref).del){
+   bt=`<button class="btn sm" data-act="editbk" data-id="${esc(h.ref)}">✏️ ${L("खोलें / एडिट","Open / Edit")}</button><button class="btn wa sm" data-act="bkpdf" data-id="${esc(h.ref)}">📤 ${L("फिर भेजें","Send again")}</button>`;
+  }
+  return `<div class="li" style="cursor:default;padding:11px 12px;margin:9px 0;border:1.5px solid #f0b429;border-radius:12px"><div class="top"><strong>${IC[h.kind]||"📄"} ${esc(h.title||"PDF")}</strong><span class="pill ok">${esc(pdfHistWhen(h.at))}</span></div>${h.who?`<div class="small muted">👤 ${esc(h.who)}${h.amt?" • "+money(h.amt):""}</div>`:""}${pv}<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${bt}<button class="btn sec sm" data-act="pkhistdel" data-id="${id}">🗑️</button></div></div>`;
+ }).join("");
+}
+ACT.pdfhist=()=>{openModal("🕘 "+L("PDF हिस्ट्री","PDF history"),`<div id="pdfHistBox">${pdfHistHtml()}</div>`,{wide:true})};
+ACT.pkhistdel=t=>{
+ const b=biz();if(!b||!confirm(L("यह रिकॉर्ड हिस्ट्री से हटाएँ? (असली सामान/बिल नहीं हटेगा)","Remove this record from history? (Actual items/bills are not deleted)")))return;
+ b.pdfHist=pdfHistList().filter(x=>x.id!==t.dataset.id);put("businesses",b);
+ const bx=el("pdfHistBox");if(bx)bx.innerHTML=pdfHistHtml();
+};
+// सामान सूची की पुरानी PDF वापस सूची में खोलना (एडिट करके दोबारा भेजने के लिए)
+ACT.pkhistopen=t=>{
+ const h=pdfHistList().find(x=>x.id===t.dataset.id);if(!h||!h.snap)return;
+ const cur=packItems().filter(i=>i.selected!==false||String(i.qty||"").trim());
+ if(cur.length&&!confirm(L("अभी की सूची के मार्क और मात्रा इस पुरानी सूची से बदल जाएँगे। जारी रखें?","The current marks and quantities will be replaced by this older list. Continue?")))return;
+ const inv=packItems(),byId=new Map(inv.map(i=>[i.id,i])),byName=new Map(inv.map(i=>[String(i.name||"").trim().toLowerCase(),i]));
+ inv.forEach(i=>{if(i.selected!==false||i.qty){i.selected=false;i.qty=""}});
+ let ord=inv.reduce((m,i)=>Math.max(m,i.ord||0),0);const touched=new Set();
+ (h.snap.items||[]).forEach(x=>{
+  const nm=String(x[0]||"").trim();if(!nm)return;
+  let it=(x[2]&&byId.get(x[2]))||byName.get(nm.toLowerCase());
+  if(it){it.selected=true;it.qty=String(x[1]||"");touched.add(it.id)}
+  else{it=put("inventory",{id:uid()+"_"+(ord+1),name:nm,qty:String(x[1]||""),selected:true,ord:++ord,category:"",unit:"",buy:0,sell:0,openStock:0,minStock:0,supplier:"",buyDate:""});touched.add(it.id)}
+ });
+ inv.forEach(i=>put("inventory",i));
+ savePackMenu((h.snap.menu||[]).slice());
+ closeAllModals();go("stock");setTimeout(()=>{try{renderPack()}catch(e){}},50);
+ toast(L("✅ पुरानी सूची खुल गई। सामान बढ़ाएँ/घटाएँ, फिर 📤 PDF दबाएँ।","✅ Old list opened. Add/remove items, then tap 📤 PDF."),"ok");
+};
+ACT.pkhistsend=t=>{
+ const h=pdfHistList().find(x=>x.id===t.dataset.id);if(!h||!h.snap)return;
+ packPdfSend((h.snap.items||[]).map(x=>({name:x[0],qty:x[1],id:x[2]})),(h.snap.menu||[]).slice(),t);
+};
 /* ---------- PDF और WhatsApp शेयर ---------- */
 function downloadBlob(blob,name){const a=document.createElement("a"),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 function pdfHeader(b,stamp){
@@ -2698,10 +2756,10 @@ ACT.pdfshare=async t=>{
  const i=el("shInfo");if(i)i.textContent=L("PDF डाउनलोड हो गई। WhatsApp खुलने पर 📎 से इस PDF को अटैच करके भेजें।","PDF downloaded. When WhatsApp opens, attach this PDF with 📎 and send.");
  window.open("https://wa.me/"+(readyPdf.phone||"")+"?text="+encodeURIComponent(msg),"_blank");
 };
-async function pdfAndShare(html,name,msg,phone,btn,landscape){
+async function pdfAndShare(html,name,msg,phone,btn,landscape,hist){
  if(!window.html2pdf){toast(L("PDF लाइब्रेरी लोड नहीं हुई। इंटरनेट चालू करके दोबारा प्रयास करें।","PDF library did not load. Turn on internet and try again."),"err");return}
  const old=btn?btn.innerHTML:"";if(btn){btn.disabled=true;btn.innerHTML=L("⏳ PDF बन रही है...","⏳ Creating PDF...")}
- try{const file=await makePdf(html,name,landscape);showShare(file,msg,phone)}
+ try{const file=await makePdf(html,name,landscape);if(hist){try{addPdfHist(hist,phone)}catch(he){console.warn("history",he)}}showShare(file,msg,phone)}
  catch(e){console.error(e);toast(L("PDF नहीं बन पाई। कृपया दोबारा प्रयास करें।","Could not create the PDF. Please try again."),"err")}
  finally{if(btn){btn.disabled=false;btn.innerHTML=old}}
 }
@@ -2739,7 +2797,7 @@ function bookingPdfSend(d,btn){
  const b=biz(),stamp=nowStamp(),ph=waPhone(d.phone);
  d.stamp=stamp;
  const msg=[L(d.confirmed?"नमस्ते "+d.name+" जी, आपकी बुकिंग पक्की हो गई है। विवरण की PDF संलग्न है। धन्यवाद!":"नमस्ते "+d.name+" जी, आपकी बुकिंग का विवरण PDF में संलग्न है। धन्यवाद!",d.confirmed?"Hello "+d.name+", your booking is confirmed. The details PDF is attached. Thank you!":"Hello "+d.name+", the details of your booking are attached as PDF. Thank you!"),"🗓️ "+stamp,[b.name,bizPh(b)?"📞 "+bizPh(b):""].filter(Boolean).join("\n")].filter(Boolean).join("\n\n");
- return pdfAndShare(bookingPdfHtml(d),"Booking-"+fileStamp()+".pdf",msg,ph,btn);
+ return pdfAndShare(bookingPdfHtml(d),"Booking-"+fileStamp()+".pdf",msg,ph,btn,false,{kind:"booking",ref:d.id||"",title:L("बुकिंग ","Booking ")+(d.no||""),who:d.name||"",amt:d.amt});
 }
 ACT.bkpdf=t=>{
  const b=getR("bookings",t.dataset.id);if(!b)return;
@@ -2815,7 +2873,7 @@ ACT.reppdf=async t=>{
  const [a,z]=repRange(),R=buildReport(S.rf.type,a,z),b=biz(),stamp=nowStamp(),wide=R.sections.some(s=>s.head.length>5);
  const tbl=s=>`<h3 style="color:#4a2410;margin:14px 0 6px;font-size:16px">${esc(s.title)}</h3><table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="background:#4a2410;color:#fff">${s.head.map(h=>`<th style="border:1px solid #4a2410;padding:6px;text-align:left">${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((r,i)=>`<tr style="background:${i%2?"#fff3d6":"#fff"}">${r.map(c=>`<td style="border:1px solid #e3c98a;padding:6px">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
  const html=pdfHeader(b,stamp)+`<h2 style="text-align:center;color:#4a2410;margin:14px 0 2px">${esc(R.title)}</h2><div style="text-align:center;font-size:13px;margin-bottom:6px">${L("अवधि: ","Period: ")}${esc(R.per)}</div>${R.sections.map(tbl).join("")}`;
- await pdfAndShare(html,"Report-"+S.rf.type+"-"+fileStamp()+".pdf",L("नमस्ते, "+R.title+" ("+R.per+") संलग्न है।","Hello, the "+R.title+" ("+R.per+") is attached.")+"\n\n"+(b.name||""),"",t,wide);
+ await pdfAndShare(html,"Report-"+S.rf.type+"-"+fileStamp()+".pdf",L("नमस्ते, "+R.title+" ("+R.per+") संलग्न है।","Hello, the "+R.title+" ("+R.per+") is attached.")+"\n\n"+(b.name||""),"",t,wide,{kind:"report",title:R.title+" ("+R.per+")"});
 };
 
 /* ---------- सब जगह खोज ---------- */
@@ -3154,7 +3212,8 @@ function tiles(){
  add("employees","employees","👷","कर्मचारी","Employees",cnt("employees")+" "+L("कर्मचारी","employees"));
  add("reminders","reminders","🔔","रिमाइंडर","Reminders",rc?rc+" "+L("जरूरी","urgent"):cnt("reminders")+" "+L("रिमाइंडर","reminders"),rc||"");
  T.push(`<button type="button" class="tile" data-hub="prof"><i>👤</i><b>${L("प्रोफाइल","Profile")}</b><small>${L("व्यवसाय की जानकारी","Business details")}</small></button>`);
- add("","trash","🗑️","रीसायकल बिन","Recycle bin",L("हटाया हुआ वापस लाएँ","Restore deleted"));
+ T.push(`<button type="button" class="tile" data-act="pdfhist"><i>🕘</i><b>${L("PDF हिस्ट्री","PDF history")}</b><small>${L("भेजी हुई PDF खोलें / दोबारा भेजें","Open / resend sent PDFs")}</small></button>`);
+  add("","trash","🗑️","रीसायकल बिन","Recycle bin",L("हटाया हुआ वापस लाएँ","Restore deleted"));
  add("","settings","⚙️","सेटिंग्स","Settings",L("सेटिंग और बैकअप","Settings & backup"));
  return `<div class="tiles">${T.join("")}</div>`;
 }
